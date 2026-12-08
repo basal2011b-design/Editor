@@ -1,383 +1,785 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>استوديو الإبداع — محرر الصور والفيديو</title>
+<title>استوديو التصميم — محرر الصور والفيديو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        applebg: '#f5f5f7',
-        applecard: '#ffffff',
-        appleink: '#1d1d1f',
-        applemuted: '#6e6e73',
-        appleline: '#d2d2d7',
-        appleblue: '#0071e3',
-        applebluehover: '#0077ed'
-      },
-      fontFamily: {
-        sans: ['IBM Plex Sans Arabic', 'Cairo', 'Tajawal', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-      }
-    }
-  }
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #d2d2d7;
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
     --sat: env(safe-area-inset-top, 0px);
     --sab: env(safe-area-inset-bottom, 0px);
   }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
   }
+
+  [hidden] {
+    display: none !important;
+  }
+
   html, body {
     height: 100%;
     margin: 0;
-    background-color: #f5f5f7;
-    color: #1d1d1f;
-    font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
   }
+
   body {
+    display: flex;
+    flex-direction: column;
     padding-top: var(--sat);
     padding-bottom: var(--sab);
   }
-  ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+
+  button, select, input {
+    font-family: inherit;
   }
-  ::-webkit-scrollbar-track {
-    background: transparent;
+
+  /* Accessible hidden file input (never display:none so mobile browsers always trigger it) */
+  .sr-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #d2d2d7;
-    border-radius: 99px;
-  }
-  /* Apple Style Translucent Glass Navigation */
-  .apple-glass {
-    background: rgba(255, 255, 255, 0.82);
+
+  /* Top Frosted Apple Bar */
+  .apple-topbar {
+    height: 52px;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(210, 210, 215, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 20;
   }
-  /* Apple Style Range Slider */
-  input[type="range"].apple-slider {
+
+  .brand-group, .action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .apple-logo-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .icon-pill {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .icon-pill:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .apple-select {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .pill-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .pill-btn:active {
+    transform: scale(0.97);
+  }
+
+  .pill-secondary {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--blue);
+  }
+
+  .pill-primary {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .pill-primary:hover {
+    background: var(--blue-hover);
+  }
+
+  /* Main Stage Area */
+  .stage-area {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  #mainCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    touch-action: none;
+    display: block;
+  }
+
+  /* Apple Store Welcome Hero Card */
+  .welcome-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 15;
+    overflow-y: auto;
+  }
+
+  .welcome-overlay.hidden-hero {
+    display: none !important;
+  }
+
+  .welcome-card {
+    background: var(--card);
+    border-radius: 28px;
+    padding: 28px 22px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  .welcome-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    margin: 0 0 6px;
+  }
+
+  .welcome-title {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+
+  .welcome-title span {
+    color: var(--muted);
+  }
+
+  .welcome-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  .hero-upload-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 15px;
+    box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+    margin-bottom: 10px;
+  }
+
+  .hero-blank-btn {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--blue);
+  }
+
+  .welcome-badges {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(210, 210, 215, 0.5);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .w-badge {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .w-badge div {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  /* Video & Timeline Bar */
+  .playback-bar {
+    background: var(--card);
+    border-top: 1px solid rgba(210, 210, 215, 0.7);
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .time-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+    direction: ltr;
+  }
+
+  .time-pill b {
+    color: var(--ink);
+  }
+
+  .clip-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .mini-chip {
+    background: var(--bg);
+    border: none;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mini-chip.danger {
+    background: #fff0f0;
+    color: #d93025;
+  }
+
+  .timeline-strip {
+    height: 62px;
+    background: #fbfbfd;
+    border-top: 1px solid rgba(210, 210, 215, 0.6);
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-shrink: 0;
+    direction: ltr;
+  }
+
+  .timeline-track {
+    position: relative;
+    height: 100%;
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .tl-clip {
+    height: 40px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .tl-clip.active {
+    border-color: var(--blue);
+    background: #f0f7ff;
+  }
+
+  .tl-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--blue);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* White Apple Inspector Card */
+  .inspector-panel {
+    background: var(--card);
+    border-top: 1px solid rgba(210, 210, 215, 0.7);
+    padding: 12px 14px;
+    max-height: 32vh;
+    min-height: 126px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .slider-card {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .slider-head span:last-child {
+    color: var(--blue);
+    direction: ltr;
+  }
+
+  input[type="range"].apple-range {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
     height: 4px;
-    background: #e5e5ea;
+    background: #dcdce1;
     border-radius: 99px;
     outline: none;
   }
-  input[type="range"].apple-slider::-webkit-slider-thumb {
+
+  input[type="range"].apple-range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #ffffff;
-    border: 0.5px solid rgba(0, 0, 0, 0.14);
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     cursor: pointer;
-    transition: transform 0.1s ease;
   }
-  input[type="range"].apple-slider::-webkit-slider-thumb:active {
-    transform: scale(1.12);
+
+  .chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
   }
-  .apple-card-shadow {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+
+  .opt-chip {
+    background: var(--bg);
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
   }
-  .apple-pill-btn {
-    transition: all 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  .opt-chip.active {
+    background: #eef6ff;
+    border-color: var(--blue);
+    color: var(--blue);
   }
-  .apple-pill-btn:active {
-    transform: scale(0.97);
+
+  .color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--line);
+    cursor: pointer;
   }
-  .tool-tab.active {
-    color: #0071e3;
-    background: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  .color-dot.active {
+    box-shadow: 0 0 0 2px var(--blue);
+    transform: scale(1.1);
   }
-  .timeline-clip.selected {
-    outline: 2px solid #0071e3;
-    outline-offset: 1px;
+
+  .text-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .apple-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .apple-input:focus {
+    border-color: var(--blue);
+  }
+
+  /* Bottom Apple Dock */
+  .bottom-dock {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(210, 210, 215, 0.7);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 6px;
+    flex-shrink: 0;
+  }
+
+  .dock-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    padding: 6px 2px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .dock-btn span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .dock-btn.active {
+    color: var(--blue);
+    background: #f0f7ff;
+  }
+
+  /* EXPORT MODAL — Strictly hidden by default, only visible when .open is added */
+  .export-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .export-modal.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    background: var(--card);
+    border-radius: 26px;
+    padding: 20px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    text-align: center;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(210, 210, 215, 0.6);
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .fmt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+
+  .fmt-btn {
+    padding: 10px 6px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .fmt-btn.active {
+    border-color: var(--blue);
+    background: #eef6ff;
+    color: var(--blue);
+  }
+
+  .preview-box {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+
+  .preview-box img, .preview-box video {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 12px;
+  }
+
+  .toast-pill {
+    position: fixed;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(29, 29, 31, 0.92);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 200;
+    pointer-events: none;
   }
 </style>
 </head>
-<body class="flex flex-col h-full w-full bg-applebg text-appleink">
+<body>
 
-  <!-- ==================== 1. APPLE TRANSLUCENT TOP BAR ==================== -->
-  <header class="apple-glass h-12 px-3 sm:px-5 border-b border-appleline/70 flex items-center justify-between gap-2 shrink-0 z-30">
-    <!-- Brand & Undo/Redo -->
-    <div class="flex items-center gap-2">
-      <div class="flex items-center gap-2">
-        <div class="w-7 h-7 rounded-lg bg-appleink text-white flex items-center justify-center text-sm font-bold shadow-xs">
-          
-        </div>
-        <span class="font-bold text-sm sm:text-base tracking-tight text-appleink">
-          استوديو الإبداع
-        </span>
-      </div>
-      <div class="h-4 w-[1px] bg-appleline mx-1"></div>
-      <button id="btnUndo" title="تراجع" disabled class="w-8 h-8 rounded-full bg-white border border-appleline/80 text-appleink flex items-center justify-center text-xs hover:bg-gray-50 disabled:opacity-30 apple-pill-btn">
-        ↩
-      </button>
-      <button id="btnRedo" title="إعادة" disabled class="w-8 h-8 rounded-full bg-white border border-appleline/80 text-appleink flex items-center justify-center text-xs hover:bg-gray-50 disabled:opacity-30 apple-pill-btn">
-        ↪
-      </button>
+  <!-- Accessible Native File Input -->
+  <input id="mediaInput" class="sr-file-input" type="file" accept="image/*,video/*" multiple>
+
+  <!-- 1. APPLE FROSTED TOP NAVIGATION -->
+  <header class="apple-topbar">
+    <div class="brand-group">
+      <div class="apple-logo-badge"></div>
+      <span class="brand-title">استوديو التصميم</span>
+      <button id="btnUndo" type="button" class="icon-pill" title="تراجع" disabled>↩</button>
+      <button id="btnRedo" type="button" class="icon-pill" title="إعادة" disabled>↪</button>
     </div>
 
-    <!-- Center Aspect Ratio & Grid -->
-    <div class="flex items-center gap-1.5">
-      <select id="ratioSelect" aria-label="أبعاد المشروع" class="bg-white border border-appleline/80 text-appleink text-xs font-semibold rounded-full px-3 py-1.5 outline-none focus:border-appleblue cursor-pointer shadow-2xs">
-        <option value="0">الأبعاد: تلقائي</option>
-        <option value="0.5625">9:16 ستوري / ريلز</option>
-        <option value="1.7778">16:9 يوتيوب</option>
-        <option value="1">1:1 مربع</option>
-        <option value="0.8">4:5 بورتريه</option>
+    <div class="action-group">
+      <select id="ratioSelect" class="apple-select" aria-label="أبعاد المشروع">
+        <option value="0">أصلي</option>
+        <option value="0.5625">9:16</option>
+        <option value="1.7778">16:9</option>
+        <option value="1">1:1</option>
+        <option value="0.8">4:5</option>
       </select>
-      <button id="btnGrid" title="شبكة المحاذاة" class="w-8 h-8 rounded-full bg-white border border-appleline/80 text-applemuted flex items-center justify-center text-xs hover:text-appleink apple-pill-btn">
-        #
-      </button>
-    </div>
-
-    <!-- Left Import & Export Pill Buttons -->
-    <div class="flex items-center gap-1.5">
-      <button id="btnQuickImport" class="px-3 py-1.5 rounded-full bg-white border border-appleline/80 hover:border-appleblue text-appleblue text-xs font-bold flex items-center gap-1 apple-pill-btn shadow-2xs">
-        <span>+</span><span>وسائط</span>
-      </button>
-      <button id="btnExport" class="px-3.5 py-1.5 rounded-full bg-appleblue hover:bg-applebluehover text-white text-xs sm:text-sm font-semibold flex items-center gap-1 apple-pill-btn shadow-xs">
-        <span>تصدير</span>
-      </button>
+      <label for="mediaInput" class="pill-btn pill-secondary">+ وسائط</label>
+      <button id="btnOpenExport" type="button" class="pill-btn pill-primary">تصدير</button>
     </div>
   </header>
 
-  <!-- ==================== 2. MAIN STUDIO WORKSPACE ==================== -->
-  <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+  <!-- 2. STAGE PREVIEW & APPLE WELCOME HERO -->
+  <main class="stage-area">
+    <canvas id="mainCanvas"></canvas>
 
-    <!-- Inspector Panel (White Apple Card on Mobile Bottom / Desktop Side) -->
-    <aside class="order-2 lg:order-1 lg:w-80 xl:w-96 bg-applecard border-t lg:border-t-0 lg:border-l border-appleline/70 flex flex-col shrink-0 z-20 max-h-[34vh] lg:max-h-full">
-      <div class="px-4 py-2.5 border-b border-appleline/60 flex items-center justify-between bg-applecard">
-        <span id="inspectorTitle" class="text-xs font-bold text-appleink flex items-center gap-1.5">
-          <span>🖼️</span> <span>الوسائط والخلفيات</span>
-        </span>
-        <span id="inspectorBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-applebg text-applemuted font-medium">
-          جاهز
-        </span>
-      </div>
-      <div id="inspectorBody" class="p-3.5 overflow-y-auto flex-1 space-y-3 text-xs">
-        <!-- Populated dynamically -->
-      </div>
-    </aside>
+    <div id="welcomeOverlay" class="welcome-overlay">
+      <div class="welcome-card">
+        <p class="welcome-eyebrow">استوديو التصميم المتكامل</p>
+        <h1 class="welcome-title">صمّم. <span>الطريقة الأجمل لتحرير الصور والفيديو.</span></h1>
+        <p class="welcome-desc">
+          اختر صورة أو مقطع فيديو من جهازك للبدء بالتعديل فوراً — قص، فلاتر سينمائية، نصوص عربية، وتصدير عالي الدقة.
+        </p>
 
-    <!-- Center Canvas Stage + Timeline Column -->
-    <div class="order-1 lg:order-2 flex-1 min-h-0 flex flex-col bg-applebg overflow-hidden">
+        <label for="mediaInput" class="pill-btn pill-primary hero-upload-btn">
+          <span>📷</span>
+          <span>اختر صورة أو فيديو من الاستوديو</span>
+        </label>
 
-      <!-- CANVAS PREVIEW STAGE -->
-      <main id="stageWrap" class="flex-1 min-h-0 relative flex items-center justify-center p-3 sm:p-5 overflow-hidden">
-        <canvas id="mainCanvas" class="max-w-full max-h-full rounded-2xl shadow-lg bg-white touch-none block"></canvas>
+        <button id="btnStartBlank" type="button" class="pill-btn hero-blank-btn">
+          أو ابدأ بتصميم جديد على خلفية بيضاء ‹
+        </button>
 
-        <!-- APPLE STORE STYLE WELCOME HERO OVERLAY (CLEAR UPLOAD CTA) -->
-        <div id="emptyOverlay" class="absolute inset-0 bg-applebg/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 z-10 overflow-y-auto">
-          <div class="bg-applecard rounded-3xl p-6 sm:p-8 max-w-lg w-full apple-card-shadow border border-white text-center space-y-5">
-            <div class="space-y-1.5">
-              <p class="text-xs font-bold tracking-wide text-appleblue">استوديو الإبداع المتكامل</p>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-appleink tracking-tight leading-tight">
-                صمّم. <span class="text-applemuted font-bold">الطريقة الأجمل لتحرير الصور والفيديو.</span>
-              </h1>
-              <p class="text-xs sm:text-sm text-applemuted leading-relaxed pt-1">
-                ارفع صورتك أو مقطع الفيديو الآن للبدء بالتعديل الاحترافي — قص، فلاتر سينمائية، نصوص عربية، وتصدير فوري على جهازك.
-              </p>
-            </div>
-
-            <!-- Primary Prominent Blue Apple CTA Button -->
-            <div class="space-y-2.5 pt-1">
-              <button id="btnStartMedia" class="w-full py-3.5 px-6 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md apple-pill-btn">
-                <span>📷</span>
-                <span>اختر صورة أو فيديو من الاستوديو</span>
-              </button>
-
-              <button id="btnStartBlank" class="w-full py-2.5 px-5 rounded-full bg-applebg hover:bg-gray-200/80 text-appleblue font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 apple-pill-btn">
-                <span>أو ابدأ بتصميم جديد على خلفية جاهزة</span>
-                <span>‹</span>
-              </button>
-            </div>
-
-            <!-- Feature Pills -->
-            <div class="pt-3 border-t border-appleline/50 grid grid-cols-3 gap-2 text-[11px] text-applemuted font-medium">
-              <div class="bg-applebg rounded-2xl py-2 px-1">
-                <div class="text-base mb-0.5">🔒</div>
-                <span>خصوصية 100%</span>
-              </div>
-              <div class="bg-applebg rounded-2xl py-2 px-1">
-                <div class="text-base mb-0.5">🎬</div>
-                <span>صور وفيديو</span>
-              </div>
-              <div class="bg-applebg rounded-2xl py-2 px-1">
-                <div class="text-base mb-0.5">✨</div>
-                <span>تصدير 4K</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Floating Layer Quick Action Pill -->
-        <div id="layerQuickBar" hidden class="absolute top-3 left-1/2 -translate-x-1/2 apple-glass border border-appleline/80 rounded-full px-3.5 py-1.5 flex items-center gap-2.5 shadow-md z-20">
-          <button data-qact="front" class="text-[11px] font-semibold text-appleink hover:text-appleblue">للأمام ⬆</button>
-          <span class="text-appleline">|</span>
-          <button data-qact="dup" class="text-[11px] font-semibold text-appleink hover:text-appleblue">تكرار ❐</button>
-          <span class="text-appleline">|</span>
-          <button data-qact="del" class="text-[11px] font-semibold text-red-600 hover:text-red-500">حذف</button>
-        </div>
-      </main>
-
-      <!-- PLAYBACK & CLIP ACTION BAR -->
-      <div class="bg-applecard border-t border-appleline/70 px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-1.5">
-          <button id="btnPlayPause" class="w-8 h-8 rounded-full bg-appleblue text-white font-bold flex items-center justify-center text-xs shadow-xs hover:bg-applebluehover apple-pill-btn">
-            ▶
-          </button>
-          <button id="btnStop" title="البداية" class="w-7 h-7 rounded-full bg-applebg border border-appleline/70 text-appleink flex items-center justify-center text-[11px] hover:bg-gray-200/70">
-            ⏮
-          </button>
-          <div class="text-[11px] font-mono text-applemuted bg-applebg px-2.5 py-1 rounded-full border border-appleline/60" dir="ltr">
-            <span id="timeNow" class="text-appleink font-bold">00:00.0</span> / <span id="timeTotal">00:05.0</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-1.5 overflow-x-auto">
-          <button id="btnSplit" title="تقسيم المقطع" class="px-2.5 py-1 rounded-full bg-applebg hover:bg-gray-200/70 text-appleink text-[11px] font-semibold flex items-center gap-1 shrink-0 apple-pill-btn">
-            <span>✂️</span><span>تقسيم</span>
-          </button>
-          <button id="btnDupClip" title="تكرار" class="px-2.5 py-1 rounded-full bg-applebg hover:bg-gray-200/70 text-appleink text-[11px] font-semibold flex items-center gap-1 shrink-0 apple-pill-btn">
-            <span>❐</span><span class="hidden sm:inline">تكرار</span>
-          </button>
-          <button id="btnDelClip" title="حذف" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold flex items-center gap-1 shrink-0 apple-pill-btn">
-            <span>🗑</span><span class="hidden sm:inline">حذف</span>
-          </button>
-          <button id="btnAddAudio" title="إضافة صوت" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-appleblue text-[11px] font-bold flex items-center gap-1 shrink-0 apple-pill-btn">
-            <span>🎵</span><span>صوت</span>
-          </button>
+        <div class="welcome-badges">
+          <div class="w-badge"><div>🔒</div>خصوصية 100%</div>
+          <div class="w-badge"><div>🎬</div>صور وفيديو</div>
+          <div class="w-badge"><div>✨</div>تصدير 4K</div>
         </div>
       </div>
+    </div>
+  </main>
 
-      <!-- CLEAN MULTI-TRACK TIMELINE -->
-      <div id="timelineWrap" class="h-28 sm:h-32 bg-[#fbfbfd] border-t border-appleline/70 relative overflow-x-auto overflow-y-hidden select-none shrink-0" dir="ltr">
-        <div id="timelineInner" class="relative h-full min-w-full" style="width: 800px;">
-          <div id="timeRuler" class="h-5 border-b border-appleline/60 bg-applebg/70 relative cursor-pointer"></div>
-          <div class="h-7 border-b border-appleline/40 relative flex items-center px-2" id="trackOverlay"></div>
-          <div class="h-10 border-b border-appleline/40 relative flex items-center px-2 bg-applebg/40" id="trackMain"></div>
-          <div class="h-6 relative flex items-center px-2" id="trackAudio"></div>
+  <!-- 3. PLAYBACK & MULTI-TRACK TIMELINE -->
+  <div class="playback-bar">
+    <div class="brand-group">
+      <button id="btnPlayPause" type="button" class="icon-pill" style="background:var(--blue);color:#fff;border:none;">▶</button>
+      <div class="time-pill"><b id="timeNow">00:00</b> / <span id="timeTotal">00:05</span></div>
+    </div>
 
-          <!-- Apple Blue Playhead -->
-          <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-appleblue z-20 pointer-events-none" style="left: 0px;">
-            <div class="w-3 h-3 -ml-[5px] bg-appleblue rounded-full border-2 border-white shadow"></div>
-          </div>
-        </div>
-      </div>
-
+    <div class="clip-actions">
+      <button id="btnSplitClip" type="button" class="mini-chip">✂️ تقسيم</button>
+      <button id="btnDupClip" type="button" class="mini-chip">❐ تكرار</button>
+      <select id="speedSelect" class="apple-select" style="padding:3px 8px;font-size:11px;" aria-label="السرعة">
+        <option value="1">1x</option>
+        <option value="0.5">0.5x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+      <button id="btnDelClip" type="button" class="mini-chip danger">🗑 حذف</button>
     </div>
   </div>
 
-  <!-- ==================== 3. APPLE SEGMENTED BOTTOM TOOLBAR ==================== -->
-  <nav id="toolTabs" class="apple-glass border-t border-appleline/70 px-1.5 py-1.5 flex items-center justify-around gap-1 overflow-x-auto shrink-0 z-30">
-    <button data-tool="media" class="tool-tab active flex-1 min-w-[54px] py-1.5 px-1 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🖼️</span><span>الوسائط</span>
-    </button>
-    <button data-tool="adjust" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🎚️</span><span>تعديل</span>
-    </button>
-    <button data-tool="filters" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🎨</span><span>فلاتر</span>
-    </button>
-    <button data-tool="effects" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">✨</span><span>تأثيرات</span>
-    </button>
-    <button data-tool="text" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🔤</span><span>نص</span>
-    </button>
-    <button data-tool="stickers" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">💠</span><span>ملصقات</span>
-    </button>
-    <button data-tool="draw" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🖌️</span><span>رسم</span>
-    </button>
-    <button data-tool="transform" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">✂️</span><span>قص</span>
-    </button>
+  <div class="timeline-strip" id="timelineStrip">
+    <div class="timeline-track" id="timelineTrack">
+      <div class="tl-playhead" id="playhead" style="left:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. WHITE APPLE INSPECTOR CARD -->
+  <section class="inspector-panel" id="inspectorPanel"></section>
+
+  <!-- 5. BOTTOM APPLE TOOL DOCK -->
+  <nav class="bottom-dock" id="toolDock">
+    <button type="button" class="dock-btn active" data-tool="adjust"><span>🎚️</span>تعديل</button>
+    <button type="button" class="dock-btn" data-tool="filters"><span>🎨</span>فلاتر</button>
+    <button type="button" class="dock-btn" data-tool="crop"><span>✂️</span>قص وتدوير</button>
+    <button type="button" class="dock-btn" data-tool="text"><span>🔤</span>نص</button>
+    <button type="button" class="dock-btn" data-tool="stickers"><span>😀</span>ملصقات</button>
+    <button type="button" class="dock-btn" data-tool="draw"><span>🖌️</span>رسم</button>
   </nav>
 
-  <!-- Hidden File Inputs -->
-  <input id="mediaInput" type="file" accept="image/*,video/*" multiple hidden>
-  <input id="audioInput" type="file" accept="audio/*" hidden>
-
-  <!-- ==================== 4. APPLE SHEET EXPORT MODAL ==================== -->
-  <div id="exportModal" hidden class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="bg-applecard rounded-3xl p-5 sm:p-6 max-w-md w-full text-center space-y-4 shadow-2xl border border-white">
-      <div class="flex items-center justify-between border-b border-appleline/60 pb-3">
-        <h2 class="font-bold text-base text-appleink">تصدير وحفظ المشروع</h2>
-        <button id="btnCloseModal" class="w-7 h-7 rounded-full bg-applebg text-applemuted hover:text-appleink text-xs font-bold">✕</button>
+  <!-- 6. EXPORT MODAL (Strictly closed on load; opens ONLY via .open class) -->
+  <div id="exportModal" class="export-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>تصدير وحفظ المشروع</h3>
+        <button id="btnCloseExport" type="button" class="icon-pill">✕</button>
       </div>
 
-      <div id="exportOptions" class="space-y-3.5 text-right">
-        <div>
-          <label class="block text-xs font-semibold text-applemuted mb-1.5">اختر صيغة الملف</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button data-expfmt="jpg" class="exp-fmt-btn py-2.5 rounded-2xl border-2 border-appleblue bg-blue-50/60 text-appleblue font-bold text-xs">صورة JPG</button>
-            <button data-expfmt="png" class="exp-fmt-btn py-2.5 rounded-2xl border border-appleline bg-applebg text-appleink font-semibold text-xs">صورة PNG</button>
-            <button data-expfmt="video" class="exp-fmt-btn py-2.5 rounded-2xl border border-appleline bg-applebg text-appleink font-semibold text-xs">فيديو MP4/WebM</button>
-          </div>
+      <div id="exportSetupView">
+        <div style="text-align:right;font-size:12px;font-weight:700;color:var(--muted);">صيغة التصدير</div>
+        <div class="fmt-grid">
+          <button type="button" class="fmt-btn active" data-fmt="jpg">صورة JPG</button>
+          <button type="button" class="fmt-btn" data-fmt="png">صورة PNG</button>
+          <button type="button" class="fmt-btn" data-fmt="video">فيديو WebM/MP4</button>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-applemuted mb-1.5">الجودة والدقة</label>
-          <select id="exportQuality" class="w-full bg-applebg border border-appleline/80 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-appleink outline-none">
-            <option value="1080">دقة عالية (1080p Full HD)</option>
-            <option value="720">دقة متوسطة سريعة (720p HD)</option>
-            <option value="2160">دقة فائقة للصور (4K Ultra)</option>
-          </select>
-        </div>
-        <button id="btnStartRender" class="w-full py-3 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-sm shadow-sm apple-pill-btn">
+
+        <div style="text-align:right;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">الدقة والجودة</div>
+        <select id="exportRes" class="apple-select" style="width:100%;padding:10px 14px;margin-bottom:14px;">
+          <option value="1080">دقة عالية (1080p Full HD)</option>
+          <option value="720">دقة متوسطة (720p HD)</option>
+          <option value="2160">دقة فائقة للصور (4K Ultra)</option>
+        </select>
+
+        <button id="btnRunExport" type="button" class="pill-btn pill-primary" style="width:100%;padding:12px;font-size:14px;">
           حفظ وتصدير الآن
         </button>
       </div>
 
-      <div id="exportProgressWrap" hidden class="py-5 space-y-3">
-        <div class="w-9 h-9 mx-auto border-3 border-appleblue border-t-transparent rounded-full animate-spin"></div>
-        <p id="exportStatusText" class="text-xs font-semibold text-appleink">جاري معالجة التصميم بأعلى جودة...</p>
-        <div class="w-full h-2 bg-applebg rounded-full overflow-hidden">
-          <div id="exportProgressBar" class="h-full bg-appleblue transition-all duration-150" style="width: 15%"></div>
-        </div>
+      <div id="exportLoadingView" hidden style="padding:24px 0;">
+        <p id="exportProgressMsg" style="font-size:13px;font-weight:700;margin:0;">جاري معالجة الملف بأعلى جودة...</p>
       </div>
 
-      <div id="exportResultWrap" hidden class="space-y-3.5">
-        <div class="bg-applebg rounded-2xl p-2.5 border border-appleline/60 flex items-center justify-center max-h-60 overflow-hidden">
-          <img id="exportPreviewImg" hidden class="max-h-56 rounded-xl object-contain" alt="المعاينة النهائية">
-          <video id="exportPreviewVid" hidden controls playsinline class="max-h-56 rounded-xl"></video>
+      <div id="exportDoneView" hidden>
+        <div class="preview-box">
+          <img id="exportedImg" hidden alt="المعاينة النهائية">
+          <video id="exportedVid" hidden controls playsinline></video>
         </div>
-        <p class="text-[11px] text-applemuted">اضغط مطولاً على الصورة للحفظ في الألبوم، أو استخدم زر التنزيل.</p>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <a id="btnDownloadFile" download="apple-studio-design.jpg" href="#" class="px-5 py-2.5 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-xs shadow-xs">
-            تنزيل الملف ⬇
-          </a>
-          <button id="btnShareFile" class="px-5 py-2.5 rounded-full bg-applebg border border-appleline text-appleink font-bold text-xs">
-            مشاركة 📤
-          </button>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 12px;">اضغط مطولاً على الصورة للحفظ، أو استخدم زر التنزيل.</p>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <a id="btnDownloadOut" href="#" download="design.jpg" class="pill-btn pill-primary">تنزيل الملف ⬇</a>
+          <button id="btnShareOut" type="button" class="pill-btn pill-secondary">مشاركة 📤</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Apple Floating Toast -->
-  <div id="toast" hidden class="fixed top-14 left-1/2 -translate-x-1/2 apple-glass border border-appleline text-appleink text-xs font-bold px-4 py-2 rounded-full shadow-lg z-50"></div>
+  <div id="toast" class="toast-pill" hidden></div>
 
 <script>
 (function() {
@@ -386,930 +788,525 @@ tailwind.config = {
   const $ = (id) => document.getElementById(id);
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const uid = () => 'id_' + Math.random().toString(36).slice(2, 9);
-  const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-  function showToast(msg) {
-    const t = $('toast');
-    t.textContent = msg;
-    t.hidden = false;
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.hidden = true; }, 2400);
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.hidden = true; }, 2200);
   }
 
-  function formatTime(sec) {
-    const s = Math.max(0, sec);
-    const mins = Math.floor(s / 60);
-    const secs = Math.floor(s % 60);
-    const tenths = Math.floor((s % 1) * 10);
-    return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0') + '.' + tenths;
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
-  const FONTS = [
-    { id: 'IBM Plex Sans Arabic', name: 'آي بي إم (أبل)' },
-    { id: 'Cairo', name: 'القاهرة (عصري)' },
-    { id: 'Tajawal', name: 'تجوّل (ناعم)' },
-    { id: 'Almarai', name: 'المراعي (هندسي)' },
-    { id: 'Amiri', name: 'أميري (كلاسيكي)' },
-    { id: 'Reem Kufi', name: 'ريم كوفي (زخرفي)' }
+  const FONTS = ['Cairo', 'Tajawal', 'Almarai', 'Amiri', 'Reem Kufi'];
+  const COLORS = ['#1d1d1f', '#ffffff', '#0071e3', '#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#af52de'];
+  const STICKERS = ['😀', '😍', '🥳', '🔥', '⭐', '❤️', '💯', '👑', '✨', '🎉', '⚡', '💎', '🚀', '🌸', '☀️', '🌙'];
+  const PRESETS = [
+    { name: 'أصلي', br: 100, ct: 100, sa: 100, wm: 0, vg: 0 },
+    { name: 'حيوي', br: 105, ct: 115, sa: 145, wm: 5, vg: 0 },
+    { name: 'دافئ', br: 103, ct: 106, sa: 115, wm: 35, vg: 0 },
+    { name: 'بارد', br: 100, ct: 106, sa: 105, wm: -35, vg: 0 },
+    { name: 'أبيض وأسود', br: 100, ct: 118, sa: 0, wm: 0, vg: 0 },
+    { name: 'درامي', br: 92, ct: 138, sa: 108, wm: 0, vg: 35 },
+    { name: 'باهت', br: 108, ct: 85, sa: 80, wm: 10, vg: 0 },
+    { name: 'سينمائي', br: 95, ct: 122, sa: 90, wm: -15, vg: 40 }
   ];
 
-  const PALETTE = [
-    '#1d1d1f', '#ffffff', '#0071e3', '#34c759', '#ff9500',
-    '#ff3b30', '#af52de', '#ff2d55', '#5ac8fa', '#ffcc00'
-  ];
-
-  const FILTERS = [
-    { id: 'none', name: 'أصلي', br: 100, ct: 100, sa: 100, wm: 0, vg: 0, sh: 0, tint: null, grad: 'from-gray-200 to-gray-400' },
-    { id: 'vivid', name: 'زاهي (Vivid)', br: 106, ct: 114, sa: 142, wm: 6, vg: 0, sh: 15, tint: null, grad: 'from-sky-400 to-blue-600' },
-    { id: 'warm', name: 'دافئ (Warm)', br: 104, ct: 106, sa: 115, wm: 34, vg: 10, sh: 0, tint: 'rgba(255,149,0,0.08)', grad: 'from-amber-300 to-orange-500' },
-    { id: 'cool', name: 'بارد (Cool)', br: 101, ct: 108, sa: 105, wm: -32, vg: 10, sh: 10, tint: 'rgba(0,113,227,0.08)', grad: 'from-cyan-300 to-indigo-500' },
-    { id: 'drama', name: 'درامي', br: 94, ct: 132, sa: 92, wm: -8, vg: 35, sh: 25, tint: null, grad: 'from-slate-600 to-slate-900' },
-    { id: 'mono', name: 'أحادي (Mono)', br: 102, ct: 125, sa: 0, wm: 0, vg: 20, sh: 20, tint: null, grad: 'from-zinc-400 to-zinc-800' },
-    { id: 'noir', name: 'نوار (Noir)', br: 92, ct: 148, sa: 0, wm: 0, vg: 45, sh: 30, tint: null, grad: 'from-neutral-700 to-black' },
-    { id: 'soft', name: 'ناعم', br: 108, ct: 86, sa: 85, wm: 10, vg: 0, sh: 0, tint: 'rgba(255,255,255,0.08)', grad: 'from-rose-200 to-stone-400' }
-  ];
-
-  const EFFECTS = [
-    { id: 'none', name: 'بدون تأثير', icon: '⚪' },
-    { id: 'flash', name: 'وميض سينمائي', icon: '⚡' },
-    { id: 'shake', name: 'اهتزاز حيوي', icon: '📳' },
-    { id: 'grain', name: 'حبيبات فيلم', icon: '🎞️' },
-    { id: 'frame', name: 'إطار أبيض أنيق', icon: '🖼️' },
-    { id: 'duotone', name: 'تدرج أزرق', icon: '🌊' },
-    { id: 'pulse', name: 'تقريب نابض', icon: '🔍' }
-  ];
-
-  const ANIMATIONS = [
-    { id: 'none', name: 'ثابت' },
-    { id: 'fade', name: 'تلاشي ناعم' },
-    { id: 'pop', name: 'انبثاق' },
-    { id: 'slideUp', name: 'صعود للأعلى' },
-    { id: 'zoomIn', name: 'تقريب تدريجي' }
-  ];
-
-  const STICKERS = [
-    '✨','🔥','❤️','😍','🥳','😎','💯','👑','⚡','🎬',
-    '🎵','🌟','💎','🚀','🎯','🏆','💡','📌','✅','🎉',
-    '🌸','🦋','☀️','🌙','🌈','☕','🍏','⌚','📱','💻'
-  ];
-
-  const SHAPES = [
-    { id: 'rect', name: 'بطاقة' },
-    { id: 'pill', name: 'شريط دائري' },
-    { id: 'circle', name: 'دائرة' },
-    { id: 'badge', name: 'إطار مفرغ' }
-  ];
-
-  const BG_TEMPLATES = [
-    { name: 'أبيض أبل', c1: '#ffffff', c2: '#f5f5f7', darkText: true },
-    { name: 'رمادي ناعم', c1: '#e8e8ed', c2: '#d2d2d7', darkText: true },
-    { name: 'أزرق سماوي', c1: '#0071e3', c2: '#42a1ff', darkText: false },
-    { name: 'أسود تيتانيوم', c1: '#1d1d1f', c2: '#3a3a3c', darkText: false },
-    { name: 'غروب دافئ', c1: '#ff9500', c2: '#ff3b30', darkText: false },
-    { name: 'أرجواني ملكي', c1: '#5856d6', c2: '#af52de', darkText: false }
-  ];
-
-  const mediaPool = new Map();
-  let audioAsset = null;
-
+  const mediaBank = new Map();
   let state = {
     ratio: 0,
-    showGrid: false,
     clips: [],
     overlays: [],
-    strokes: [],
-    muteVideoAudio: false
+    strokes: []
   };
 
   let ui = {
-    tool: 'media',
-    currentTime: 0,
+    tool: 'adjust',
+    time: 0,
     playing: false,
-    selectedClipId: null,
-    selectedOverlayId: null,
+    selClipId: null,
+    selOvId: null,
     brushColor: '#0071e3',
     brushSize: 8,
-    brushGlow: false,
-    pxPerSec: 65,
-    exportFormat: 'jpg'
+    exportFmt: 'jpg'
   };
 
-  let historyStack = [];
-  let historyIdx = -1;
+  let history = [];
+  let histIdx = -1;
 
-  function pushHistory() {
-    const snap = JSON.stringify(state);
-    if (historyStack[historyIdx] === snap) return;
-    historyStack = historyStack.slice(0, historyIdx + 1);
-    historyStack.push(snap);
-    if (historyStack.length > 35) historyStack.shift();
-    historyIdx = historyStack.length - 1;
-    updateHistoryButtons();
+  function saveSnapshot() {
+    const json = JSON.stringify(state);
+    if (history[histIdx] === json) return;
+    history = history.slice(0, histIdx + 1);
+    history.push(json);
+    if (history.length > 30) history.shift();
+    histIdx = history.length - 1;
+    $('btnUndo').disabled = histIdx <= 0;
+    $('btnRedo').disabled = histIdx >= history.length - 1;
   }
 
-  function updateHistoryButtons() {
-    $('btnUndo').disabled = historyIdx <= 0;
-    $('btnRedo').disabled = historyIdx >= historyStack.length - 1;
-  }
-
-  $('btnUndo').onclick = () => {
-    if (historyIdx > 0) {
-      historyIdx--;
-      state = JSON.parse(historyStack[historyIdx]);
-      recalculateTimeline();
-      renderInspector();
-      renderFrame();
-      updateHistoryButtons();
+  function restoreSnapshot(idx) {
+    state = JSON.parse(history[idx]);
+    ui.selOvId = null;
+    if (!state.clips.some(c => c.id === ui.selClipId)) {
+      ui.selClipId = state.clips[0] ? state.clips[0].id : null;
     }
-  };
-
-  $('btnRedo').onclick = () => {
-    if (historyIdx < historyStack.length - 1) {
-      historyIdx++;
-      state = JSON.parse(historyStack[historyIdx]);
-      recalculateTimeline();
-      renderInspector();
-      renderFrame();
-      updateHistoryButtons();
-    }
-  };
-
-  function getTotalDuration() {
-    let maxT = 0;
-    state.clips.forEach(c => { maxT = Math.max(maxT, c.start + c.duration); });
-    state.overlays.forEach(o => { maxT = Math.max(maxT, o.start + o.duration); });
-    return Math.max(maxT, state.clips.length ? 1 : 5);
+    syncTimeline();
+    renderPanel();
+    renderCanvas();
+    $('btnUndo').disabled = histIdx <= 0;
+    $('btnRedo').disabled = histIdx >= history.length - 1;
   }
 
-  function recalculateTimeline() {
+  $('btnUndo').onclick = () => { if (histIdx > 0) { histIdx--; restoreSnapshot(histIdx); } };
+  $('btnRedo').onclick = () => { if (histIdx < history.length - 1) { histIdx++; restoreSnapshot(histIdx); } };
+
+  function totalDuration() {
+    let d = 0;
+    state.clips.forEach(c => { d += c.duration; });
+    return Math.max(d, state.clips.length ? 1 : 5);
+  }
+
+  function activeClip() {
     let cursor = 0;
-    state.clips.forEach(c => {
-      c.start = cursor;
+    for (let i = 0; i < state.clips.length; i++) {
+      const c = state.clips[i];
+      if (ui.time >= cursor && ui.time < cursor + c.duration) {
+        return { clip: c, localTime: ui.time - cursor, start: cursor };
+      }
       cursor += c.duration;
-    });
-    const total = getTotalDuration();
-    if (ui.currentTime > total) ui.currentTime = total;
-    $('timeTotal').textContent = formatTime(total);
-    $('timeNow').textContent = formatTime(ui.currentTime);
-    renderTimelineDOM();
+    }
+    const last = state.clips[state.clips.length - 1];
+    return last ? { clip: last, localTime: 0, start: Math.max(0, cursor - last.duration) } : null;
   }
 
-  function createDefaultClip(mediaId, dur) {
+  function selectedClip() {
+    return state.clips.find(c => c.id === ui.selClipId) || (activeClip() && activeClip().clip) || null;
+  }
+
+  function makeClip(mediaId, dur) {
     return {
       id: uid(),
       mediaId,
-      start: 0,
       duration: dur,
       trimStart: 0,
       speed: 1,
-      scale: 1,
+      zoom: 1,
       panX: 0,
       panY: 0,
       rot: 0,
       fh: false,
       fv: false,
-      adj: { br: 100, ct: 100, sa: 100, wm: 0, vg: 0, sh: 0 },
-      filterId: 'none',
-      effectId: 'none',
-      anim: 'none'
+      br: 100,
+      ct: 100,
+      sa: 100,
+      wm: 0,
+      vg: 0
     };
   }
 
-  function addBlankTemplate(tpl) {
-    const id = uid();
-    mediaPool.set(id, {
-      type: 'bg',
-      c1: tpl.c1,
-      c2: tpl.c2,
-      width: 1080,
-      height: 1920,
-      duration: 5
-    });
-    const clip = createDefaultClip(id, 5);
-    state.clips.push(clip);
-    ui.selectedClipId = clip.id;
-    $('emptyOverlay').hidden = true;
-    recalculateTimeline();
-    pushHistory();
-    renderInspector();
-    renderFrame();
-    showToast('تم إنشاء خلفية: ' + tpl.name);
-  }
-
-  function handleMediaFiles(fileList) {
-    if (!fileList || !fileList.length) return;
-    Array.from(fileList).forEach(file => {
+  function addMediaFiles(files) {
+    if (!files || !files.length) return;
+    Array.from(files).forEach(file => {
       const url = URL.createObjectURL(file);
-      const isVideo = file.type.startsWith('video/');
       const id = uid();
-
-      if (isVideo) {
+      if (file.type.startsWith('video/')) {
         const vid = document.createElement('video');
         vid.src = url;
         vid.muted = true;
         vid.playsInline = true;
         vid.preload = 'auto';
         vid.onloadedmetadata = () => {
-          const dur = Math.min(60, Math.max(1, vid.duration || 5));
-          mediaPool.set(id, {
-            type: 'video',
-            el: vid,
-            width: vid.videoWidth || 1280,
-            height: vid.videoHeight || 720,
-            duration: dur
-          });
-          const clip = createDefaultClip(id, dur);
-          state.clips.push(clip);
-          ui.selectedClipId = clip.id;
-          $('emptyOverlay').hidden = true;
-          recalculateTimeline();
-          pushHistory();
-          renderInspector();
-          seekVideosTo(ui.currentTime, true);
-          showToast('تم إضافة الفيديو بنجاح');
+          const dur = clamp(vid.duration || 5, 1, 60);
+          mediaBank.set(id, { type: 'video', el: vid, w: vid.videoWidth || 1280, h: vid.videoHeight || 720, dur });
+          const c = makeClip(id, dur);
+          state.clips.push(c);
+          ui.selClipId = c.id;
+          $('welcomeOverlay').classList.add('hidden-hero');
+          syncTimeline();
+          renderPanel();
+          seekVideos(true);
+          saveSnapshot();
+          toast('تم إضافة الفيديو بنجاح');
         };
       } else {
         const img = new Image();
         img.onload = () => {
-          mediaPool.set(id, {
-            type: 'image',
-            el: img,
-            width: img.naturalWidth || 1080,
-            height: img.naturalHeight || 1080,
-            duration: 4
-          });
-          const clip = createDefaultClip(id, 4);
-          state.clips.push(clip);
-          ui.selectedClipId = clip.id;
-          $('emptyOverlay').hidden = true;
-          recalculateTimeline();
-          pushHistory();
-          renderInspector();
-          renderFrame();
-          showToast('تم إضافة الصورة بنجاح');
+          mediaBank.set(id, { type: 'image', el: img, w: img.naturalWidth || 1080, h: img.naturalHeight || 1080, dur: 4 });
+          const c = makeClip(id, 4);
+          state.clips.push(c);
+          ui.selClipId = c.id;
+          $('welcomeOverlay').classList.add('hidden-hero');
+          syncTimeline();
+          renderPanel();
+          renderCanvas();
+          saveSnapshot();
+          toast('تم إضافة الصورة بنجاح');
         };
         img.src = url;
       }
     });
   }
 
-  $('mediaInput').onchange = function() {
-    handleMediaFiles(this.files);
+  $('mediaInput').addEventListener('change', function() {
+    addMediaFiles(this.files);
     this.value = '';
-  };
+  });
 
-  $('btnStartMedia').onclick = $('btnQuickImport').onclick = () => $('mediaInput').click();
   $('btnStartBlank').onclick = () => {
+    const id = uid();
+    mediaBank.set(id, { type: 'blank', w: 1080, h: 1920, dur: 5 });
+    const c = makeClip(id, 5);
+    state.clips.push(c);
+    ui.selClipId = c.id;
     if (!state.ratio) {
       state.ratio = 0.5625;
       $('ratioSelect').value = '0.5625';
     }
-    addBlankTemplate(BG_TEMPLATES[0]);
+    $('welcomeOverlay').classList.add('hidden-hero');
+    syncTimeline();
+    renderPanel();
+    renderCanvas();
+    saveSnapshot();
   };
 
-  $('audioInput').onchange = function() {
-    const file = this.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const aud = new Audio(url);
-    aud.preload = 'auto';
-    aud.onloadedmetadata = () => {
-      audioAsset = {
-        el: aud,
-        name: file.name,
-        volume: 0.85,
-        muted: false
-      };
-      renderTimelineDOM();
-      renderInspector();
-      showToast('تم إضافة المسار الصوتي');
-    };
-    this.value = '';
-  };
-
-  $('btnAddAudio').onclick = () => $('audioInput').click();
-
-  /* ==========================================================================
-     CANVAS RENDERING ENGINE
-     ========================================================================== */
+  /* Canvas Renderer */
   const canvas = $('mainCanvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const offCanvas = document.createElement('canvas');
-  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+  const tempCv = document.createElement('canvas');
+  const tempCtx = tempCv.getContext('2d', { willReadFrequently: true });
 
-  function getCanvasDimensions(maxDim = 1080) {
-    let ratio = state.ratio;
-    if (!ratio && state.clips.length > 0) {
-      const firstMedia = mediaPool.get(state.clips[0].mediaId);
-      if (firstMedia) ratio = firstMedia.width / firstMedia.height;
+  function canvasSize(maxSide) {
+    let r = state.ratio;
+    if (!r && state.clips.length) {
+      const m = mediaBank.get(state.clips[0].mediaId);
+      if (m) r = m.w / m.h;
     }
-    if (!ratio) ratio = 16 / 9;
-
-    let w, h;
-    if (ratio >= 1) {
-      w = maxDim;
-      h = Math.round(maxDim / ratio);
-    } else {
-      h = maxDim;
-      w = Math.round(maxDim * ratio);
-    }
-    return { w: Math.max(2, w), h: Math.max(2, h) };
+    if (!r) r = 1;
+    return r >= 1
+      ? { w: maxSide, h: Math.max(2, Math.round(maxSide / r)) }
+      : { w: Math.max(2, Math.round(maxSide * r)), h: maxSide };
   }
 
-  function getActiveClipAt(t) {
-    for (let i = 0; i < state.clips.length; i++) {
-      const c = state.clips[i];
-      if (t >= c.start && t < c.start + c.duration) return c;
-    }
-    return state.clips[state.clips.length - 1] || null;
-  }
+  function applyAdjustments(c2d, w, h, clip) {
+    if (clip.br === 100 && clip.ct === 100 && clip.sa === 100 && !clip.wm && !clip.vg) return;
+    const im = c2d.getImageData(0, 0, w, h);
+    const d = im.data;
+    const b = clip.br / 100;
+    const c = clip.ct / 100;
+    const sa = clip.sa / 100;
+    const wm = clip.wm * 0.55;
+    const vg = clip.vg / 100;
+    const cx = w / 2, cy = h / 2, md = Math.hypot(cx, cy);
 
-  function applyColorAdjustments(targetCtx, w, h, clip) {
-    const f = FILTERS.find(x => x.id === clip.filterId) || FILTERS[0];
-    const br = (clip.adj.br / 100) * (f.br / 100);
-    const ct = (clip.adj.ct / 100) * (f.ct / 100);
-    const sa = (clip.adj.sa / 100) * (f.sa / 100);
-    const wm = (clip.adj.wm + f.wm) * 0.55;
-    const vg = clamp((clip.adj.vg + f.vg) / 100, 0, 1);
-    const sh = clamp(((clip.adj.sh || 0) + (f.sh || 0)) / 100, 0, 1);
-
-    if (Math.abs(br - 1) > 0.01 || Math.abs(ct - 1) > 0.01 || Math.abs(sa - 1) > 0.01 || Math.abs(wm) > 0.5 || vg > 0.01 || sh > 0.01) {
-      const imgData = targetCtx.getImageData(0, 0, w, h);
-      const d = imgData.data;
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const maxDist = Math.hypot(cx, cy);
-      const effectiveCt = ct * (1 + sh * 0.18);
-
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        let r = (d[i] * br - 128) * effectiveCt + 128;
-        let g = (d[i + 1] * br - 128) * effectiveCt + 128;
-        let b = (d[i + 2] * br - 128) * effectiveCt + 128;
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        r = lum + (r - lum) * sa + wm;
-        g = lum + (g - lum) * sa;
-        b = lum + (b - lum) * sa - wm;
-
-        if (vg > 0) {
-          const px = p % w;
-          const py = (p / w) | 0;
-          const distRatio = Math.hypot(px - cx, py - cy) / maxDist;
-          const factor = 1 - vg * distRatio * distRatio * 1.15;
-          r *= factor;
-          g *= factor;
-          b *= factor;
-        }
-        d[i] = r;
-        d[i + 1] = g;
-        d[i + 2] = b;
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+      let r = (d[i] * b - 128) * c + 128;
+      let g = (d[i + 1] * b - 128) * c + 128;
+      let bl = (d[i + 2] * b - 128) * c + 128;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * bl;
+      r = lum + (r - lum) * sa + wm;
+      g = lum + (g - lum) * sa;
+      bl = lum + (bl - lum) * sa - wm;
+      if (vg) {
+        const dist = Math.hypot((p % w) - cx, ((p / w) | 0) - cy) / md;
+        const f = 1 - vg * dist * dist * 1.1;
+        r *= f; g *= f; bl *= f;
       }
-      targetCtx.putImageData(imgData, 0, 0);
+      d[i] = r; d[i + 1] = g; d[i + 2] = bl;
     }
-
-    if (f.tint) {
-      targetCtx.fillStyle = f.tint;
-      targetCtx.fillRect(0, 0, w, h);
-    }
+    c2d.putImageData(im, 0, 0);
   }
 
-  function applyVisualEffect(targetCtx, w, h, effectId, localTime) {
-    if (!effectId || effectId === 'none') return;
-    targetCtx.save();
-    if (effectId === 'flash') {
-      const pulse = Math.max(0, Math.sin(localTime * 14));
-      if (pulse > 0.7) {
-        targetCtx.fillStyle = `rgba(255,255,255,${(pulse - 0.7) * 1.6})`;
-        targetCtx.fillRect(0, 0, w, h);
-      }
-    } else if (effectId === 'grain') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.06)';
-      for (let i = 0; i < 450; i++) {
-        const gx = ((Math.sin(i * 12.9898 + localTime * 50) * 43758.5453) % 1 + 1) % 1 * w;
-        const gy = ((Math.sin(i * 78.233 + localTime * 30) * 23421.631) % 1 + 1) % 1 * h;
-        targetCtx.fillRect(gx, gy, 2, 2);
-      }
-    } else if (effectId === 'frame') {
-      const pad = Math.min(w, h) * 0.04;
-      targetCtx.strokeStyle = '#ffffff';
-      targetCtx.lineWidth = Math.max(6, w * 0.014);
-      targetCtx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
-    } else if (effectId === 'duotone') {
-      const grad = targetCtx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, 'rgba(0, 113, 227, 0.22)');
-      grad.addColorStop(1, 'rgba(90, 200, 250, 0.22)');
-      targetCtx.globalCompositeOperation = 'screen';
-      targetCtx.fillStyle = grad;
-      targetCtx.fillRect(0, 0, w, h);
-    }
-    targetCtx.restore();
-  }
-
-  function computeAnimTransform(anim, elapsed, dur) {
-    let alpha = 1, scale = 1, offsetY = 0;
-    const inDur = Math.min(0.6, dur * 0.35);
-    const p = inDur > 0 ? clamp(elapsed / inDur, 0, 1) : 1;
-    const easeOut = 1 - Math.pow(1 - p, 3);
-
-    if (anim === 'fade') alpha = easeOut;
-    else if (anim === 'pop') { scale = 0.4 + 0.6 * easeOut; alpha = easeOut; }
-    else if (anim === 'slideUp') { offsetY = (1 - easeOut) * 0.12; alpha = easeOut; }
-    else if (anim === 'zoomIn') scale = 1 + (elapsed / Math.max(1, dur)) * 0.22;
-    return { alpha, scale, offsetY };
-  }
-
-  function getOverlayBounds(ov, targetCtx, w, h) {
-    const baseSize = ov.scale * w;
+  function ovBounds(ov, c2d, w, h) {
+    const sz = ov.size * w;
     if (ov.kind === 'text') {
-      const fontSize = Math.max(14, baseSize * 0.16);
-      targetCtx.font = `${ov.bold ? '800' : '500'} ${fontSize}px "${ov.font}", sans-serif`;
-      const lines = (ov.text || 'نص').split('\n');
-      let maxW = 0;
-      lines.forEach(line => {
-        maxW = Math.max(maxW, targetCtx.measureText(line).width);
-      });
-      const totalH = lines.length * fontSize * 1.25;
-      return {
-        x: ov.x * w - maxW / 2 - 16,
-        y: ov.y * h - totalH / 2 - 12,
-        w: maxW + 32,
-        h: totalH + 24,
-        fontSize
-      };
-    } else if (ov.kind === 'sticker') {
-      const sz = baseSize * 0.28;
-      return {
-        x: ov.x * w - sz * 0.6,
-        y: ov.y * h - sz * 0.6,
-        w: sz * 1.2,
-        h: sz * 1.2,
-        fontSize: sz
-      };
-    } else {
-      const sw = baseSize * 0.45;
-      const sh = ov.shape === 'pill' ? sw * 0.36 : sw;
-      return {
-        x: ov.x * w - sw / 2,
-        y: ov.y * h - sh / 2,
-        w: sw,
-        h: sh
-      };
+      c2d.font = `${ov.bold ? '800 ' : '500 '}${sz}px "${ov.font}", sans-serif`;
+      const tw = c2d.measureText(ov.text).width;
+      return { x: ov.x * w - tw / 2 - 10, y: ov.y * h - sz * 0.72, w: tw + 20, h: sz * 1.44 };
     }
+    return { x: ov.x * w - sz * 0.6, y: ov.y * h - sz * 0.6, w: sz * 1.2, h: sz * 1.2 };
   }
 
-  function renderScene(targetCtx, w, h, timeSec, showSelection) {
+  function drawScene(targetCtx, w, h, timeSec, showBox) {
     targetCtx.clearRect(0, 0, w, h);
     targetCtx.fillStyle = '#ffffff';
     targetCtx.fillRect(0, 0, w, h);
 
-    const clip = getActiveClipAt(timeSec);
-    if (clip) {
-      const media = mediaPool.get(clip.mediaId);
-      if (media) {
-        const localT = Math.max(0, timeSec - clip.start);
-        const animT = computeAnimTransform(clip.anim, localT, clip.duration);
+    const act = activeClip();
+    if (act) {
+      const { clip } = act;
+      const m = mediaBank.get(clip.mediaId);
+      if (m) {
+        tempCv.width = w;
+        tempCv.height = h;
+        tempCtx.clearRect(0, 0, w, h);
+        tempCtx.save();
+        tempCtx.translate(w / 2 + clip.panX * w, h / 2 + clip.panY * h);
+        tempCtx.rotate((clip.rot * Math.PI) / 180);
+        tempCtx.scale((clip.fh ? -1 : 1) * clip.zoom, (clip.fv ? -1 : 1) * clip.zoom);
 
-        offCanvas.width = w;
-        offCanvas.height = h;
-        offCtx.clearRect(0, 0, w, h);
-        offCtx.save();
-
-        let shakeX = 0, shakeY = 0, pulseScale = 1;
-        if (clip.effectId === 'shake') {
-          shakeX = Math.sin(localT * 38) * w * 0.012;
-          shakeY = Math.cos(localT * 43) * h * 0.012;
-        } else if (clip.effectId === 'pulse') {
-          pulseScale = 1 + Math.abs(Math.sin(localT * 4)) * 0.08;
-        }
-
-        offCtx.translate(w / 2 + clip.panX * w + shakeX, h / 2 + (clip.panY + animT.offsetY) * h + shakeY);
-        offCtx.rotate((clip.rot * Math.PI) / 180);
-        offCtx.scale(
-          (clip.fh ? -1 : 1) * clip.scale * animT.scale * pulseScale,
-          (clip.fv ? -1 : 1) * clip.scale * animT.scale * pulseScale
-        );
-
-        if (media.type === 'bg') {
-          const grad = offCtx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
-          grad.addColorStop(0, media.c1);
-          grad.addColorStop(1, media.c2);
-          offCtx.fillStyle = grad;
-          offCtx.fillRect(-w / 2, -h / 2, w, h);
+        if (m.type === 'blank') {
+          tempCtx.fillStyle = '#ffffff';
+          tempCtx.fillRect(-w / 2, -h / 2, w, h);
         } else {
-          const mRatio = media.width / media.height;
-          const cRatio = w / h;
-          let dw, dh;
-          if (mRatio > cRatio) {
-            dh = h;
-            dw = h * mRatio;
-          } else {
-            dw = w;
-            dh = w / mRatio;
-          }
-          offCtx.drawImage(media.el, -dw / 2, -dh / 2, dw, dh);
+          const mr = m.w / m.h, cr = w / h;
+          const dw = mr > cr ? h * mr : w;
+          const dh = mr > cr ? h : w / mr;
+          tempCtx.drawImage(m.el, -dw / 2, -dh / 2, dw, dh);
         }
-        offCtx.restore();
-
-        applyColorAdjustments(offCtx, w, h, clip);
-        applyVisualEffect(offCtx, w, h, clip.effectId, localT);
-
-        targetCtx.save();
-        targetCtx.globalAlpha = animT.alpha;
-        targetCtx.drawImage(offCanvas, 0, 0);
-        targetCtx.restore();
+        tempCtx.restore();
+        applyAdjustments(tempCtx, w, h, clip);
+        targetCtx.drawImage(tempCv, 0, 0);
       }
     }
 
-    state.strokes.forEach(st => {
-      if (!st.p.length) return;
+    state.strokes.forEach(s => {
+      if (!s.p.length) return;
       targetCtx.save();
-      targetCtx.strokeStyle = st.c;
-      targetCtx.lineWidth = (st.s * w) / 600;
+      targetCtx.strokeStyle = s.c;
+      targetCtx.lineWidth = (s.s * w) / 600;
       targetCtx.lineCap = 'round';
       targetCtx.lineJoin = 'round';
-      if (st.glow) {
-        targetCtx.shadowColor = st.c;
-        targetCtx.shadowBlur = 14;
-      }
       targetCtx.beginPath();
-      st.p.forEach((pt, idx) => {
+      s.p.forEach((pt, idx) => {
         if (idx === 0) targetCtx.moveTo(pt[0] * w, pt[1] * h);
         else targetCtx.lineTo(pt[0] * w, pt[1] * h);
       });
-      if (st.p.length === 1) targetCtx.lineTo(st.p[0][0] * w + 0.5, st.p[0][1] * h);
+      if (s.p.length === 1) targetCtx.lineTo(s.p[0][0] * w + 0.2, s.p[0][1] * h);
       targetCtx.stroke();
       targetCtx.restore();
     });
 
+    targetCtx.textAlign = 'center';
+    targetCtx.textBaseline = 'middle';
+    targetCtx.direction = 'rtl';
+
     state.overlays.forEach(ov => {
-      if (timeSec < ov.start || timeSec > ov.start + ov.duration) return;
-      const localT = timeSec - ov.start;
-      const animT = computeAnimTransform(ov.anim, localT, ov.duration);
-      const b = getOverlayBounds(ov, targetCtx, w, h);
-
-      targetCtx.save();
-      targetCtx.globalAlpha = clamp((ov.opacity ?? 1) * animT.alpha, 0, 1);
-      targetCtx.translate(ov.x * w, (ov.y + animT.offsetY) * h);
-      targetCtx.rotate(((ov.rot || 0) * Math.PI) / 180);
-      targetCtx.scale(animT.scale, animT.scale);
-
-      if (ov.kind === 'shape') {
-        targetCtx.fillStyle = ov.color || '#0071e3';
-        targetCtx.strokeStyle = ov.color || '#0071e3';
-        targetCtx.lineWidth = Math.max(3, w * 0.006);
-        if (ov.shape === 'circle') {
-          targetCtx.beginPath();
-          targetCtx.arc(0, 0, b.w / 2, 0, Math.PI * 2);
-          targetCtx.fill();
-        } else if (ov.shape === 'badge') {
-          targetCtx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h);
-        } else if (ov.shape === 'pill') {
-          targetCtx.beginPath();
-          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2);
-          targetCtx.fill();
-        } else {
-          targetCtx.beginPath();
-          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 16);
-          targetCtx.fill();
+      const sz = ov.size * w;
+      if (ov.kind === 'sticker') {
+        targetCtx.font = `${sz}px sans-serif`;
+        targetCtx.fillText(ov.emoji, ov.x * w, ov.y * h);
+      } else {
+        targetCtx.font = `${ov.bold ? '800 ' : '500 '}${sz}px "${ov.font}", sans-serif`;
+        if (ov.outline) {
+          targetCtx.lineWidth = sz * 0.14;
+          targetCtx.strokeStyle = ov.color === '#ffffff' ? '#1d1d1f' : '#ffffff';
+          targetCtx.lineJoin = 'round';
+          targetCtx.strokeText(ov.text, ov.x * w, ov.y * h);
         }
-      } else if (ov.kind === 'sticker') {
-        targetCtx.font = `${b.fontSize}px sans-serif`;
-        targetCtx.textAlign = 'center';
-        targetCtx.textBaseline = 'middle';
-        targetCtx.fillText(ov.emoji, 0, 0);
-      } else if (ov.kind === 'text') {
-        if (ov.bgColor) {
-          targetCtx.fillStyle = ov.bgColor;
-          targetCtx.beginPath();
-          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 14);
-          targetCtx.fill();
-        }
-        targetCtx.font = `${ov.bold ? '800' : '500'} ${b.fontSize}px "${ov.font}", sans-serif`;
-        targetCtx.textAlign = 'center';
-        targetCtx.textBaseline = 'middle';
-        targetCtx.direction = 'rtl';
-
-        if (ov.shadow) {
-          targetCtx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-          targetCtx.shadowBlur = 12;
-          targetCtx.shadowOffsetY = 4;
-        }
-        const lines = (ov.text || 'نص').split('\n');
-        const lineH = b.fontSize * 1.25;
-        const startY = -((lines.length - 1) * lineH) / 2;
-
-        lines.forEach((line, idx) => {
-          const ly = startY + idx * lineH;
-          if (ov.outline) {
-            targetCtx.lineWidth = Math.max(2, b.fontSize * 0.11);
-            targetCtx.strokeStyle = ov.outlineColor || '#ffffff';
-            targetCtx.lineJoin = 'round';
-            targetCtx.strokeText(line, 0, ly);
-          }
-          targetCtx.fillStyle = ov.color || '#1d1d1f';
-          targetCtx.fillText(line, 0, ly);
-        });
+        targetCtx.fillStyle = ov.color;
+        targetCtx.fillText(ov.text, ov.x * w, ov.y * h);
       }
 
-      if (showSelection && ov.id === ui.selectedOverlayId) {
-        targetCtx.shadowBlur = 0;
-        targetCtx.shadowOffsetY = 0;
+      if (showBox && ov.id === ui.selOvId) {
+        const b = ovBounds(ov, targetCtx, w, h);
+        targetCtx.save();
         targetCtx.strokeStyle = '#0071e3';
         targetCtx.lineWidth = 2;
         targetCtx.setLineDash([6, 4]);
-        targetCtx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h);
-        targetCtx.setLineDash([]);
-
-        targetCtx.fillStyle = '#0071e3';
-        targetCtx.beginPath();
-        targetCtx.arc(-b.w / 2, b.h / 2, 8, 0, Math.PI * 2);
-        targetCtx.fill();
-        targetCtx.strokeStyle = '#ffffff';
-        targetCtx.lineWidth = 2;
-        targetCtx.stroke();
+        targetCtx.strokeRect(b.x, b.y, b.w, b.h);
+        targetCtx.restore();
       }
-      targetCtx.restore();
     });
-
-    if (showSelection && state.showGrid) {
-      targetCtx.save();
-      targetCtx.strokeStyle = 'rgba(0, 113, 227, 0.35)';
-      targetCtx.lineWidth = 1;
-      targetCtx.beginPath();
-      targetCtx.moveTo(w / 3, 0); targetCtx.lineTo(w / 3, h);
-      targetCtx.moveTo((w * 2) / 3, 0); targetCtx.lineTo((w * 2) / 3, h);
-      targetCtx.moveTo(0, h / 3); targetCtx.lineTo(w, h / 3);
-      targetCtx.moveTo(0, (h * 2) / 3); targetCtx.lineTo(w, (h * 2) / 3);
-      targetCtx.stroke();
-      targetCtx.restore();
-    }
   }
 
-  function renderFrame() {
-    const dim = getCanvasDimensions(960);
+  function renderCanvas() {
+    const dim = canvasSize(900);
     if (canvas.width !== dim.w || canvas.height !== dim.h) {
       canvas.width = dim.w;
       canvas.height = dim.h;
     }
-    renderScene(ctx, canvas.width, canvas.height, ui.currentTime, true);
-    $('layerQuickBar').hidden = !ui.selectedOverlayId;
+    drawScene(ctx, canvas.width, canvas.height, ui.time, true);
   }
 
-  /* ==========================================================================
-     PLAYBACK ENGINE
-     ========================================================================== */
-  let lastTick = 0;
+  /* Video Playback & Timeline */
+  let lastFrame = 0;
 
-  function seekVideosTo(t, forceRender) {
-    const clip = getActiveClipAt(t);
-    mediaPool.forEach((m, id) => {
+  function seekVideos(redraw) {
+    const act = activeClip();
+    mediaBank.forEach((m, id) => {
       if (m.type === 'video') {
-        if (clip && clip.mediaId === id) {
-          const targetVidTime = clamp(clip.trimStart + (t - clip.start) * clip.speed, 0, m.el.duration || 60);
-          m.el.muted = state.muteVideoAudio;
-          m.el.playbackRate = clip.speed;
-          if (Math.abs(m.el.currentTime - targetVidTime) > 0.08) {
-            m.el.currentTime = targetVidTime;
-            if (forceRender) m.el.onseeked = () => renderFrame();
+        if (act && act.clip.mediaId === id) {
+          const target = clamp(act.clip.trimStart + act.localTime * act.clip.speed, 0, m.el.duration || 60);
+          m.el.playbackRate = act.clip.speed;
+          if (Math.abs(m.el.currentTime - target) > 0.08) {
+            m.el.currentTime = target;
+            if (redraw) m.el.onseeked = () => renderCanvas();
           }
         } else if (!m.el.paused) {
           m.el.pause();
         }
       }
     });
-
-    if (audioAsset) {
-      audioAsset.el.volume = audioAsset.muted ? 0 : audioAsset.volume;
-      if (Math.abs(audioAsset.el.currentTime - t) > 0.15 && t < (audioAsset.el.duration || 999)) {
-        audioAsset.el.currentTime = t;
-      }
-    }
-    if (forceRender) renderFrame();
+    if (redraw) renderCanvas();
   }
 
-  function togglePlayback(forceState) {
-    const nextState = typeof forceState === 'boolean' ? forceState : !ui.playing;
-    if (nextState && state.clips.length === 0) {
-      showToast('أضف صورة أو فيديو أولاً للتشغيل');
-      return;
-    }
-    ui.playing = nextState;
-    $('btnPlayPause').textContent = ui.playing ? '⏸' : '▶';
-
-    if (ui.playing) {
-      if (ui.currentTime >= getTotalDuration() - 0.05) ui.currentTime = 0;
-      lastTick = performance.now();
-      seekVideosTo(ui.currentTime, false);
-      const clip = getActiveClipAt(ui.currentTime);
-      if (clip) {
-        const m = mediaPool.get(clip.mediaId);
+  function setPlaying(play) {
+    if (play && !state.clips.length) { toast('أضف صورة أو فيديو أولاً'); return; }
+    ui.playing = play;
+    $('btnPlayPause').textContent = play ? '⏸' : '▶';
+    if (play) {
+      if (ui.time >= totalDuration() - 0.05) ui.time = 0;
+      lastFrame = performance.now();
+      seekVideos(false);
+      const act = activeClip();
+      if (act) {
+        const m = mediaBank.get(act.clip.mediaId);
         if (m && m.type === 'video') m.el.play().catch(() => {});
       }
-      if (audioAsset && !audioAsset.muted) audioAsset.el.play().catch(() => {});
-      requestAnimationFrame(playbackLoop);
+      requestAnimationFrame(tick);
     } else {
-      mediaPool.forEach(m => { if (m.type === 'video' && !m.el.paused) m.el.pause(); });
-      if (audioAsset && !audioAsset.el.paused) audioAsset.el.pause();
-      renderFrame();
+      mediaBank.forEach(m => { if (m.type === 'video' && !m.el.paused) m.el.pause(); });
+      renderCanvas();
     }
   }
 
-  function playbackLoop(now) {
+  function tick(now) {
     if (!ui.playing) return;
-    const dt = (now - lastTick) / 1000;
-    lastTick = now;
-    ui.currentTime += dt;
-
-    const total = getTotalDuration();
-    if (ui.currentTime >= total) {
-      ui.currentTime = total;
-      updatePlayheadUI();
-      togglePlayback(false);
+    ui.time += (now - lastFrame) / 1000;
+    lastFrame = now;
+    const tot = totalDuration();
+    if (ui.time >= tot) {
+      ui.time = tot;
+      updateTimeLabels();
+      setPlaying(false);
       return;
     }
-
-    const clip = getActiveClipAt(ui.currentTime);
-    if (clip) {
-      const m = mediaPool.get(clip.mediaId);
+    const act = activeClip();
+    if (act) {
+      const m = mediaBank.get(act.clip.mediaId);
       if (m && m.type === 'video' && m.el.paused) {
-        seekVideosTo(ui.currentTime, false);
+        seekVideos(false);
         m.el.play().catch(() => {});
       }
     }
-
-    updatePlayheadUI();
-    renderFrame();
-    requestAnimationFrame(playbackLoop);
+    updateTimeLabels();
+    renderCanvas();
+    requestAnimationFrame(tick);
   }
 
-  $('btnPlayPause').onclick = () => togglePlayback();
-  $('btnStop').onclick = () => {
-    togglePlayback(false);
-    ui.currentTime = 0;
-    updatePlayheadUI();
-    seekVideosTo(0, true);
-  };
+  $('btnPlayPause').onclick = () => setPlaying(!ui.playing);
 
-  /* ==========================================================================
-     TIMELINE UI
-     ========================================================================== */
-  function updatePlayheadUI() {
-    $('timeNow').textContent = formatTime(ui.currentTime);
-    $('playhead').style.left = (ui.currentTime * ui.pxPerSec) + 'px';
+  function updateTimeLabels() {
+    const tot = totalDuration();
+    $('timeNow').textContent = fmtTime(ui.time);
+    $('timeTotal').textContent = fmtTime(tot);
+    const trackW = $('timelineTrack').scrollWidth - 24;
+    $('playhead').style.left = (12 + (ui.time / tot) * Math.max(100, trackW)) + 'px';
   }
 
-  function renderTimelineDOM() {
-    const total = getTotalDuration();
-    const widthPx = Math.max($('timelineWrap').clientWidth, Math.ceil((total + 2) * ui.pxPerSec));
-    $('timelineInner').style.width = widthPx + 'px';
-
-    const ruler = $('timeRuler');
-    let rulerHTML = '';
-    for (let s = 0; s <= Math.ceil(total + 1); s++) {
-      const left = s * ui.pxPerSec;
-      rulerHTML += `<div style="left:${left}px" class="absolute top-0 bottom-0 border-l border-appleline/70 pl-1 text-[9px] font-mono text-applemuted">${s}s</div>`;
-    }
-    ruler.innerHTML = rulerHTML;
-
-    const tOv = $('trackOverlay');
-    let ovHTML = '<span class="text-[9px] text-applemuted pointer-events-none">T / ✨ الطبقات</span>';
-    state.overlays.forEach(ov => {
-      const left = ov.start * ui.pxPerSec;
-      const w = Math.max(28, ov.duration * ui.pxPerSec);
-      const isSel = ov.id === ui.selectedOverlayId;
-      const label = ov.kind === 'text' ? ov.text : (ov.kind === 'sticker' ? ov.emoji : 'شكل');
-      ovHTML += `<div data-ovid="${ov.id}" style="left:${left}px;width:${w}px" class="timeline-clip ${isSel ? 'selected' : ''} absolute top-1 bottom-1 rounded-lg bg-purple-100 border border-purple-300 px-2 flex items-center text-[10px] font-bold text-purple-900 truncate cursor-pointer">${esc(label)}</div>`;
-    });
-    tOv.innerHTML = ovHTML;
-
-    const tMain = $('trackMain');
-    let mainHTML = '<span class="text-[9px] text-applemuted pointer-events-none">🎬 المسار الرئيسي</span>';
+  function syncTimeline() {
+    const track = $('timelineTrack');
+    let html = '<div class="tl-playhead" id="playhead" style="left:12px;"></div>';
     state.clips.forEach((c, idx) => {
-      const m = mediaPool.get(c.mediaId);
-      const left = c.start * ui.pxPerSec;
-      const w = Math.max(36, c.duration * ui.pxPerSec);
-      const isSel = c.id === ui.selectedClipId;
-      const icon = !m ? '📄' : (m.type === 'video' ? '🎥' : (m.type === 'bg' ? '🎨' : '🖼️'));
-      mainHTML += `<div data-clipid="${c.id}" style="left:${left}px;width:${w}px" class="timeline-clip ${isSel ? 'selected' : ''} absolute top-1 bottom-1 rounded-xl bg-white border border-appleline px-2.5 flex items-center justify-between text-[10px] font-bold text-appleink shadow-2xs truncate cursor-pointer">
-        <span>${icon} مقطع ${idx + 1}</span>
-        <span class="text-[9px] text-appleblue font-mono">${c.duration.toFixed(1)}s</span>
+      const m = mediaBank.get(c.mediaId);
+      const icon = !m ? '📄' : (m.type === 'video' ? '🎥' : '🖼️');
+      const w = Math.max(76, Math.round(c.duration * 36));
+      html += `<div class="tl-clip ${c.id === ui.selClipId ? 'active' : ''}" data-cid="${c.id}" style="width:${w}px;">
+        <span>${icon} ${idx + 1}</span>
+        <span style="color:var(--blue);">${c.duration.toFixed(1)}s</span>
       </div>`;
     });
-    tMain.innerHTML = mainHTML;
-
-    const tAud = $('trackAudio');
-    if (audioAsset) {
-      const dur = Math.min(total, audioAsset.el.duration || total);
-      const w = Math.max(60, dur * ui.pxPerSec);
-      tAud.innerHTML = `<div style="left:0px;width:${w}px" class="absolute top-0.5 bottom-0.5 rounded-lg bg-emerald-100 border border-emerald-300 px-2 flex items-center justify-between text-[9px] font-bold text-emerald-900 truncate">
-        <span>🎵 ${esc(audioAsset.name)}</span>
-        <span>${Math.round(audioAsset.volume * 100)}%</span>
-      </div>`;
-    } else {
-      tAud.innerHTML = '<span class="text-[9px] text-applemuted pointer-events-none">🎵 اضغط "+ صوت" لإضافة موسيقى خلفية</span>';
-    }
-
-    updatePlayheadUI();
+    track.innerHTML = html;
+    const sc = selectedClip();
+    if (sc) $('speedSelect').value = String(sc.speed);
+    updateTimeLabels();
   }
 
-  let scrubbing = false;
-  function scrubFromClientX(clientX) {
-    const rect = $('timelineInner').getBoundingClientRect();
-    const relX = clamp(clientX - rect.left, 0, rect.width);
-    ui.currentTime = clamp(relX / ui.pxPerSec, 0, getTotalDuration());
-    updatePlayheadUI();
-    seekVideosTo(ui.currentTime, true);
-  }
-
-  $('timelineInner').addEventListener('pointerdown', (e) => {
-    const clipEl = e.target.closest('[data-clipid]');
-    const ovEl = e.target.closest('[data-ovid]');
-    if (clipEl) {
-      ui.selectedClipId = clipEl.dataset.clipid;
-      ui.selectedOverlayId = null;
-      renderTimelineDOM();
-      renderInspector();
-      renderFrame();
-    } else if (ovEl) {
-      ui.selectedOverlayId = ovEl.dataset.ovid;
-      renderTimelineDOM();
-      renderInspector();
-      renderFrame();
+  $('timelineTrack').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-cid]');
+    if (el) {
+      ui.selClipId = el.dataset.cid;
+      syncTimeline();
+      renderPanel();
+      renderCanvas();
     }
-    scrubbing = true;
-    if (ui.playing) togglePlayback(false);
-    scrubFromClientX(e.clientX);
   });
 
-  window.addEventListener('pointermove', (e) => { if (scrubbing) scrubFromClientX(e.clientX); });
-  window.addEventListener('pointerup', () => { scrubbing = false; });
+  $('timelineStrip').addEventListener('pointerdown', (e) => {
+    if (!state.clips.length) return;
+    if (ui.playing) setPlaying(false);
+    const rect = $('timelineTrack').getBoundingClientRect();
+    const ratio = clamp((e.clientX - rect.left - 12) / Math.max(100, rect.width - 24), 0, 1);
+    ui.time = ratio * totalDuration();
+    updateTimeLabels();
+    seekVideos(true);
+  });
 
-  $('btnSplit').onclick = () => {
-    const clip = getActiveClipAt(ui.currentTime);
-    if (!clip) return;
-    const offset = ui.currentTime - clip.start;
-    if (offset < 0.3 || clip.duration - offset < 0.3) {
-      showToast('حرّك المؤشر داخل المقطع للتقسيم');
+  $('btnSplitClip').onclick = () => {
+    const act = activeClip();
+    if (!act) return;
+    const { clip, localTime } = act;
+    if (localTime < 0.3 || clip.duration - localTime < 0.3) {
+      toast('حرّك المؤشر داخل المقطع للتقسيم');
       return;
     }
-    const secondHalf = JSON.parse(JSON.stringify(clip));
-    secondHalf.id = uid();
-    secondHalf.duration = clip.duration - offset;
-    secondHalf.trimStart = clip.trimStart + offset * clip.speed;
-    clip.duration = offset;
-
+    const copy = JSON.parse(JSON.stringify(clip));
+    copy.id = uid();
+    copy.duration = clip.duration - localTime;
+    copy.trimStart = clip.trimStart + localTime * clip.speed;
+    clip.duration = localTime;
     const idx = state.clips.findIndex(c => c.id === clip.id);
-    state.clips.splice(idx + 1, 0, secondHalf);
-    ui.selectedClipId = secondHalf.id;
-    recalculateTimeline();
-    pushHistory();
-    renderInspector();
-    renderFrame();
-    showToast('تم تقسيم المقطع إلى جزئين');
+    state.clips.splice(idx + 1, 0, copy);
+    ui.selClipId = copy.id;
+    syncTimeline();
+    saveSnapshot();
+    toast('تم تقسيم المقطع');
   };
 
   $('btnDupClip').onclick = () => {
-    const clip = state.clips.find(c => c.id === ui.selectedClipId) || state.clips[0];
-    if (!clip) return;
-    const copy = JSON.parse(JSON.stringify(clip));
+    const sc = selectedClip();
+    if (!sc) return;
+    const copy = JSON.parse(JSON.stringify(sc));
     copy.id = uid();
     state.clips.push(copy);
-    ui.selectedClipId = copy.id;
-    recalculateTimeline();
-    pushHistory();
-    renderInspector();
-    renderFrame();
-    showToast('تم تكرار المقطع');
+    ui.selClipId = copy.id;
+    syncTimeline();
+    saveSnapshot();
+    toast('تم تكرار المقطع');
   };
 
   $('btnDelClip').onclick = () => {
-    if (ui.selectedOverlayId) {
-      state.overlays = state.overlays.filter(o => o.id !== ui.selectedOverlayId);
-      ui.selectedOverlayId = null;
-      recalculateTimeline();
-      pushHistory();
-      renderInspector();
-      renderFrame();
-      showToast('تم حذف الطبقة');
+    if (ui.selOvId) {
+      state.overlays = state.overlays.filter(o => o.id !== ui.selOvId);
+      ui.selOvId = null;
+      renderPanel();
+      renderCanvas();
+      saveSnapshot();
+      toast('تم حذف العنصر');
       return;
     }
-    if (!state.clips.length) return;
-    const targetId = ui.selectedClipId || state.clips[0].id;
-    state.clips = state.clips.filter(c => c.id !== targetId);
-    ui.selectedClipId = state.clips[0] ? state.clips[0].id : null;
-    if (!state.clips.length) $('emptyOverlay').hidden = false;
-    recalculateTimeline();
-    pushHistory();
-    renderInspector();
-    renderFrame();
-    showToast('تم حذف المقطع');
+    const sc = selectedClip();
+    if (!sc) return;
+    state.clips = state.clips.filter(c => c.id !== sc.id);
+    ui.selClipId = state.clips[0] ? state.clips[0].id : null;
+    if (!state.clips.length) $('welcomeOverlay').classList.remove('hidden-hero');
+    syncTimeline();
+    renderPanel();
+    renderCanvas();
+    saveSnapshot();
+    toast('تم حذف المقطع');
   };
 
-  /* ==========================================================================
-     CANVAS INTERACTION
-     ========================================================================== */
-  let canvasDrag = null;
+  $('speedSelect').onchange = function() {
+    const sc = selectedClip();
+    if (!sc) return;
+    sc.speed = parseFloat(this.value) || 1;
+    saveSnapshot();
+    toast('السرعة: ' + sc.speed + 'x');
+  };
 
-  function getCanvasNormPt(e) {
+  /* Canvas Touch & Drag */
+  let drag = null;
+
+  function normPt(e) {
     const r = canvas.getBoundingClientRect();
     return {
       x: clamp((e.clientX - r.left) / r.width, 0, 1),
@@ -1319,729 +1316,381 @@ tailwind.config = {
 
   canvas.addEventListener('pointerdown', (e) => {
     if (!state.clips.length) return;
-    const pt = getCanvasNormPt(e);
+    const p = normPt(e);
     canvas.setPointerCapture(e.pointerId);
 
     if (ui.tool === 'draw') {
-      const stroke = { c: ui.brushColor, s: ui.brushSize, glow: ui.brushGlow, p: [[pt.x, pt.y]] };
-      state.strokes.push(stroke);
-      canvasDrag = { mode: 'draw', stroke };
-      renderFrame();
+      const s = { c: ui.brushColor, s: ui.brushSize, p: [[p.x, p.y]] };
+      state.strokes.push(s);
+      drag = { mode: 'draw', s };
+      renderCanvas();
       return;
     }
 
     const w = canvas.width, h = canvas.height;
-    let hitOv = null;
-    let hitResize = false;
-
+    let hit = null;
     for (let i = state.overlays.length - 1; i >= 0; i--) {
       const ov = state.overlays[i];
-      if (ui.currentTime < ov.start || ui.currentTime > ov.start + ov.duration) continue;
-      const b = getOverlayBounds(ov, ctx, w, h);
-      const px = pt.x * w, py = pt.y * h;
-
-      if (ov.id === ui.selectedOverlayId && Math.hypot(px - b.x, py - (b.y + b.h)) <= 22) {
-        hitOv = ov;
-        hitResize = true;
-        break;
-      }
+      const b = ovBounds(ov, ctx, w, h);
+      const px = p.x * w, py = p.y * h;
       if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) {
-        hitOv = ov;
+        hit = ov;
         break;
       }
     }
 
-    if (hitOv) {
-      ui.selectedOverlayId = hitOv.id;
-      if (hitResize) {
-        canvasDrag = { mode: 'resize', ov: hitOv, startScale: hitOv.scale, startY: pt.y };
-      } else {
-        canvasDrag = { mode: 'moveOv', ov: hitOv, ox: hitOv.x - pt.x, oy: hitOv.y - pt.y };
-      }
-      renderTimelineDOM();
-      renderInspector();
-      renderFrame();
+    if (hit) {
+      ui.selOvId = hit.id;
+      drag = { mode: 'ov', ov: hit, ox: hit.x - p.x, oy: hit.y - p.y };
+      renderPanel();
+      renderCanvas();
       return;
     }
 
-    ui.selectedOverlayId = null;
-    renderTimelineDOM();
-    renderFrame();
-    const clip = getActiveClipAt(ui.currentTime);
-    if (clip && ui.tool === 'transform') {
-      canvasDrag = { mode: 'panClip', clip, sx: pt.x, sy: pt.y, px: clip.panX, py: clip.panY };
+    ui.selOvId = null;
+    renderPanel();
+    renderCanvas();
+
+    const sc = selectedClip();
+    if (sc && ui.tool === 'crop') {
+      drag = { mode: 'pan', clip: sc, sx: p.x, sy: p.y, px: sc.panX, py: sc.panY };
     }
   });
 
   canvas.addEventListener('pointermove', (e) => {
-    if (!canvasDrag) return;
-    const pt = getCanvasNormPt(e);
-    if (canvasDrag.mode === 'draw') {
-      canvasDrag.stroke.p.push([pt.x, pt.y]);
-      renderFrame();
-    } else if (canvasDrag.mode === 'moveOv') {
-      canvasDrag.ov.x = clamp(pt.x + canvasDrag.ox, 0.02, 0.98);
-      canvasDrag.ov.y = clamp(pt.y + canvasDrag.oy, 0.02, 0.98);
-      renderFrame();
-    } else if (canvasDrag.mode === 'resize') {
-      const delta = (pt.y - canvasDrag.startY) * 2.2;
-      canvasDrag.ov.scale = clamp(canvasDrag.startScale + delta, 0.25, 3.5);
-      renderFrame();
-    } else if (canvasDrag.mode === 'panClip') {
-      canvasDrag.clip.panX = clamp(canvasDrag.px + (pt.x - canvasDrag.sx), -0.5, 0.5);
-      canvasDrag.clip.panY = clamp(canvasDrag.py + (pt.y - canvasDrag.sy), -0.5, 0.5);
-      renderFrame();
+    if (!drag) return;
+    const p = normPt(e);
+    if (drag.mode === 'draw') {
+      drag.s.p.push([p.x, p.y]);
+      renderCanvas();
+    } else if (drag.mode === 'ov') {
+      drag.ov.x = clamp(p.x + drag.ox, 0.03, 0.97);
+      drag.ov.y = clamp(p.y + drag.oy, 0.03, 0.97);
+      renderCanvas();
+    } else if (drag.mode === 'pan') {
+      drag.clip.panX = clamp(drag.px + (p.x - drag.sx), -0.5, 0.5);
+      drag.clip.panY = clamp(drag.py + (p.y - drag.sy), -0.5, 0.5);
+      renderCanvas();
     }
   });
 
-  function endCanvasDrag() {
-    if (canvasDrag) {
-      canvasDrag = null;
-      pushHistory();
-      renderInspector();
+  function stopDrag() {
+    if (drag) { drag = null; saveSnapshot(); }
+  }
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+
+  /* Inspector Panel UI */
+  function slider(key, label, min, max, val, suffix) {
+    return `<div class="slider-card">
+      <div class="slider-head"><span>${label}</span><span>${val}${suffix}</span></div>
+      <input type="range" class="apple-range" data-k="${key}" min="${min}" max="${max}" value="${val}">
+    </div>`;
+  }
+
+  function colorSwatches(active) {
+    return `<div class="chip-grid">${COLORS.map(c =>
+      `<button type="button" class="color-dot ${active === c ? 'active' : ''}" style="background:${c}" data-col="${c}"></button>`
+    ).join('')}</div>`;
+  }
+
+  function renderPanel() {
+    const p = $('inspectorPanel');
+    const sc = selectedClip();
+    const selOv = state.overlays.find(o => o.id === ui.selOvId);
+
+    if (!state.clips.length) {
+      p.innerHTML = `<p style="font-size:13px;color:var(--muted);text-align:center;margin:18px 0;">
+        اضغط على <b>"اختر صورة أو فيديو"</b> بالأعلى للبدء في التصميم.
+      </p>`;
+      return;
+    }
+
+    if (ui.tool === 'adjust') {
+      p.innerHTML =
+        slider('br', 'السطوع', 50, 150, sc.br, '%') +
+        slider('ct', 'التباين', 50, 150, sc.ct, '%') +
+        slider('sa', 'التشبع', 0, 200, sc.sa, '%') +
+        slider('wm', 'الدفء', -60, 60, sc.wm, '') +
+        slider('vg', 'حواف داكنة', 0, 100, sc.vg, '%') +
+        `<button type="button" class="opt-chip" data-act="resetAdj">إعادة ضبط الألوان</button>`;
+    } else if (ui.tool === 'filters') {
+      p.innerHTML = `<div class="chip-grid">${PRESETS.map((pr, i) =>
+        `<button type="button" class="opt-chip" data-preset="${i}">${pr.name}</button>`
+      ).join('')}</div>`;
+    } else if (ui.tool === 'crop') {
+      p.innerHTML =
+        slider('zoom', 'التقريب (Zoom)', 100, 300, Math.round(sc.zoom * 100), '%') +
+        `<div class="chip-grid">
+          <button type="button" class="opt-chip" data-act="rot90">⟳ تدوير 90°</button>
+          <button type="button" class="opt-chip" data-act="flipH">↔ قلب أفقي</button>
+          <button type="button" class="opt-chip" data-act="flipV">↕ قلب عمودي</button>
+          <button type="button" class="opt-chip" data-act="resetCrop">إعادة</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin:0;">اسحب الصورة بإصبعك داخل الشاشة لتحريك موقعها.</p>`;
+    } else if (ui.tool === 'text') {
+      const tx = selOv && selOv.kind === 'text' ? selOv : null;
+      p.innerHTML =
+        `<div class="text-row">
+          <input id="txtBox" class="apple-input" type="text" placeholder="اكتب النص العربي هنا..." value="${tx ? esc(tx.text) : ''}">
+          <button type="button" class="pill-btn pill-primary" data-act="${tx ? 'updTx' : 'addTx'}">${tx ? 'تحديث' : 'إضافة'}</button>
+        </div>` +
+        (tx ? (
+          slider('ovSize', 'حجم النص', 4, 24, Math.round(tx.size * 100), '%') +
+          colorSwatches(tx.color) +
+          `<div class="chip-grid">${FONTS.map(f =>
+            `<button type="button" class="opt-chip ${tx.font === f ? 'active' : ''}" data-font="${f}" style="font-family:'${f}'">${f}</button>`
+          ).join('')}</div>
+          <div class="chip-grid">
+            <button type="button" class="opt-chip ${tx.bold ? 'active' : ''}" data-act="txBold">عريض</button>
+            <button type="button" class="opt-chip ${tx.outline ? 'active' : ''}" data-act="txOutl">إطار</button>
+            <button type="button" class="opt-chip" style="color:#d93025;" data-act="delOv">🗑 حذف</button>
+          </div>`
+        ) : `<p style="font-size:11px;color:var(--muted);margin:0;">أضف نصاً أو اضغط على أي نص فوق الصورة لتعديله وتحريكه.</p>`);
+    } else if (ui.tool === 'stickers') {
+      const st = selOv && selOv.kind === 'sticker' ? selOv : null;
+      p.innerHTML =
+        `<div class="chip-grid">${STICKERS.map(em =>
+          `<button type="button" class="opt-chip" style="font-size:18px;padding:4px 10px;" data-sticker="${em}">${em}</button>`
+        ).join('')}</div>` +
+        (st ? (
+          slider('ovSize', 'حجم الملصق', 6, 35, Math.round(st.size * 100), '%') +
+          `<button type="button" class="opt-chip" style="color:#d93025;" data-act="delOv">🗑 حذف الملصق</button>`
+        ) : '');
+    } else if (ui.tool === 'draw') {
+      p.innerHTML =
+        colorSwatches(ui.brushColor) +
+        slider('brush', 'سمك الفرشاة', 2, 36, ui.brushSize, 'px') +
+        `<button type="button" class="opt-chip" data-act="undoStroke">↩ مسح آخر خط</button>`;
     }
   }
-  canvas.addEventListener('pointerup', endCanvasDrag);
-  canvas.addEventListener('pointercancel', endCanvasDrag);
 
-  $('layerQuickBar').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-qact]');
-    if (!btn || !ui.selectedOverlayId) return;
-    const idx = state.overlays.findIndex(o => o.id === ui.selectedOverlayId);
-    if (idx === -1) return;
-    const act = btn.dataset.qact;
+  $('inspectorPanel').addEventListener('input', (e) => {
+    const k = e.target.dataset.k;
+    if (!k) return;
+    const v = parseFloat(e.target.value);
+    const sc = selectedClip();
+    const selOv = state.overlays.find(o => o.id === ui.selOvId);
 
-    if (act === 'front') {
-      const [item] = state.overlays.splice(idx, 1);
-      state.overlays.push(item);
-      showToast('تم تقديم الطبقة للأمام');
-    } else if (act === 'dup') {
-      const copy = JSON.parse(JSON.stringify(state.overlays[idx]));
-      copy.id = uid();
-      copy.x = clamp(copy.x + 0.05, 0.1, 0.9);
-      copy.y = clamp(copy.y + 0.05, 0.1, 0.9);
-      state.overlays.push(copy);
-      ui.selectedOverlayId = copy.id;
-      showToast('تم تكرار الطبقة');
-    } else if (act === 'del') {
-      state.overlays.splice(idx, 1);
-      ui.selectedOverlayId = null;
-      showToast('تم حذف الطبقة');
+    if (k === 'zoom' && sc) sc.zoom = v / 100;
+    else if (k === 'ovSize' && selOv) selOv.size = v / 100;
+    else if (k === 'brush') ui.brushSize = v;
+    else if (sc && ['br', 'ct', 'sa', 'wm', 'vg'].includes(k)) sc[k] = v;
+
+    const headVal = e.target.parentElement.querySelector('.slider-head span:last-child');
+    if (headVal) {
+      const suf = headVal.textContent.replace(/[-0-9.]/g, '');
+      headVal.textContent = v + suf;
     }
-    recalculateTimeline();
-    pushHistory();
-    renderInspector();
-    renderFrame();
+    renderCanvas();
   });
 
-  /* ==========================================================================
-     APPLE STYLE INSPECTOR PANELS
-     ========================================================================== */
-  function sliderHTML(key, label, min, max, val, unit = '') {
-    return `
-      <div class="bg-applebg/70 p-2.5 rounded-2xl space-y-1.5">
-        <div class="flex justify-between text-[11px]">
-          <span class="text-appleink font-semibold">${label}</span>
-          <span class="text-appleblue font-mono font-bold">${val}${unit}</span>
-        </div>
-        <input type="range" class="apple-slider" data-slider="${key}" min="${min}" max="${max}" value="${val}">
-      </div>`;
-  }
-
-  function paletteHTML(activeColor) {
-    return `<div class="flex flex-wrap gap-2 pt-1">` +
-      PALETTE.map(c => `<button data-color="${c}" style="background:${c}" class="w-6 h-6 rounded-full border ${activeColor === c ? 'ring-2 ring-appleblue ring-offset-2 scale-110' : 'border-appleline'} transition"></button>`).join('') +
-      `</div>`;
-  }
-
-  function renderInspector() {
-    const body = $('inspectorBody');
-    const title = $('inspectorTitle');
-    const badge = $('inspectorBadge');
-    const clip = state.clips.find(c => c.id === ui.selectedClipId) || getActiveClipAt(ui.currentTime);
-    const ov = state.overlays.find(o => o.id === ui.selectedOverlayId);
-
-    if (ui.tool === 'media') {
-      title.innerHTML = '<span>🖼️</span> <span>الوسائط والخلفيات</span>';
-      badge.textContent = `${state.clips.length} مقاطع`;
-      let html = `
-        <div class="grid grid-cols-2 gap-2">
-          <button data-act="importMedia" class="py-2.5 px-3 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold flex items-center justify-center gap-1.5 shadow-2xs apple-pill-btn">
-            <span>➕</span><span>صورة / فيديو</span>
-          </button>
-          <button data-act="importAudio" class="py-2.5 px-3 rounded-full bg-applebg hover:bg-gray-200/80 text-appleink font-bold flex items-center justify-center gap-1.5 apple-pill-btn">
-            <span>🎵</span><span>إضافة صوت</span>
-          </button>
-        </div>
-        <div>
-          <p class="text-[11px] text-applemuted font-semibold mb-1.5">خلفيات بتدرجات أبل:</p>
-          <div class="grid grid-cols-3 gap-2">
-            ${BG_TEMPLATES.map((t, i) => `
-              <button data-bgtpl="${i}" style="background:linear-gradient(135deg,${t.c1},${t.c2})" class="h-12 rounded-2xl border border-appleline/80 hover:border-appleblue p-2 flex items-end text-[10px] font-bold ${t.darkText ? 'text-appleink' : 'text-white'} shadow-2xs apple-pill-btn">
-                ${t.name}
-              </button>
-            `).join('')}
-          </div>
-        </div>`;
-      if (clip) {
-        html += `
-          <div class="pt-2 border-t border-appleline/60 space-y-2">
-            ${sliderHTML('clipDur', 'مدة العرض (ثواني)', 1, 30, clip.duration.toFixed(1), 's')}
-            <div class="flex items-center justify-between bg-applebg/70 p-2.5 rounded-2xl">
-              <span class="text-appleink font-semibold">سرعة التشغيل:</span>
-              <div class="flex gap-1">
-                ${[0.5, 1, 1.5, 2].map(sp => `<button data-speed="${sp}" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${clip.speed === sp ? 'bg-appleblue text-white' : 'bg-white text-appleink border border-appleline/60'}">${sp}x</button>`).join('')}
-              </div>
-            </div>
-          </div>`;
-      }
-      if (audioAsset) {
-        html += `
-          <div class="pt-2 border-t border-appleline/60 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-emerald-700 font-bold truncate max-w-[180px]">🎵 ${esc(audioAsset.name)}</span>
-              <button data-act="removeAudio" class="text-red-600 text-[11px] font-semibold">إزالة</button>
-            </div>
-            ${sliderHTML('audioVol', 'مستوى الصوت', 0, 100, Math.round(audioAsset.volume * 100), '%')}
-          </div>`;
-      }
-      body.innerHTML = html;
-    }
-
-    else if (ui.tool === 'adjust') {
-      title.innerHTML = '<span>🎚️</span> <span>ضبط الألوان والإضاءة</span>';
-      badge.textContent = clip ? 'مفعّل' : 'اختر وسائط';
-      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف صورة أو فيديو لتعديل الإضاءة والألوان.</p>'; return; }
-      body.innerHTML = `
-        ${sliderHTML('br', 'السطوع', 50, 150, clip.adj.br, '%')}
-        ${sliderHTML('ct', 'التباين', 50, 150, clip.adj.ct, '%')}
-        ${sliderHTML('sa', 'التشبع اللوني', 0, 200, clip.adj.sa, '%')}
-        ${sliderHTML('wm', 'الدفء', -60, 60, clip.adj.wm, '')}
-        ${sliderHTML('sh', 'الحدة والوضوح', 0, 100, clip.adj.sh || 0, '%')}
-        ${sliderHTML('vg', 'تظليل الحواف', 0, 100, clip.adj.vg, '%')}
-        <button data-act="resetAdj" class="w-full py-2.5 rounded-full bg-applebg hover:bg-gray-200/80 text-appleblue font-bold">
-          إعادة ضبط الألوان
-        </button>`;
-    }
-
-    else if (ui.tool === 'filters') {
-      title.innerHTML = '<span>🎨</span> <span>فلاتر الصور والفيديو</span>';
-      badge.textContent = FILTERS.length + ' فلتر';
-      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف وسائط لتطبيق الفلاتر.</p>'; return; }
-      body.innerHTML = `
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
-          ${FILTERS.map(f => `
-            <button data-filter="${f.id}" class="p-2 rounded-2xl border-2 text-right transition ${clip.filterId === f.id ? 'border-appleblue bg-blue-50/40' : 'border-transparent bg-applebg hover:bg-gray-200/60'}">
-              <div class="h-8 rounded-xl bg-gradient-to-br ${f.grad} mb-1.5"></div>
-              <div class="font-bold text-[11px] ${clip.filterId === f.id ? 'text-appleblue' : 'text-appleink'}">${f.name}</div>
-            </button>
-          `).join('')}
-        </div>`;
-    }
-
-    else if (ui.tool === 'effects') {
-      title.innerHTML = '<span>✨</span> <span>تأثيرات وحركة الدخول</span>';
-      badge.textContent = 'تأثيرات';
-      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف وسائط لتطبيق التأثيرات.</p>'; return; }
-      body.innerHTML = `
-        <p class="text-[11px] text-applemuted font-semibold">تأثيرات الشاشة:</p>
-        <div class="grid grid-cols-3 gap-1.5">
-          ${EFFECTS.map(ef => `
-            <button data-effect="${ef.id}" class="py-2 px-1.5 rounded-2xl border-2 flex flex-col items-center gap-1 transition ${clip.effectId === ef.id ? 'border-appleblue bg-blue-50/40 text-appleblue' : 'border-transparent bg-applebg text-appleink'}">
-              <span class="text-base">${ef.icon}</span>
-              <span class="text-[10px] font-bold">${ef.name}</span>
-            </button>
-          `).join('')}
-        </div>
-        <div class="pt-2 border-t border-appleline/60">
-          <p class="text-[11px] text-applemuted font-semibold mb-1.5">حركة الانتقال:</p>
-          <div class="flex flex-wrap gap-1.5">
-            ${ANIMATIONS.map(an => `
-              <button data-clipanim="${an.id}" class="px-3 py-1.5 rounded-full text-[11px] font-bold ${clip.anim === an.id ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">
-                ${an.name}
-              </button>
-            `).join('')}
-          </div>
-        </div>`;
-    }
-
-    else if (ui.tool === 'text') {
-      title.innerHTML = '<span>🔤</span> <span>نصوص عربية احترافية</span>';
-      const txtOv = ov && ov.kind === 'text' ? ov : null;
-      badge.textContent = txtOv ? 'تعديل نص' : 'إضافة نص';
-      body.innerHTML = `
-        <div class="flex gap-1.5">
-          <input id="txtInput" type="text" placeholder="اكتب النص العربي هنا..." value="${txtOv ? esc(txtOv.text) : ''}" class="flex-1 bg-applebg border border-appleline/80 focus:border-appleblue rounded-full px-3.5 py-2 text-xs text-appleink outline-none select-text">
-          <button data-act="${txtOv ? 'updateText' : 'addText'}" class="px-4 py-2 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-xs shrink-0">
-            ${txtOv ? 'تحديث' : 'إضافة'}
-          </button>
-        </div>
-        <div class="flex flex-wrap gap-1.5">
-          <button data-txtpreset="apple" class="px-3 py-1 rounded-full bg-applebg hover:bg-gray-200/80 text-appleink text-[10px] font-bold"> عنوان أبل</button>
-          <button data-txtpreset="badge" class="px-3 py-1 rounded-full bg-blue-50 text-appleblue text-[10px] font-bold">🔵 شارة زرقاء</button>
-          <button data-txtpreset="luxury" class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold">👑 نص كلاسيكي</button>
-        </div>
-        ${txtOv ? `
-          <div class="space-y-2.5 pt-2 border-t border-appleline/60">
-            <div>
-              <span class="text-[11px] text-applemuted font-semibold">نوع الخط:</span>
-              <div class="grid grid-cols-2 gap-1.5 mt-1">
-                ${FONTS.map(f => `<button data-font="${f.id}" style="font-family:'${f.id}'" class="py-1.5 px-2 rounded-xl border text-[11px] ${txtOv.font === f.id ? 'border-appleblue bg-blue-50/50 text-appleblue font-bold' : 'border-appleline/60 bg-applebg text-appleink'}">${f.name}</button>`).join('')}
-              </div>
-            </div>
-            <div>
-              <span class="text-[11px] text-applemuted font-semibold">لون النص:</span>
-              ${paletteHTML(txtOv.color)}
-            </div>
-            ${sliderHTML('ovScale', 'حجم النص', 30, 260, Math.round(txtOv.scale * 100), '%')}
-            ${sliderHTML('ovDur', 'مدة الظهور', 1, 30, txtOv.duration.toFixed(1), 's')}
-            <div class="flex flex-wrap gap-1.5">
-              <button data-txttoggle="bold" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.bold ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">عريض</button>
-              <button data-txttoggle="outline" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.outline ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">حدود</button>
-              <button data-txttoggle="shadow" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.shadow ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">ظل ناعم</button>
-              <button data-txttoggle="bg" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.bgColor ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">خلفية</button>
-            </div>
-            <div>
-              <span class="text-[11px] text-applemuted font-semibold">حركة النص:</span>
-              <div class="flex flex-wrap gap-1 mt-1">
-                ${ANIMATIONS.map(an => `<button data-ovanim="${an.id}" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${txtOv.anim === an.id ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">${an.name}</button>`).join('')}
-              </div>
-            </div>
-          </div>
-        ` : '<p class="text-[11px] text-applemuted">أضف نصاً أو اضغط على أي نص فوق التصميم لتعديله.</p>'}`;
-    }
-
-    else if (ui.tool === 'stickers') {
-      title.innerHTML = '<span>💠</span> <span>ملصقات وأشكال تصميم</span>';
-      badge.textContent = ov ? 'محدد' : 'اختر عنصراً';
-      body.innerHTML = `
-        <div>
-          <p class="text-[11px] text-applemuted font-semibold mb-1.5">أشكال هندسية:</p>
-          <div class="grid grid-cols-4 gap-1.5">
-            ${SHAPES.map(sh => `<button data-addshape="${sh.id}" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-[11px] font-bold text-appleink">${sh.name}</button>`).join('')}
-          </div>
-        </div>
-        <div>
-          <p class="text-[11px] text-applemuted font-semibold mb-1.5">ملصقات:</p>
-          <div class="grid grid-cols-6 gap-1.5">
-            ${STICKERS.map(st => `<button data-addsticker="${st}" class="h-9 rounded-2xl bg-applebg hover:bg-gray-200/80 text-lg flex items-center justify-center transition">${st}</button>`).join('')}
-          </div>
-        </div>
-        ${ov && (ov.kind === 'sticker' || ov.kind === 'shape') ? `
-          <div class="pt-2 border-t border-appleline/60 space-y-2">
-            ${ov.kind === 'shape' ? paletteHTML(ov.color) : ''}
-            ${sliderHTML('ovScale', 'الحجم', 25, 300, Math.round(ov.scale * 100), '%')}
-            ${sliderHTML('ovOpacity', 'الشفافية', 10, 100, Math.round((ov.opacity ?? 1) * 100), '%')}
-          </div>
-        ` : ''}`;
-    }
-
-    else if (ui.tool === 'draw') {
-      title.innerHTML = '<span>🖌️</span> <span>الرسم الحر</span>';
-      badge.textContent = `${state.strokes.length} خطوط`;
-      body.innerHTML = `
-        <div>
-          <span class="text-[11px] text-applemuted font-semibold">لون القلم:</span>
-          ${paletteHTML(ui.brushColor)}
-        </div>
-        ${sliderHTML('brushSize', 'سمك القلم', 2, 40, ui.brushSize, 'px')}
-        <div class="flex gap-2">
-          <button data-act="toggleBrushGlow" class="flex-1 py-2 rounded-full text-xs font-bold ${ui.brushGlow ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">
-            توهج: ${ui.brushGlow ? 'مفعّل' : 'متوقف'}
-          </button>
-          <button data-act="undoStroke" class="px-4 py-2 rounded-full bg-applebg text-xs font-bold text-appleink">
-            ↩ مسح خط
-          </button>
-        </div>`;
-    }
-
-    else if (ui.tool === 'transform') {
-      title.innerHTML = '<span>✂️</span> <span>القص والتدوير</span>';
-      badge.textContent = clip ? 'نشط' : '-';
-      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف وسائط للتحكم بالأبعاد.</p>'; return; }
-      body.innerHTML = `
-        ${sliderHTML('clipScale', 'التكبير (Zoom)', 50, 300, Math.round(clip.scale * 100), '%')}
-        ${sliderHTML('clipRot', 'زاوية التدوير', -180, 180, clip.rot, '°')}
-        <div class="grid grid-cols-4 gap-1.5 pt-1">
-          <button data-act="rot90" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-xs font-bold text-appleink">⟳ 90°</button>
-          <button data-act="flipH" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-xs font-bold text-appleink">↔ أفقي</button>
-          <button data-act="flipV" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-xs font-bold text-appleink">↕ عمودي</button>
-          <button data-act="resetTransform" class="py-2 rounded-2xl bg-red-50 text-xs font-bold text-red-600">إعادة</button>
-        </div>
-        <p class="text-[11px] text-applemuted">اسحب الصورة بإصبعك داخل الشاشة لتحريك موقعها.</p>`;
-    }
-  }
-
-  /* ==========================================================================
-     INSPECTOR EVENTS
-     ========================================================================== */
-  $('inspectorBody').addEventListener('input', (e) => {
-    const sl = e.target.closest('[data-slider]');
-    if (!sl) return;
-    const key = sl.dataset.slider;
-    const val = parseFloat(sl.value);
-    const clip = state.clips.find(c => c.id === ui.selectedClipId) || getActiveClipAt(ui.currentTime);
-    const ov = state.overlays.find(o => o.id === ui.selectedOverlayId);
-
-    if (key === 'br' && clip) clip.adj.br = val;
-    else if (key === 'ct' && clip) clip.adj.ct = val;
-    else if (key === 'sa' && clip) clip.adj.sa = val;
-    else if (key === 'wm' && clip) clip.adj.wm = val;
-    else if (key === 'sh' && clip) clip.adj.sh = val;
-    else if (key === 'vg' && clip) clip.adj.vg = val;
-    else if (key === 'clipScale' && clip) clip.scale = val / 100;
-    else if (key === 'clipRot' && clip) clip.rot = val;
-    else if (key === 'clipDur' && clip) { clip.duration = val; recalculateTimeline(); }
-    else if (key === 'audioVol' && audioAsset) { audioAsset.volume = val / 100; audioAsset.el.volume = audioAsset.volume; renderTimelineDOM(); }
-    else if (key === 'ovScale' && ov) ov.scale = val / 100;
-    else if (key === 'ovDur' && ov) { ov.duration = val; recalculateTimeline(); }
-    else if (key === 'ovOpacity' && ov) ov.opacity = val / 100;
-    else if (key === 'brushSize') ui.brushSize = val;
-
-    const labelSpan = sl.parentElement.querySelector('.font-mono');
-    if (labelSpan) {
-      const suffix = labelSpan.textContent.replace(/[-0-9.]/g, '');
-      labelSpan.textContent = val + suffix;
-    }
-    renderFrame();
+  $('inspectorPanel').addEventListener('change', (e) => {
+    if (e.target.dataset.k && e.target.dataset.k !== 'brush') saveSnapshot();
   });
 
-  $('inspectorBody').addEventListener('change', (e) => {
-    if (e.target.matches('[data-slider]')) pushHistory();
-  });
-
-  $('inspectorBody').addEventListener('click', (e) => {
-    const clip = state.clips.find(c => c.id === ui.selectedClipId) || getActiveClipAt(ui.currentTime);
-    const ov = state.overlays.find(o => o.id === ui.selectedOverlayId);
+  $('inspectorPanel').addEventListener('click', (e) => {
+    const sc = selectedClip();
+    const selOv = state.overlays.find(o => o.id === ui.selOvId);
 
     const actBtn = e.target.closest('[data-act]');
     if (actBtn) {
-      const act = actBtn.dataset.act;
-      if (act === 'importMedia') $('mediaInput').click();
-      else if (act === 'importAudio') $('audioInput').click();
-      else if (act === 'removeAudio') { if (audioAsset) audioAsset.el.pause(); audioAsset = null; renderTimelineDOM(); renderInspector(); }
-      else if (act === 'resetAdj' && clip) { clip.adj = { br: 100, ct: 100, sa: 100, wm: 0, vg: 0, sh: 0 }; renderInspector(); renderFrame(); pushHistory(); }
-      else if (act === 'rot90' && clip) { clip.rot = (clip.rot + 90) % 360; renderInspector(); renderFrame(); pushHistory(); }
-      else if (act === 'flipH' && clip) { clip.fh = !clip.fh; renderFrame(); pushHistory(); }
-      else if (act === 'flipV' && clip) { clip.fv = !clip.fv; renderFrame(); pushHistory(); }
-      else if (act === 'resetTransform' && clip) { clip.scale = 1; clip.rot = 0; clip.panX = 0; clip.panY = 0; clip.fh = false; clip.fv = false; renderInspector(); renderFrame(); pushHistory(); }
-      else if (act === 'toggleBrushGlow') { ui.brushGlow = !ui.brushGlow; renderInspector(); }
-      else if (act === 'undoStroke') { state.strokes.pop(); renderInspector(); renderFrame(); pushHistory(); }
-      else if (act === 'addText' || act === 'updateText') {
-        const val = ($('txtInput')?.value || '').trim();
-        if (!val) { showToast('اكتب النص أولاً'); return; }
-        if (act === 'updateText' && ov && ov.kind === 'text') {
-          ov.text = val;
-        } else {
-          const newOv = {
-            id: uid(), kind: 'text', text: val,
-            start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
-            x: 0.5, y: 0.5, scale: 1, rot: 0, opacity: 1, anim: 'pop',
-            font: 'IBM Plex Sans Arabic', color: '#1d1d1f', bold: true, outline: true, outlineColor: '#ffffff', shadow: true, bgColor: ''
-          };
-          state.overlays.push(newOv);
-          ui.selectedOverlayId = newOv.id;
-        }
-        recalculateTimeline();
-        renderInspector();
-        renderFrame();
-        pushHistory();
-      }
+      const a = actBtn.dataset.act;
+      if (a === 'resetAdj' && sc) { sc.br = 100; sc.ct = 100; sc.sa = 100; sc.wm = 0; sc.vg = 0; renderPanel(); renderCanvas(); saveSnapshot(); }
+      else if (a === 'rot90' && sc) { sc.rot = (sc.rot + 90) % 360; renderCanvas(); saveSnapshot(); }
+      else if (a === 'flipH' && sc) { sc.fh = !sc.fh; renderCanvas(); saveSnapshot(); }
+      else if (a === 'flipV' && sc) { sc.fv = !sc.fv; renderCanvas(); saveSnapshot(); }
+      else if (a === 'resetCrop' && sc) { sc.zoom = 1; sc.rot = 0; sc.panX = 0; sc.panY = 0; sc.fh = false; sc.fv = false; renderPanel(); renderCanvas(); saveSnapshot(); }
+      else if (a === 'addTx') {
+        const val = ($('txtBox')?.value || '').trim();
+        if (!val) { toast('اكتب النص أولاً'); return; }
+        const ov = { id: uid(), kind: 'text', text: val, x: 0.5, y: 0.5, size: 0.09, color: '#1d1d1f', font: 'Cairo', bold: true, outline: true };
+        state.overlays.push(ov);
+        ui.selOvId = ov.id;
+        renderPanel();
+        renderCanvas();
+        saveSnapshot();
+      } else if (a === 'updTx' && selOv) {
+        const val = ($('txtBox')?.value || '').trim();
+        if (val) { selOv.text = val; renderPanel(); renderCanvas(); saveSnapshot(); }
+      } else if (a === 'txBold' && selOv) { selOv.bold = !selOv.bold; renderPanel(); renderCanvas(); saveSnapshot(); }
+      else if (a === 'txOutl' && selOv) { selOv.outline = !selOv.outline; renderPanel(); renderCanvas(); saveSnapshot(); }
+      else if (a === 'delOv' && selOv) { state.overlays = state.overlays.filter(o => o.id !== selOv.id); ui.selOvId = null; renderPanel(); renderCanvas(); saveSnapshot(); }
+      else if (a === 'undoStroke') { state.strokes.pop(); renderCanvas(); saveSnapshot(); }
       return;
     }
 
-    const bgBtn = e.target.closest('[data-bgtpl]');
-    if (bgBtn) { addBlankTemplate(BG_TEMPLATES[+bgBtn.dataset.bgtpl]); return; }
-
-    const spBtn = e.target.closest('[data-speed]');
-    if (spBtn && clip) { clip.speed = parseFloat(spBtn.dataset.speed); renderInspector(); pushHistory(); return; }
-
-    const fltBtn = e.target.closest('[data-filter]');
-    if (fltBtn && clip) { clip.filterId = fltBtn.dataset.filter; renderInspector(); renderFrame(); pushHistory(); return; }
-
-    const efBtn = e.target.closest('[data-effect]');
-    if (efBtn && clip) { clip.effectId = efBtn.dataset.effect; renderInspector(); renderFrame(); pushHistory(); return; }
-
-    const cAnimBtn = e.target.closest('[data-clipanim]');
-    if (cAnimBtn && clip) { clip.anim = cAnimBtn.dataset.clipanim; renderInspector(); renderFrame(); pushHistory(); return; }
-
-    const presetBtn = e.target.closest('[data-txtpreset]');
-    if (presetBtn) {
-      const p = presetBtn.dataset.txtpreset;
-      const cfg = p === 'apple'
-        ? { text: 'تصميم استثنائي.', font: 'IBM Plex Sans Arabic', color: '#1d1d1f', shadow: false, outline: false, bgColor: 'rgba(255,255,255,0.88)' }
-        : p === 'badge'
-        ? { text: 'جديد الآن', font: 'Cairo', color: '#ffffff', shadow: false, outline: false, bgColor: '#0071e3' }
-        : { text: 'دعوة خاصة', font: 'Amiri', color: '#1d1d1f', shadow: true, outline: true, bgColor: '' };
-      const newOv = Object.assign({
-        id: uid(), kind: 'text',
-        start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
-        x: 0.5, y: 0.5, scale: 1.05, rot: 0, opacity: 1, anim: 'fade',
-        bold: true, outlineColor: '#ffffff'
-      }, cfg);
-      state.overlays.push(newOv);
-      ui.selectedOverlayId = newOv.id;
-      recalculateTimeline();
-      renderInspector();
-      renderFrame();
-      pushHistory();
+    const prBtn = e.target.closest('[data-preset]');
+    if (prBtn && sc) {
+      const pr = PRESETS[+prBtn.dataset.preset];
+      sc.br = pr.br; sc.ct = pr.ct; sc.sa = pr.sa; sc.wm = pr.wm; sc.vg = pr.vg;
+      renderPanel(); renderCanvas(); saveSnapshot();
       return;
     }
 
-    const fontBtn = e.target.closest('[data-font]');
-    if (fontBtn && ov && ov.kind === 'text') {
-      ov.font = fontBtn.dataset.font;
-      document.fonts.load(`700 32px "${ov.font}"`).then(renderFrame).catch(() => {});
-      renderInspector();
-      renderFrame();
-      pushHistory();
+    const fBtn = e.target.closest('[data-font]');
+    if (fBtn && selOv) {
+      selOv.font = fBtn.dataset.font;
+      if (document.fonts && document.fonts.load) document.fonts.load(`700 28px "${selOv.font}"`).then(renderCanvas).catch(() => {});
+      renderPanel(); renderCanvas(); saveSnapshot();
       return;
     }
 
-    const togBtn = e.target.closest('[data-txttoggle]');
-    if (togBtn && ov && ov.kind === 'text') {
-      const t = togBtn.dataset.txttoggle;
-      if (t === 'bold') ov.bold = !ov.bold;
-      else if (t === 'outline') ov.outline = !ov.outline;
-      else if (t === 'shadow') ov.shadow = !ov.shadow;
-      else if (t === 'bg') ov.bgColor = ov.bgColor ? '' : 'rgba(255, 255, 255, 0.88)';
-      renderInspector();
-      renderFrame();
-      pushHistory();
+    const cBtn = e.target.closest('[data-col]');
+    if (cBtn) {
+      const c = cBtn.dataset.col;
+      if (ui.tool === 'draw') ui.brushColor = c;
+      else if (selOv && selOv.kind === 'text') selOv.color = c;
+      renderPanel(); renderCanvas(); saveSnapshot();
       return;
     }
 
-    const ovAnimBtn = e.target.closest('[data-ovanim]');
-    if (ovAnimBtn && ov) { ov.anim = ovAnimBtn.dataset.ovanim; renderInspector(); renderFrame(); pushHistory(); return; }
-
-    const colBtn = e.target.closest('[data-color]');
-    if (colBtn) {
-      const col = colBtn.dataset.color;
-      if (ui.tool === 'draw') ui.brushColor = col;
-      else if (ov) ov.color = col;
-      renderInspector();
-      renderFrame();
-      pushHistory();
-      return;
-    }
-
-    const stBtn = e.target.closest('[data-addsticker]');
-    if (stBtn) {
-      const newOv = {
-        id: uid(), kind: 'sticker', emoji: stBtn.dataset.addsticker,
-        start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
-        x: 0.5, y: 0.5, scale: 1, rot: 0, opacity: 1, anim: 'pop'
-      };
-      state.overlays.push(newOv);
-      ui.selectedOverlayId = newOv.id;
-      recalculateTimeline();
-      renderInspector();
-      renderFrame();
-      pushHistory();
-      return;
-    }
-
-    const shBtn = e.target.closest('[data-addshape]');
-    if (shBtn) {
-      const newOv = {
-        id: uid(), kind: 'shape', shape: shBtn.dataset.addshape, color: '#0071e3',
-        start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
-        x: 0.5, y: 0.5, scale: 1, rot: 0, opacity: 0.9, anim: 'fade'
-      };
-      state.overlays.push(newOv);
-      ui.selectedOverlayId = newOv.id;
-      recalculateTimeline();
-      renderInspector();
-      renderFrame();
-      pushHistory();
+    const sBtn = e.target.closest('[data-sticker]');
+    if (sBtn) {
+      const ov = { id: uid(), kind: 'sticker', emoji: sBtn.dataset.sticker, x: 0.5, y: 0.5, size: 0.14 };
+      state.overlays.push(ov);
+      ui.selOvId = ov.id;
+      renderPanel(); renderCanvas(); saveSnapshot();
     }
   });
 
-  $('toolTabs').addEventListener('click', (e) => {
-    const tab = e.target.closest('[data-tool]');
-    if (!tab) return;
-    document.querySelectorAll('.tool-tab').forEach(b => {
-      b.classList.remove('active');
-      b.classList.add('text-applemuted');
-    });
-    tab.classList.add('active');
-    tab.classList.remove('text-applemuted');
-    ui.tool = tab.dataset.tool;
-    renderInspector();
+  $('toolDock').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tool]');
+    if (!b) return;
+    document.querySelectorAll('.dock-btn').forEach(el => el.classList.remove('active'));
+    b.classList.add('active');
+    ui.tool = b.dataset.tool;
+    renderPanel();
+    renderCanvas();
   });
 
   $('ratioSelect').onchange = function() {
-    state.ratio = parseFloat(this.value);
-    renderFrame();
-    pushHistory();
+    state.ratio = parseFloat(this.value) || 0;
+    renderCanvas();
+    saveSnapshot();
   };
 
-  $('btnGrid').onclick = function() {
-    state.showGrid = !state.showGrid;
-    this.classList.toggle('border-appleblue', state.showGrid);
-    this.classList.toggle('text-appleblue', state.showGrid);
-    renderFrame();
-  };
+  /* Export Modal Logic */
+  let exportBlob = null;
+  let exportName = 'design.jpg';
 
-  /* ==========================================================================
-     EXPORT ENGINE
-     ========================================================================== */
-  let lastExportBlob = null;
-  let lastExportFilename = 'apple-studio-design.jpg';
-
-  function hasVideoContent() {
-    return state.clips.some(c => {
-      const m = mediaPool.get(c.mediaId);
-      return m && m.type === 'video';
-    });
+  function setFmt(fmt) {
+    ui.exportFmt = fmt;
+    document.querySelectorAll('.fmt-btn').forEach(b => b.classList.toggle('active', b.dataset.fmt === fmt));
   }
 
-  $('btnExport').onclick = () => {
-    if (!state.clips.length) {
-      showToast('أضف صورة أو فيديو للتصدير أولاً');
-      return;
-    }
-    if (ui.playing) togglePlayback(false);
-
-    const defaultFmt = hasVideoContent() ? 'video' : 'jpg';
-    selectExportFmt(defaultFmt);
-    $('exportOptions').hidden = false;
-    $('exportProgressWrap').hidden = true;
-    $('exportResultWrap').hidden = true;
-    $('exportModal').hidden = false;
-  };
-
-  function selectExportFmt(fmt) {
-    ui.exportFormat = fmt;
-    document.querySelectorAll('.exp-fmt-btn').forEach(b => {
-      const active = b.dataset.expfmt === fmt;
-      b.className = active
-        ? 'exp-fmt-btn py-2.5 rounded-2xl border-2 border-appleblue bg-blue-50/60 text-appleblue font-bold text-xs'
-        : 'exp-fmt-btn py-2.5 rounded-2xl border border-appleline bg-applebg text-appleink font-semibold text-xs';
-    });
-  }
-
-  document.querySelectorAll('.exp-fmt-btn').forEach(btn => {
-    btn.onclick = () => selectExportFmt(btn.dataset.expfmt);
+  document.querySelectorAll('.fmt-btn').forEach(b => {
+    b.onclick = () => setFmt(b.dataset.fmt);
   });
 
-  $('btnCloseModal').onclick = () => { $('exportModal').hidden = true; };
+  $('btnOpenExport').onclick = () => {
+    if (!state.clips.length) { toast('أضف صورة أو فيديو للتصدير أولاً'); return; }
+    if (ui.playing) setPlaying(false);
+    const hasVid = state.clips.some(c => { const m = mediaBank.get(c.mediaId); return m && m.type === 'video'; });
+    setFmt(hasVid ? 'video' : 'jpg');
+    $('exportSetupView').hidden = false;
+    $('exportLoadingView').hidden = true;
+    $('exportDoneView').hidden = true;
+    $('exportModal').classList.add('open');
+  };
 
-  $('btnStartRender').onclick = async () => {
-    const res = parseInt($('exportQuality').value, 10) || 1080;
-    const dim = getCanvasDimensions(res);
-    $('exportOptions').hidden = true;
-    $('exportProgressWrap').hidden = false;
-    $('exportProgressBar').style.width = '25%';
+  $('btnCloseExport').onclick = () => {
+    $('exportModal').classList.remove('open');
+  };
 
-    if (ui.exportFormat === 'jpg' || ui.exportFormat === 'png') {
-      $('exportStatusText').textContent = 'جاري تصدير الصورة بأعلى دقة...';
-      await new Promise(r => setTimeout(r, 80));
+  $('exportModal').addEventListener('click', (e) => {
+    if (e.target === $('exportModal')) $('exportModal').classList.remove('open');
+  });
 
-      const outCv = document.createElement('canvas');
-      outCv.width = dim.w;
-      outCv.height = dim.h;
-      const outCtx = outCv.getContext('2d', { willReadFrequently: true });
-      renderScene(outCtx, dim.w, dim.h, ui.currentTime, false);
+  $('btnRunExport').onclick = () => {
+    const res = parseInt($('exportRes').value, 10) || 1080;
+    const dim = canvasSize(res);
+    $('exportSetupView').hidden = true;
+    $('exportLoadingView').hidden = false;
 
-      const mime = ui.exportFormat === 'png' ? 'image/png' : 'image/jpeg';
-      outCv.toBlob(blob => {
+    if (ui.exportFmt === 'jpg' || ui.exportFmt === 'png') {
+      const out = document.createElement('canvas');
+      out.width = dim.w;
+      out.height = dim.h;
+      drawScene(out.getContext('2d', { willReadFrequently: true }), dim.w, dim.h, ui.time, false);
+      const mime = ui.exportFmt === 'png' ? 'image/png' : 'image/jpeg';
+      out.toBlob(blob => {
         if (!blob) return;
-        lastExportBlob = blob;
-        lastExportFilename = `apple-studio.${ui.exportFormat}`;
+        exportBlob = blob;
+        exportName = `design.${ui.exportFmt}`;
         const url = URL.createObjectURL(blob);
-
-        $('exportPreviewImg').src = url;
-        $('exportPreviewImg').hidden = false;
-        $('exportPreviewVid').hidden = true;
-        $('btnDownloadFile').href = url;
-        $('btnDownloadFile').download = lastExportFilename;
-
-        $('exportProgressWrap').hidden = true;
-        $('exportResultWrap').hidden = false;
-        showToast('تم حفظ الصورة بنجاح');
-      }, mime, 0.95);
+        $('exportedImg').src = url;
+        $('exportedImg').hidden = false;
+        $('exportedVid').hidden = true;
+        $('btnDownloadOut').href = url;
+        $('btnDownloadOut').download = exportName;
+        $('exportLoadingView').hidden = true;
+        $('exportDoneView').hidden = false;
+      }, mime, 0.94);
     } else {
-      $('exportStatusText').textContent = 'جاري تسجيل الفيديو ودمج المؤثرات...';
-      const recCanvas = document.createElement('canvas');
-      recCanvas.width = dim.w;
-      recCanvas.height = dim.h;
-      const recCtx = recCanvas.getContext('2d', { willReadFrequently: true });
-
-      const stream = recCanvas.captureStream(30);
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-        ? 'video/webm;codecs=vp9'
-        : (MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm');
-
+      const recCv = document.createElement('canvas');
+      recCv.width = dim.w;
+      recCv.height = dim.h;
+      const recCtx = recCv.getContext('2d', { willReadFrequently: true });
+      const stream = recCv.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
       const chunks = [];
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5000000 });
-      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-
-      recorder.onstop = () => {
-        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-        lastExportBlob = new Blob(chunks, { type: mimeType });
-        lastExportFilename = `apple-studio-video.${ext}`;
-        const url = URL.createObjectURL(lastExportBlob);
-
-        $('exportPreviewVid').src = url;
-        $('exportPreviewVid').hidden = false;
-        $('exportPreviewImg').hidden = true;
-        $('btnDownloadFile').href = url;
-        $('btnDownloadFile').download = lastExportFilename;
-
-        $('exportProgressWrap').hidden = true;
-        $('exportResultWrap').hidden = false;
-        showToast('تم تصدير الفيديو بنجاح');
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 });
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        exportBlob = new Blob(chunks, { type: mime });
+        exportName = mime.includes('mp4') ? 'video.mp4' : 'video.webm';
+        const url = URL.createObjectURL(exportBlob);
+        $('exportedVid').src = url;
+        $('exportedVid').hidden = false;
+        $('exportedImg').hidden = true;
+        $('btnDownloadOut').href = url;
+        $('btnDownloadOut').download = exportName;
+        $('exportLoadingView').hidden = true;
+        $('exportDoneView').hidden = false;
       };
 
-      const totalDur = getTotalDuration();
-      let t = 0;
-      const startTime = performance.now();
-      seekVideosTo(0, false);
-      const firstClip = getActiveClipAt(0);
-      if (firstClip) {
-        const m = mediaPool.get(firstClip.mediaId);
+      const tot = totalDuration();
+      ui.time = 0;
+      seekVideos(false);
+      const act = activeClip();
+      if (act) {
+        const m = mediaBank.get(act.clip.mediaId);
         if (m && m.type === 'video') m.el.play().catch(() => {});
       }
+      const t0 = performance.now();
+      rec.start();
 
-      recorder.start();
-
-      function recordStep(now) {
-        t = (now - startTime) / 1000;
-        const pct = clamp((t / totalDur) * 100, 5, 100);
-        $('exportProgressBar').style.width = pct.toFixed(0) + '%';
-
-        if (t >= totalDur) {
-          mediaPool.forEach(m => { if (m.type === 'video' && !m.el.paused) m.el.pause(); });
-          recorder.stop();
+      function recLoop(now) {
+        const elapsed = (now - t0) / 1000;
+        ui.time = elapsed;
+        if (elapsed >= tot) {
+          mediaBank.forEach(m => { if (m.type === 'video' && !m.el.paused) m.el.pause(); });
+          rec.stop();
           return;
         }
-        renderScene(recCtx, dim.w, dim.h, t, false);
-        requestAnimationFrame(recordStep);
+        drawScene(recCtx, dim.w, dim.h, elapsed, false);
+        requestAnimationFrame(recLoop);
       }
-      requestAnimationFrame(recordStep);
+      requestAnimationFrame(recLoop);
     }
   };
 
-  $('btnShareFile').onclick = async () => {
-    if (!lastExportBlob) return;
+  $('btnShareOut').onclick = async () => {
+    if (!exportBlob) return;
     try {
-      const file = new File([lastExportBlob], lastExportFilename, { type: lastExportBlob.type });
+      const file = new File([exportBlob], exportName, { type: exportBlob.type });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'استوديو الإبداع' });
+        await navigator.share({ files: [file] });
       } else {
-        showToast('اضغط على زر "تنزيل الملف" لحفظه مباشرة');
+        toast('اضغط على "تنزيل الملف" لحفظه مباشرة');
       }
-    } catch (err) {}
+    } catch (e) {}
   };
 
-  renderInspector();
-  renderTimelineDOM();
-  pushHistory();
-  window.addEventListener('resize', () => {
-    renderTimelineDOM();
-    renderFrame();
-  });
+  renderPanel();
+  syncTimeline();
+  saveSnapshot();
 })();
 </script>
 </body>
