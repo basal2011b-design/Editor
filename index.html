@@ -1,30 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>استوديو الإبداع برو — محرر الصور والفيديو الاحترافي</title>
+<title>استوديو الإبداع — محرر الصور والفيديو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   theme: {
     extend: {
       colors: {
-        obsidian: '#090a0f',
-        surface: '#11131a',
-        panel: '#171a23',
-        elevated: '#1f2330',
-        borderline: '#282d3d',
-        cyanacc: '#00e5ff',
-        violetacc: '#8b5cf6',
-        blueacc: '#3b82f6'
+        applebg: '#f5f5f7',
+        applecard: '#ffffff',
+        appleink: '#1d1d1f',
+        applemuted: '#6e6e73',
+        appleline: '#d2d2d7',
+        appleblue: '#0071e3',
+        applebluehover: '#0077ed'
       },
       fontFamily: {
-        sans: ['Cairo', 'IBM Plex Sans Arabic', 'Tajawal', 'sans-serif']
+        sans: ['IBM Plex Sans Arabic', 'Cairo', 'Tajawal', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
       }
     }
   }
@@ -42,9 +40,9 @@ tailwind.config = {
   html, body {
     height: 100%;
     margin: 0;
-    background-color: #090a0f;
-    color: #f3f4f6;
-    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
@@ -53,235 +51,236 @@ tailwind.config = {
     padding-top: var(--sat);
     padding-bottom: var(--sab);
   }
-  /* Custom Scrollbars */
   ::-webkit-scrollbar {
     width: 4px;
     height: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #11131a;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2e3446;
+    background: #d2d2d7;
     border-radius: 99px;
   }
-  /* Custom Range Sliders */
-  input[type="range"].studio-slider {
+  /* Apple Style Translucent Glass Navigation */
+  .apple-glass {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  /* Apple Style Range Slider */
+  input[type="range"].apple-slider {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 5px;
-    background: #262b3a;
+    height: 4px;
+    background: #e5e5ea;
     border-radius: 99px;
     outline: none;
   }
-  input[type="range"].studio-slider::-webkit-slider-thumb {
+  input[type="range"].apple-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #00e5ff, #3b82f6);
-    border: 2px solid #ffffff;
+    background: #ffffff;
+    border: 0.5px solid rgba(0, 0, 0, 0.14);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    transition: transform 0.1s ease;
   }
-  .glass-header {
-    background: rgba(17, 19, 26, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+  input[type="range"].apple-slider::-webkit-slider-thumb:active {
+    transform: scale(1.12);
   }
-  .checker-bg {
-    background-image:
-      linear-gradient(45deg, #131620 25%, transparent 25%),
-      linear-gradient(-45deg, #131620 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #131620 75%),
-      linear-gradient(-45deg, transparent 75%, #131620 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  .apple-card-shadow {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
   }
-  .glow-btn {
-    background: linear-gradient(135deg, #00e5ff 0%, #3b82f6 55%, #8b5cf6 100%);
-    box-shadow: 0 4px 16px rgba(0, 229, 255, 0.28);
+  .apple-pill-btn {
+    transition: all 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
-  .glow-btn:active {
+  .apple-pill-btn:active {
     transform: scale(0.97);
   }
   .tool-tab.active {
-    color: #00e5ff;
-    background: rgba(0, 229, 255, 0.1);
-    border-color: rgba(0, 229, 255, 0.35);
-  }
-  .timeline-clip {
-    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    color: #0071e3;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   }
   .timeline-clip.selected {
-    border-color: #00e5ff !important;
-    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.35);
+    outline: 2px solid #0071e3;
+    outline-offset: 1px;
   }
 </style>
 </head>
-<body class="flex flex-col h-full w-full bg-obsidian text-gray-100">
+<body class="flex flex-col h-full w-full bg-applebg text-appleink">
 
-  <!-- ==================== 1. TOP STUDIO HEADER ==================== -->
-  <header class="glass-header h-12 px-2.5 sm:px-4 border-b border-borderline flex items-center justify-between gap-2 shrink-0 z-30">
-    <!-- Right: Brand & History -->
+  <!-- ==================== 1. APPLE TRANSLUCENT TOP BAR ==================== -->
+  <header class="apple-glass h-12 px-3 sm:px-5 border-b border-appleline/70 flex items-center justify-between gap-2 shrink-0 z-30">
+    <!-- Brand & Undo/Redo -->
     <div class="flex items-center gap-2">
-      <div class="flex items-center gap-1.5">
-        <div class="w-7 h-7 rounded-lg glow-btn flex items-center justify-center text-obsidian font-extrabold text-sm shadow">
-          ✦
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-appleink text-white flex items-center justify-center text-sm font-bold shadow-xs">
+          
         </div>
-        <span class="font-extrabold text-sm sm:text-base tracking-tight bg-gradient-to-l from-cyanacc via-blue-400 to-violetacc bg-clip-text text-transparent">
+        <span class="font-bold text-sm sm:text-base tracking-tight text-appleink">
           استوديو الإبداع
         </span>
       </div>
-      <div class="h-4 w-[1px] bg-borderline mx-0.5"></div>
-      <button id="btnUndo" title="تراجع" disabled class="w-8 h-8 rounded-lg bg-elevated/80 border border-borderline flex items-center justify-center text-xs hover:border-cyanacc/50 disabled:opacity-30 transition">
+      <div class="h-4 w-[1px] bg-appleline mx-1"></div>
+      <button id="btnUndo" title="تراجع" disabled class="w-8 h-8 rounded-full bg-white border border-appleline/80 text-appleink flex items-center justify-center text-xs hover:bg-gray-50 disabled:opacity-30 apple-pill-btn">
         ↩
       </button>
-      <button id="btnRedo" title="إعادة" disabled class="w-8 h-8 rounded-lg bg-elevated/80 border border-borderline flex items-center justify-center text-xs hover:border-cyanacc/50 disabled:opacity-30 transition">
+      <button id="btnRedo" title="إعادة" disabled class="w-8 h-8 rounded-full bg-white border border-appleline/80 text-appleink flex items-center justify-center text-xs hover:bg-gray-50 disabled:opacity-30 apple-pill-btn">
         ↪
       </button>
     </div>
 
-    <!-- Center: Aspect Ratio Selector -->
+    <!-- Center Aspect Ratio & Grid -->
     <div class="flex items-center gap-1.5">
-      <select id="ratioSelect" aria-label="أبعاد المشروع" class="bg-elevated border border-borderline text-gray-200 text-xs font-semibold rounded-lg px-2 py-1.5 outline-none focus:border-cyanacc cursor-pointer">
-        <option value="0">أبعاد: تلقائي</option>
-        <option value="0.5625">9:16 تيك توك / ريلز</option>
+      <select id="ratioSelect" aria-label="أبعاد المشروع" class="bg-white border border-appleline/80 text-appleink text-xs font-semibold rounded-full px-3 py-1.5 outline-none focus:border-appleblue cursor-pointer shadow-2xs">
+        <option value="0">الأبعاد: تلقائي</option>
+        <option value="0.5625">9:16 ستوري / ريلز</option>
         <option value="1.7778">16:9 يوتيوب</option>
-        <option value="1">1:1 انستقرام</option>
+        <option value="1">1:1 مربع</option>
         <option value="0.8">4:5 بورتريه</option>
       </select>
-      <button id="btnGrid" title="شبكة المحاذاة" class="w-8 h-8 rounded-lg bg-elevated border border-borderline text-gray-300 flex items-center justify-center text-xs hover:border-cyanacc/50 transition">
+      <button id="btnGrid" title="شبكة المحاذاة" class="w-8 h-8 rounded-full bg-white border border-appleline/80 text-applemuted flex items-center justify-center text-xs hover:text-appleink apple-pill-btn">
         #
       </button>
     </div>
 
-    <!-- Left: Import & Export -->
+    <!-- Left Import & Export Pill Buttons -->
     <div class="flex items-center gap-1.5">
-      <button id="btnQuickImport" class="px-2.5 py-1.5 rounded-lg bg-elevated border border-borderline hover:border-cyanacc/60 text-xs font-bold flex items-center gap-1 transition">
-        <span>+</span><span class="hidden sm:inline">استيراد</span>
+      <button id="btnQuickImport" class="px-3 py-1.5 rounded-full bg-white border border-appleline/80 hover:border-appleblue text-appleblue text-xs font-bold flex items-center gap-1 apple-pill-btn shadow-2xs">
+        <span>+</span><span>وسائط</span>
       </button>
-      <button id="btnExport" class="glow-btn px-3 py-1.5 rounded-lg text-obsidian font-extrabold text-xs sm:text-sm flex items-center gap-1 transition">
+      <button id="btnExport" class="px-3.5 py-1.5 rounded-full bg-appleblue hover:bg-applebluehover text-white text-xs sm:text-sm font-semibold flex items-center gap-1 apple-pill-btn shadow-xs">
         <span>تصدير</span>
-        <span class="text-[11px]">⬆</span>
       </button>
     </div>
   </header>
 
-  <!-- ==================== 2. MAIN WORKSPACE AREA ==================== -->
+  <!-- ==================== 2. MAIN STUDIO WORKSPACE ==================== -->
   <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
 
-    <!-- Desktop Left Sidebar / Mobile Bottom Inspector -->
-    <aside class="order-2 lg:order-1 lg:w-80 xl:w-96 bg-surface border-t lg:border-t-0 lg:border-l border-borderline flex flex-col shrink-0 z-20 max-h-[34vh] lg:max-h-full">
-      <!-- Inspector Header -->
-      <div class="px-3 py-2 border-b border-borderline flex items-center justify-between bg-panel/60">
-        <span id="inspectorTitle" class="text-xs font-bold text-cyanacc flex items-center gap-1.5">
-          <span>🎬</span> <span>الوسائط والخلفيات</span>
+    <!-- Inspector Panel (White Apple Card on Mobile Bottom / Desktop Side) -->
+    <aside class="order-2 lg:order-1 lg:w-80 xl:w-96 bg-applecard border-t lg:border-t-0 lg:border-l border-appleline/70 flex flex-col shrink-0 z-20 max-h-[34vh] lg:max-h-full">
+      <div class="px-4 py-2.5 border-b border-appleline/60 flex items-center justify-between bg-applecard">
+        <span id="inspectorTitle" class="text-xs font-bold text-appleink flex items-center gap-1.5">
+          <span>🖼️</span> <span>الوسائط والخلفيات</span>
         </span>
-        <span id="inspectorBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-elevated text-gray-400 border border-borderline">
+        <span id="inspectorBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-applebg text-applemuted font-medium">
           جاهز
         </span>
       </div>
-      <!-- Dynamic Inspector Body -->
-      <div id="inspectorBody" class="p-3 overflow-y-auto flex-1 space-y-3 text-xs">
-        <!-- Populated dynamically via JS -->
+      <div id="inspectorBody" class="p-3.5 overflow-y-auto flex-1 space-y-3 text-xs">
+        <!-- Populated dynamically -->
       </div>
     </aside>
 
-    <!-- Center Stage + Timeline Column -->
-    <div class="order-1 lg:order-2 flex-1 min-h-0 flex flex-col bg-obsidian overflow-hidden">
+    <!-- Center Canvas Stage + Timeline Column -->
+    <div class="order-1 lg:order-2 flex-1 min-h-0 flex flex-col bg-applebg overflow-hidden">
 
-      <!-- CANVAS PREVIEW VIEWPORT -->
-      <main id="stageWrap" class="flex-1 min-h-0 relative flex items-center justify-center p-2 sm:p-4 checker-bg overflow-hidden">
-        <canvas id="mainCanvas" class="max-w-full max-h-full rounded-lg shadow-2xl shadow-black/80 touch-none block"></canvas>
+      <!-- CANVAS PREVIEW STAGE -->
+      <main id="stageWrap" class="flex-1 min-h-0 relative flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+        <canvas id="mainCanvas" class="max-w-full max-h-full rounded-2xl shadow-lg bg-white touch-none block"></canvas>
 
-        <!-- Empty Welcome Overlay -->
-        <div id="emptyOverlay" class="absolute inset-0 bg-obsidian/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-10">
-          <div class="w-16 h-16 rounded-2xl glow-btn flex items-center justify-center text-obsidian text-3xl font-black mb-3 shadow-lg">
-            🎬
-          </div>
-          <h1 class="text-lg sm:text-2xl font-extrabold text-white mb-1">استوديو الإبداع برو</h1>
-          <p class="text-xs sm:text-sm text-gray-400 max-w-md mb-5 leading-relaxed">
-            محرر صور وفيديو متكامل يعمل بالكامل على جهازك بخصوصية تامة — قص، فلاتر سينمائية، نصوص متحركة، ملصقات، ودمج صوتي.
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <button id="btnStartMedia" class="glow-btn px-5 py-3 rounded-xl text-obsidian font-extrabold text-sm flex items-center gap-2 shadow-lg">
-              <span>📷</span> <span>اختر صورة أو فيديو</span>
-            </button>
-            <button id="btnStartBlank" class="px-4 py-3 rounded-xl bg-elevated border border-borderline hover:border-cyanacc text-gray-200 font-bold text-sm flex items-center gap-2 transition">
-              <span>🎨</span> <span>تصميم جديد فارغ</span>
-            </button>
+        <!-- APPLE STORE STYLE WELCOME HERO OVERLAY (CLEAR UPLOAD CTA) -->
+        <div id="emptyOverlay" class="absolute inset-0 bg-applebg/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 z-10 overflow-y-auto">
+          <div class="bg-applecard rounded-3xl p-6 sm:p-8 max-w-lg w-full apple-card-shadow border border-white text-center space-y-5">
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold tracking-wide text-appleblue">استوديو الإبداع المتكامل</p>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-appleink tracking-tight leading-tight">
+                صمّم. <span class="text-applemuted font-bold">الطريقة الأجمل لتحرير الصور والفيديو.</span>
+              </h1>
+              <p class="text-xs sm:text-sm text-applemuted leading-relaxed pt-1">
+                ارفع صورتك أو مقطع الفيديو الآن للبدء بالتعديل الاحترافي — قص، فلاتر سينمائية، نصوص عربية، وتصدير فوري على جهازك.
+              </p>
+            </div>
+
+            <!-- Primary Prominent Blue Apple CTA Button -->
+            <div class="space-y-2.5 pt-1">
+              <button id="btnStartMedia" class="w-full py-3.5 px-6 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md apple-pill-btn">
+                <span>📷</span>
+                <span>اختر صورة أو فيديو من الاستوديو</span>
+              </button>
+
+              <button id="btnStartBlank" class="w-full py-2.5 px-5 rounded-full bg-applebg hover:bg-gray-200/80 text-appleblue font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 apple-pill-btn">
+                <span>أو ابدأ بتصميم جديد على خلفية جاهزة</span>
+                <span>‹</span>
+              </button>
+            </div>
+
+            <!-- Feature Pills -->
+            <div class="pt-3 border-t border-appleline/50 grid grid-cols-3 gap-2 text-[11px] text-applemuted font-medium">
+              <div class="bg-applebg rounded-2xl py-2 px-1">
+                <div class="text-base mb-0.5">🔒</div>
+                <span>خصوصية 100%</span>
+              </div>
+              <div class="bg-applebg rounded-2xl py-2 px-1">
+                <div class="text-base mb-0.5">🎬</div>
+                <span>صور وفيديو</span>
+              </div>
+              <div class="bg-applebg rounded-2xl py-2 px-1">
+                <div class="text-base mb-0.5">✨</div>
+                <span>تصدير 4K</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Floating Canvas Quick Action Pill (when layer selected) -->
-        <div id="layerQuickBar" hidden class="absolute top-3 left-1/2 -translate-x-1/2 bg-panel/95 backdrop-blur-md border border-borderline rounded-full px-3 py-1 flex items-center gap-2 shadow-xl z-20">
-          <button data-qact="front" class="text-[11px] text-gray-300 hover:text-cyanacc px-1.5">للأمام ⬆</button>
-          <span class="text-borderline">|</span>
-          <button data-qact="dup" class="text-[11px] text-gray-300 hover:text-cyanacc px-1.5">تكرار ❐</button>
-          <span class="text-borderline">|</span>
-          <button data-qact="del" class="text-[11px] text-rose-400 hover:text-rose-300 px-1.5">حذف 🗑</button>
+        <!-- Floating Layer Quick Action Pill -->
+        <div id="layerQuickBar" hidden class="absolute top-3 left-1/2 -translate-x-1/2 apple-glass border border-appleline/80 rounded-full px-3.5 py-1.5 flex items-center gap-2.5 shadow-md z-20">
+          <button data-qact="front" class="text-[11px] font-semibold text-appleink hover:text-appleblue">للأمام ⬆</button>
+          <span class="text-appleline">|</span>
+          <button data-qact="dup" class="text-[11px] font-semibold text-appleink hover:text-appleblue">تكرار ❐</button>
+          <span class="text-appleline">|</span>
+          <button data-qact="del" class="text-[11px] font-semibold text-red-600 hover:text-red-500">حذف</button>
         </div>
       </main>
 
-      <!-- PLAYBACK & TIMELINE TRANSPORT BAR -->
-      <div class="bg-surface border-t border-borderline px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0">
-        <!-- Playback Controls -->
+      <!-- PLAYBACK & CLIP ACTION BAR -->
+      <div class="bg-applecard border-t border-appleline/70 px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-1.5">
-          <button id="btnPlayPause" class="w-8 h-8 rounded-full bg-cyanacc text-obsidian font-black flex items-center justify-center text-xs shadow hover:brightness-110 transition">
+          <button id="btnPlayPause" class="w-8 h-8 rounded-full bg-appleblue text-white font-bold flex items-center justify-center text-xs shadow-xs hover:bg-applebluehover apple-pill-btn">
             ▶
           </button>
-          <button id="btnStop" title="البداية" class="w-7 h-7 rounded-lg bg-elevated border border-borderline text-gray-300 flex items-center justify-center text-[11px] hover:border-cyanacc/50">
+          <button id="btnStop" title="البداية" class="w-7 h-7 rounded-full bg-applebg border border-appleline/70 text-appleink flex items-center justify-center text-[11px] hover:bg-gray-200/70">
             ⏮
           </button>
-          <div class="text-[11px] font-mono text-gray-300 bg-obsidian/80 px-2 py-1 rounded-md border border-borderline" dir="ltr">
-            <span id="timeNow" class="text-cyanacc font-bold">00:00.0</span> / <span id="timeTotal">00:05.0</span>
+          <div class="text-[11px] font-mono text-applemuted bg-applebg px-2.5 py-1 rounded-full border border-appleline/60" dir="ltr">
+            <span id="timeNow" class="text-appleink font-bold">00:00.0</span> / <span id="timeTotal">00:05.0</span>
           </div>
         </div>
 
-        <!-- Clip Editing Actions (CapCut Style) -->
-        <div class="flex items-center gap-1 overflow-x-auto">
-          <button id="btnSplit" title="تقسيم المقطع عند المؤشر" class="px-2 py-1 rounded-lg bg-elevated border border-borderline hover:border-cyanacc text-[11px] font-semibold flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button id="btnSplit" title="تقسيم المقطع" class="px-2.5 py-1 rounded-full bg-applebg hover:bg-gray-200/70 text-appleink text-[11px] font-semibold flex items-center gap-1 shrink-0 apple-pill-btn">
             <span>✂️</span><span>تقسيم</span>
           </button>
-          <button id="btnDupClip" title="تكرار المقطع" class="px-2 py-1 rounded-lg bg-elevated border border-borderline hover:border-cyanacc text-[11px] font-semibold flex items-center gap-1 shrink-0">
+          <button id="btnDupClip" title="تكرار" class="px-2.5 py-1 rounded-full bg-applebg hover:bg-gray-200/70 text-appleink text-[11px] font-semibold flex items-center gap-1 shrink-0 apple-pill-btn">
             <span>❐</span><span class="hidden sm:inline">تكرار</span>
           </button>
-          <button id="btnDelClip" title="حذف المقطع المحدد" class="px-2 py-1 rounded-lg bg-elevated border border-borderline hover:border-rose-500 text-rose-400 text-[11px] font-semibold flex items-center gap-1 shrink-0">
+          <button id="btnDelClip" title="حذف" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold flex items-center gap-1 shrink-0 apple-pill-btn">
             <span>🗑</span><span class="hidden sm:inline">حذف</span>
           </button>
-          <button id="btnAddAudio" title="إضافة موسيقى أو صوت" class="px-2 py-1 rounded-lg bg-violetacc/20 border border-violetacc/40 text-violet-300 hover:bg-violetacc/30 text-[11px] font-semibold flex items-center gap-1 shrink-0">
+          <button id="btnAddAudio" title="إضافة صوت" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-appleblue text-[11px] font-bold flex items-center gap-1 shrink-0 apple-pill-btn">
             <span>🎵</span><span>صوت</span>
           </button>
         </div>
       </div>
 
-      <!-- MULTI-TRACK TIMELINE DOCK -->
-      <div id="timelineWrap" class="h-28 sm:h-32 bg-[#0c0e14] border-t border-borderline relative overflow-x-auto overflow-y-hidden select-none shrink-0" dir="ltr">
+      <!-- CLEAN MULTI-TRACK TIMELINE -->
+      <div id="timelineWrap" class="h-28 sm:h-32 bg-[#fbfbfd] border-t border-appleline/70 relative overflow-x-auto overflow-y-hidden select-none shrink-0" dir="ltr">
         <div id="timelineInner" class="relative h-full min-w-full" style="width: 800px;">
-          <!-- Time Ruler -->
-          <div id="timeRuler" class="h-5 border-b border-borderline/80 bg-surface/80 relative cursor-pointer"></div>
+          <div id="timeRuler" class="h-5 border-b border-appleline/60 bg-applebg/70 relative cursor-pointer"></div>
+          <div class="h-7 border-b border-appleline/40 relative flex items-center px-2" id="trackOverlay"></div>
+          <div class="h-10 border-b border-appleline/40 relative flex items-center px-2 bg-applebg/40" id="trackMain"></div>
+          <div class="h-6 relative flex items-center px-2" id="trackAudio"></div>
 
-          <!-- Track 1: Overlays (Text & Stickers) -->
-          <div class="h-7 border-b border-borderline/40 relative flex items-center px-1" id="trackOverlay">
-            <span class="text-[9px] text-gray-500 pointer-events-none select-none z-0">T / ✨ طبقات</span>
-          </div>
-
-          <!-- Track 2: Main Video / Image Clips -->
-          <div class="h-10 border-b border-borderline/40 relative flex items-center px-1 bg-panel/30" id="trackMain">
-            <span class="text-[9px] text-gray-500 pointer-events-none select-none z-0">🎬 المسار الرئيسي</span>
-          </div>
-
-          <!-- Track 3: Audio Track -->
-          <div class="h-6 relative flex items-center px-1" id="trackAudio">
-            <span class="text-[9px] text-gray-500 pointer-events-none select-none z-0">🎵 الصوت</span>
-          </div>
-
-          <!-- Playhead Needle -->
-          <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_8px_#00e5ff] z-20 pointer-events-none" style="left: 0px;">
-            <div class="w-3 h-3 -ml-[5px] bg-cyanacc rotate-45 rounded-xs border border-white"></div>
+          <!-- Apple Blue Playhead -->
+          <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-appleblue z-20 pointer-events-none" style="left: 0px;">
+            <div class="w-3 h-3 -ml-[5px] bg-appleblue rounded-full border-2 border-white shadow"></div>
           </div>
         </div>
       </div>
@@ -289,31 +288,31 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- ==================== 3. BOTTOM TOOL NAVIGATION BAR ==================== -->
-  <nav id="toolTabs" class="bg-surface border-t border-borderline px-1 py-1 flex items-center justify-around gap-0.5 overflow-x-auto shrink-0 z-30">
-    <button data-tool="media" class="tool-tab active flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🎞️</span><span>الوسائط</span>
+  <!-- ==================== 3. APPLE SEGMENTED BOTTOM TOOLBAR ==================== -->
+  <nav id="toolTabs" class="apple-glass border-t border-appleline/70 px-1.5 py-1.5 flex items-center justify-around gap-1 overflow-x-auto shrink-0 z-30">
+    <button data-tool="media" class="tool-tab active flex-1 min-w-[54px] py-1.5 px-1 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+      <span class="text-base leading-none">🖼️</span><span>الوسائط</span>
     </button>
-    <button data-tool="adjust" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">🎚️</span><span>ضبط</span>
+    <button data-tool="adjust" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+      <span class="text-base leading-none">🎚️</span><span>تعديل</span>
     </button>
-    <button data-tool="filters" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+    <button data-tool="filters" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
       <span class="text-base leading-none">🎨</span><span>فلاتر</span>
     </button>
-    <button data-tool="effects" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+    <button data-tool="effects" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
       <span class="text-base leading-none">✨</span><span>تأثيرات</span>
     </button>
-    <button data-tool="text" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+    <button data-tool="text" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
       <span class="text-base leading-none">🔤</span><span>نص</span>
     </button>
-    <button data-tool="stickers" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+    <button data-tool="stickers" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
       <span class="text-base leading-none">💠</span><span>ملصقات</span>
     </button>
-    <button data-tool="draw" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+    <button data-tool="draw" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
       <span class="text-base leading-none">🖌️</span><span>رسم</span>
     </button>
-    <button data-tool="transform" class="tool-tab flex-1 min-w-[54px] py-1 px-1 rounded-xl border border-transparent text-gray-400 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
-      <span class="text-base leading-none">✂️</span><span>تحويل</span>
+    <button data-tool="transform" class="tool-tab flex-1 min-w-[54px] py-1.5 px-1 rounded-xl text-applemuted flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
+      <span class="text-base leading-none">✂️</span><span>قص</span>
     </button>
   </nav>
 
@@ -321,58 +320,55 @@ tailwind.config = {
   <input id="mediaInput" type="file" accept="image/*,video/*" multiple hidden>
   <input id="audioInput" type="file" accept="audio/*" hidden>
 
-  <!-- ==================== 4. EXPORT & RENDER MODAL ==================== -->
-  <div id="exportModal" hidden class="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 z-50">
-    <div class="bg-panel border border-borderline rounded-2xl p-4 sm:p-5 max-w-md w-full text-center space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-borderline pb-2.5">
-        <h2 class="font-extrabold text-sm sm:text-base text-white">تصدير المشروع الاحترافي</h2>
-        <button id="btnCloseModal" class="w-7 h-7 rounded-lg bg-elevated text-gray-400 hover:text-white">✕</button>
+  <!-- ==================== 4. APPLE SHEET EXPORT MODAL ==================== -->
+  <div id="exportModal" hidden class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-applecard rounded-3xl p-5 sm:p-6 max-w-md w-full text-center space-y-4 shadow-2xl border border-white">
+      <div class="flex items-center justify-between border-b border-appleline/60 pb-3">
+        <h2 class="font-bold text-base text-appleink">تصدير وحفظ المشروع</h2>
+        <button id="btnCloseModal" class="w-7 h-7 rounded-full bg-applebg text-applemuted hover:text-appleink text-xs font-bold">✕</button>
       </div>
 
-      <!-- Export Options Before Rendering -->
-      <div id="exportOptions" class="space-y-3 text-right">
+      <div id="exportOptions" class="space-y-3.5 text-right">
         <div>
-          <label class="block text-xs text-gray-400 mb-1">صيغة التصدير</label>
+          <label class="block text-xs font-semibold text-applemuted mb-1.5">اختر صيغة الملف</label>
           <div class="grid grid-cols-3 gap-2">
-            <button data-expfmt="jpg" class="exp-fmt-btn py-2 rounded-xl border border-cyanacc bg-cyanacc/15 text-cyanacc font-bold text-xs">صورة JPG</button>
-            <button data-expfmt="png" class="exp-fmt-btn py-2 rounded-xl border border-borderline bg-elevated text-gray-300 font-bold text-xs">صورة PNG</button>
-            <button data-expfmt="video" class="exp-fmt-btn py-2 rounded-xl border border-borderline bg-elevated text-gray-300 font-bold text-xs">فيديو MP4/WebM</button>
+            <button data-expfmt="jpg" class="exp-fmt-btn py-2.5 rounded-2xl border-2 border-appleblue bg-blue-50/60 text-appleblue font-bold text-xs">صورة JPG</button>
+            <button data-expfmt="png" class="exp-fmt-btn py-2.5 rounded-2xl border border-appleline bg-applebg text-appleink font-semibold text-xs">صورة PNG</button>
+            <button data-expfmt="video" class="exp-fmt-btn py-2.5 rounded-2xl border border-appleline bg-applebg text-appleink font-semibold text-xs">فيديو MP4/WebM</button>
           </div>
         </div>
         <div>
-          <label class="block text-xs text-gray-400 mb-1">الجودة والدقة</label>
-          <select id="exportQuality" class="w-full bg-elevated border border-borderline rounded-xl px-3 py-2 text-xs text-white outline-none">
-            <option value="1080">عالية الدقة (1080p Full HD)</option>
-            <option value="720">متوسطة سريعة (720p HD)</option>
-            <option value="2160">فائقة للصور (4K Ultra)</option>
+          <label class="block text-xs font-semibold text-applemuted mb-1.5">الجودة والدقة</label>
+          <select id="exportQuality" class="w-full bg-applebg border border-appleline/80 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-appleink outline-none">
+            <option value="1080">دقة عالية (1080p Full HD)</option>
+            <option value="720">دقة متوسطة سريعة (720p HD)</option>
+            <option value="2160">دقة فائقة للصور (4K Ultra)</option>
           </select>
         </div>
-        <button id="btnStartRender" class="w-full glow-btn py-2.5 rounded-xl text-obsidian font-extrabold text-sm mt-2">
-          بدء التصدير الآن ✨
+        <button id="btnStartRender" class="w-full py-3 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-sm shadow-sm apple-pill-btn">
+          حفظ وتصدير الآن
         </button>
       </div>
 
-      <!-- Rendering Progress -->
-      <div id="exportProgressWrap" hidden class="py-4 space-y-2.5">
-        <div class="w-10 h-10 mx-auto border-4 border-cyanacc border-t-transparent rounded-full animate-spin"></div>
-        <p id="exportStatusText" class="text-xs font-bold text-cyanacc">جاري معالجة الإطارات وتطبيق الفلاتر...</p>
-        <div class="w-full h-2 bg-elevated rounded-full overflow-hidden">
-          <div id="exportProgressBar" class="h-full bg-gradient-to-l from-cyanacc to-violetacc transition-all duration-150" style="width: 10%"></div>
+      <div id="exportProgressWrap" hidden class="py-5 space-y-3">
+        <div class="w-9 h-9 mx-auto border-3 border-appleblue border-t-transparent rounded-full animate-spin"></div>
+        <p id="exportStatusText" class="text-xs font-semibold text-appleink">جاري معالجة التصميم بأعلى جودة...</p>
+        <div class="w-full h-2 bg-applebg rounded-full overflow-hidden">
+          <div id="exportProgressBar" class="h-full bg-appleblue transition-all duration-150" style="width: 15%"></div>
         </div>
       </div>
 
-      <!-- Final Output Preview -->
-      <div id="exportResultWrap" hidden class="space-y-3">
-        <div class="bg-obsidian rounded-xl p-2 border border-borderline flex items-center justify-center max-h-60 overflow-hidden">
-          <img id="exportPreviewImg" hidden class="max-h-56 rounded-lg object-contain" alt="المعاينة النهائية">
-          <video id="exportPreviewVid" hidden controls playsinline class="max-h-56 rounded-lg"></video>
+      <div id="exportResultWrap" hidden class="space-y-3.5">
+        <div class="bg-applebg rounded-2xl p-2.5 border border-appleline/60 flex items-center justify-center max-h-60 overflow-hidden">
+          <img id="exportPreviewImg" hidden class="max-h-56 rounded-xl object-contain" alt="المعاينة النهائية">
+          <video id="exportPreviewVid" hidden controls playsinline class="max-h-56 rounded-xl"></video>
         </div>
-        <p class="text-[11px] text-gray-400">اضغط مطولاً على المعاينة للحفظ أو استخدم أزرار التنزيل أدناه.</p>
+        <p class="text-[11px] text-applemuted">اضغط مطولاً على الصورة للحفظ في الألبوم، أو استخدم زر التنزيل.</p>
         <div class="flex flex-wrap items-center justify-center gap-2">
-          <a id="btnDownloadFile" download="creative-studio.jpg" href="#" class="glow-btn px-4 py-2 rounded-xl text-obsidian font-extrabold text-xs">
+          <a id="btnDownloadFile" download="apple-studio-design.jpg" href="#" class="px-5 py-2.5 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-xs shadow-xs">
             تنزيل الملف ⬇
           </a>
-          <button id="btnShareFile" class="px-4 py-2 rounded-xl bg-elevated border border-borderline text-white font-bold text-xs">
+          <button id="btnShareFile" class="px-5 py-2.5 rounded-full bg-applebg border border-appleline text-appleink font-bold text-xs">
             مشاركة 📤
           </button>
         </div>
@@ -380,16 +376,13 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" hidden class="fixed top-14 left-1/2 -translate-x-1/2 bg-elevated/95 border border-cyanacc/40 text-white text-xs font-bold px-4 py-2 rounded-full shadow-2xl z-50 backdrop-blur-md"></div>
+  <!-- Apple Floating Toast -->
+  <div id="toast" hidden class="fixed top-14 left-1/2 -translate-x-1/2 apple-glass border border-appleline text-appleink text-xs font-bold px-4 py-2 rounded-full shadow-lg z-50"></div>
 
 <script>
 (function() {
   'use strict';
 
-  /* ==========================================================================
-     1. UTILITIES & CONSTANTS
-     ========================================================================== */
   const $ = (id) => document.getElementById(id);
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const uid = () => 'id_' + Math.random().toString(36).slice(2, 9);
@@ -412,82 +405,79 @@ tailwind.config = {
   }
 
   const FONTS = [
+    { id: 'IBM Plex Sans Arabic', name: 'آي بي إم (أبل)' },
     { id: 'Cairo', name: 'القاهرة (عصري)' },
     { id: 'Tajawal', name: 'تجوّل (ناعم)' },
     { id: 'Almarai', name: 'المراعي (هندسي)' },
-    { id: 'IBM Plex Sans Arabic', name: 'آي بي إم (تقني)' },
     { id: 'Amiri', name: 'أميري (كلاسيكي)' },
     { id: 'Reem Kufi', name: 'ريم كوفي (زخرفي)' }
   ];
 
   const PALETTE = [
-    '#ffffff', '#000000', '#00e5ff', '#3b82f6', '#8b5cf6',
-    '#ec4899', '#ef4444', '#f97316', '#eab308', '#22c55e'
+    '#1d1d1f', '#ffffff', '#0071e3', '#34c759', '#ff9500',
+    '#ff3b30', '#af52de', '#ff2d55', '#5ac8fa', '#ffcc00'
   ];
 
   const FILTERS = [
-    { id: 'none', name: 'أصلي', br: 100, ct: 100, sa: 100, wm: 0, vg: 0, tint: null, grad: 'from-gray-700 to-gray-900' },
-    { id: 'cinema', name: 'سينمائي', br: 96, ct: 122, sa: 92, wm: -14, vg: 35, tint: 'rgba(0,180,216,0.08)', grad: 'from-cyan-900 to-slate-900' },
-    { id: 'neon', name: 'نيون ليلي', br: 95, ct: 130, sa: 145, wm: -25, vg: 45, tint: 'rgba(139,92,246,0.14)', grad: 'from-fuchsia-700 to-indigo-950' },
-    { id: 'golden', name: 'ذهبي دافئ', br: 105, ct: 108, sa: 120, wm: 38, vg: 15, tint: 'rgba(245,158,11,0.1)', grad: 'from-amber-600 to-orange-900' },
-    { id: 'vivid', name: 'حيوي مشرق', br: 106, ct: 116, sa: 148, wm: 8, vg: 0, tint: null, grad: 'from-emerald-500 to-teal-800' },
-    { id: 'vintage', name: 'فينتج كلاسيك', br: 104, ct: 90, sa: 75, wm: 28, vg: 40, tint: 'rgba(180,130,70,0.14)', grad: 'from-stone-600 to-amber-950' },
-    { id: 'bw', name: 'أبيض وأسود', br: 102, ct: 135, sa: 0, wm: 0, vg: 30, tint: null, grad: 'from-zinc-400 to-zinc-900' },
-    { id: 'fade', name: 'باهت ناعم', br: 110, ct: 82, sa: 80, wm: 6, vg: 10, tint: 'rgba(255,255,255,0.06)', grad: 'from-slate-500 to-slate-800' }
+    { id: 'none', name: 'أصلي', br: 100, ct: 100, sa: 100, wm: 0, vg: 0, sh: 0, tint: null, grad: 'from-gray-200 to-gray-400' },
+    { id: 'vivid', name: 'زاهي (Vivid)', br: 106, ct: 114, sa: 142, wm: 6, vg: 0, sh: 15, tint: null, grad: 'from-sky-400 to-blue-600' },
+    { id: 'warm', name: 'دافئ (Warm)', br: 104, ct: 106, sa: 115, wm: 34, vg: 10, sh: 0, tint: 'rgba(255,149,0,0.08)', grad: 'from-amber-300 to-orange-500' },
+    { id: 'cool', name: 'بارد (Cool)', br: 101, ct: 108, sa: 105, wm: -32, vg: 10, sh: 10, tint: 'rgba(0,113,227,0.08)', grad: 'from-cyan-300 to-indigo-500' },
+    { id: 'drama', name: 'درامي', br: 94, ct: 132, sa: 92, wm: -8, vg: 35, sh: 25, tint: null, grad: 'from-slate-600 to-slate-900' },
+    { id: 'mono', name: 'أحادي (Mono)', br: 102, ct: 125, sa: 0, wm: 0, vg: 20, sh: 20, tint: null, grad: 'from-zinc-400 to-zinc-800' },
+    { id: 'noir', name: 'نوار (Noir)', br: 92, ct: 148, sa: 0, wm: 0, vg: 45, sh: 30, tint: null, grad: 'from-neutral-700 to-black' },
+    { id: 'soft', name: 'ناعم', br: 108, ct: 86, sa: 85, wm: 10, vg: 0, sh: 0, tint: 'rgba(255,255,255,0.08)', grad: 'from-rose-200 to-stone-400' }
   ];
 
   const EFFECTS = [
-    { id: 'none', name: 'بدون تأثير', icon: '🚫' },
+    { id: 'none', name: 'بدون تأثير', icon: '⚪' },
     { id: 'flash', name: 'وميض سينمائي', icon: '⚡' },
-    { id: 'shake', name: 'اهتزاز ديناميكي', icon: '📳' },
+    { id: 'shake', name: 'اهتزاز حيوي', icon: '📳' },
     { id: 'grain', name: 'حبيبات فيلم', icon: '🎞️' },
-    { id: 'neonframe', name: 'إطار نيون', icon: '💟' },
-    { id: 'duotone', name: 'تدرج لوني', icon: '🌈' },
-    { id: 'pulse', name: 'نبض زووم', icon: '🔍' }
+    { id: 'frame', name: 'إطار أبيض أنيق', icon: '🖼️' },
+    { id: 'duotone', name: 'تدرج أزرق', icon: '🌊' },
+    { id: 'pulse', name: 'تقريب نابض', icon: '🔍' }
   ];
 
   const ANIMATIONS = [
     { id: 'none', name: 'ثابت' },
     { id: 'fade', name: 'تلاشي ناعم' },
-    { id: 'pop', name: 'انبثاق (Pop)' },
+    { id: 'pop', name: 'انبثاق' },
     { id: 'slideUp', name: 'صعود للأعلى' },
     { id: 'zoomIn', name: 'تقريب تدريجي' }
   ];
 
   const STICKERS = [
-    '🔥','✨','❤️','😍','🥳','😎','💯','👑','⚡','🎬',
+    '✨','🔥','❤️','😍','🥳','😎','💯','👑','⚡','🎬',
     '🎵','🌟','💎','🚀','🎯','🏆','💡','📌','✅','🎉',
-    '🌸','🦋','☀️','🌙','🌈','☕','🍕','⚽','🚗','✈️'
+    '🌸','🦋','☀️','🌙','🌈','☕','🍏','⌚','📱','💻'
   ];
 
   const SHAPES = [
-    { id: 'rect', name: 'مستطيل' },
+    { id: 'rect', name: 'بطاقة' },
     { id: 'pill', name: 'شريط دائري' },
     { id: 'circle', name: 'دائرة' },
     { id: 'badge', name: 'إطار مفرغ' }
   ];
 
   const BG_TEMPLATES = [
-    { name: 'نيون ليلي', c1: '#0f172a', c2: '#311042' },
-    { name: 'سيان ملكي', c1: '#042f2e', c2: '#0c4a6e' },
-    { name: 'غروب دافئ', c1: '#7c2d12', c2: '#4c0519' },
-    { name: 'أسود فاخر', c1: '#090a0f', c2: '#1e2230' },
-    { name: 'أبيض نقي', c1: '#f8fafc', c2: '#e2e8f0' },
-    { name: 'ذهبي داكن', c1: '#272012', c2: '#5c4316' }
+    { name: 'أبيض أبل', c1: '#ffffff', c2: '#f5f5f7', darkText: true },
+    { name: 'رمادي ناعم', c1: '#e8e8ed', c2: '#d2d2d7', darkText: true },
+    { name: 'أزرق سماوي', c1: '#0071e3', c2: '#42a1ff', darkText: false },
+    { name: 'أسود تيتانيوم', c1: '#1d1d1f', c2: '#3a3a3c', darkText: false },
+    { name: 'غروب دافئ', c1: '#ff9500', c2: '#ff3b30', darkText: false },
+    { name: 'أرجواني ملكي', c1: '#5856d6', c2: '#af52de', darkText: false }
   ];
 
-  /* ==========================================================================
-     2. APPLICATION STATE & MEDIA REGISTRY
-     ========================================================================== */
-  const mediaPool = new Map(); // id -> { type: 'image'|'video'|'bg', el, duration, width, height, c1, c2 }
-  let audioAsset = null; // { el, name, volume, muted, fadeIn }
+  const mediaPool = new Map();
+  let audioAsset = null;
 
   let state = {
-    ratio: 0, // 0 = auto, or numeric w/h
+    ratio: 0,
     showGrid: false,
-    clips: [], // { id, mediaId, start, duration, trimStart, speed, scale, panX, panY, rot, fh, fv, adj:{br,ct,sa,wm,vg}, filterId, effectId, anim }
-    overlays: [], // { id, kind:'text'|'sticker'|'shape', start, duration, x, y, scale, rot, opacity, anim, ...props }
-    strokes: [], // { c, s, glow, p:[[x,y],...] }
+    clips: [],
+    overlays: [],
+    strokes: [],
     muteVideoAudio: false
   };
 
@@ -497,19 +487,15 @@ tailwind.config = {
     playing: false,
     selectedClipId: null,
     selectedOverlayId: null,
-    brushColor: '#00e5ff',
+    brushColor: '#0071e3',
     brushSize: 8,
-    brushGlow: true,
+    brushGlow: false,
     pxPerSec: 65,
     exportFormat: 'jpg'
   };
 
   let historyStack = [];
   let historyIdx = -1;
-
-  function cloneState() {
-    return JSON.parse(JSON.stringify(state));
-  }
 
   function pushHistory() {
     const snap = JSON.stringify(state);
@@ -548,9 +534,6 @@ tailwind.config = {
     }
   };
 
-  /* ==========================================================================
-     3. MEDIA IMPORT & TIMELINE MANAGEMENT
-     ========================================================================== */
   function getTotalDuration() {
     let maxT = 0;
     state.clips.forEach(c => { maxT = Math.max(maxT, c.start + c.duration); });
@@ -585,7 +568,7 @@ tailwind.config = {
       rot: 0,
       fh: false,
       fv: false,
-      adj: { br: 100, ct: 100, sa: 100, wm: 0, vg: 0 },
+      adj: { br: 100, ct: 100, sa: 100, wm: 0, vg: 0, sh: 0 },
       filterId: 'none',
       effectId: 'none',
       anim: 'none'
@@ -643,7 +626,7 @@ tailwind.config = {
           pushHistory();
           renderInspector();
           seekVideosTo(ui.currentTime, true);
-          showToast('تم إضافة الفيديو بنجاح 🎬');
+          showToast('تم إضافة الفيديو بنجاح');
         };
       } else {
         const img = new Image();
@@ -663,7 +646,7 @@ tailwind.config = {
           pushHistory();
           renderInspector();
           renderFrame();
-          showToast('تم إضافة الصورة بنجاح 🖼️');
+          showToast('تم إضافة الصورة بنجاح');
         };
         img.src = url;
       }
@@ -699,7 +682,7 @@ tailwind.config = {
       };
       renderTimelineDOM();
       renderInspector();
-      showToast('تم إضافة المسار الصوتي 🎵');
+      showToast('تم إضافة المسار الصوتي');
     };
     this.value = '';
   };
@@ -707,7 +690,7 @@ tailwind.config = {
   $('btnAddAudio').onclick = () => $('audioInput').click();
 
   /* ==========================================================================
-     4. CANVAS RENDERING ENGINE (FILTERS, EFFECTS, LAYERS, HANDLES)
+     CANVAS RENDERING ENGINE
      ========================================================================== */
   const canvas = $('mainCanvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -748,18 +731,20 @@ tailwind.config = {
     const sa = (clip.adj.sa / 100) * (f.sa / 100);
     const wm = (clip.adj.wm + f.wm) * 0.55;
     const vg = clamp((clip.adj.vg + f.vg) / 100, 0, 1);
+    const sh = clamp(((clip.adj.sh || 0) + (f.sh || 0)) / 100, 0, 1);
 
-    if (Math.abs(br - 1) > 0.01 || Math.abs(ct - 1) > 0.01 || Math.abs(sa - 1) > 0.01 || Math.abs(wm) > 0.5 || vg > 0.01) {
+    if (Math.abs(br - 1) > 0.01 || Math.abs(ct - 1) > 0.01 || Math.abs(sa - 1) > 0.01 || Math.abs(wm) > 0.5 || vg > 0.01 || sh > 0.01) {
       const imgData = targetCtx.getImageData(0, 0, w, h);
       const d = imgData.data;
       const cx = w * 0.5;
       const cy = h * 0.5;
       const maxDist = Math.hypot(cx, cy);
+      const effectiveCt = ct * (1 + sh * 0.18);
 
       for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        let r = (d[i] * br - 128) * ct + 128;
-        let g = (d[i + 1] * br - 128) * ct + 128;
-        let b = (d[i + 2] * br - 128) * ct + 128;
+        let r = (d[i] * br - 128) * effectiveCt + 128;
+        let g = (d[i + 1] * br - 128) * effectiveCt + 128;
+        let b = (d[i + 2] * br - 128) * effectiveCt + 128;
         const lum = 0.299 * r + 0.587 * g + 0.114 * b;
         r = lum + (r - lum) * sa + wm;
         g = lum + (g - lum) * sa;
@@ -797,23 +782,21 @@ tailwind.config = {
         targetCtx.fillRect(0, 0, w, h);
       }
     } else if (effectId === 'grain') {
-      targetCtx.fillStyle = 'rgba(255,255,255,0.06)';
+      targetCtx.fillStyle = 'rgba(0,0,0,0.06)';
       for (let i = 0; i < 450; i++) {
         const gx = ((Math.sin(i * 12.9898 + localTime * 50) * 43758.5453) % 1 + 1) % 1 * w;
         const gy = ((Math.sin(i * 78.233 + localTime * 30) * 23421.631) % 1 + 1) % 1 * h;
         targetCtx.fillRect(gx, gy, 2, 2);
       }
-    } else if (effectId === 'neonframe') {
+    } else if (effectId === 'frame') {
       const pad = Math.min(w, h) * 0.04;
-      targetCtx.strokeStyle = '#00e5ff';
-      targetCtx.lineWidth = Math.max(4, w * 0.008);
-      targetCtx.shadowColor = '#00e5ff';
-      targetCtx.shadowBlur = 22;
+      targetCtx.strokeStyle = '#ffffff';
+      targetCtx.lineWidth = Math.max(6, w * 0.014);
       targetCtx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
     } else if (effectId === 'duotone') {
       const grad = targetCtx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, 'rgba(0, 229, 255, 0.24)');
-      grad.addColorStop(1, 'rgba(139, 92, 246, 0.28)');
+      grad.addColorStop(0, 'rgba(0, 113, 227, 0.22)');
+      grad.addColorStop(1, 'rgba(90, 200, 250, 0.22)');
       targetCtx.globalCompositeOperation = 'screen';
       targetCtx.fillStyle = grad;
       targetCtx.fillRect(0, 0, w, h);
@@ -827,17 +810,10 @@ tailwind.config = {
     const p = inDur > 0 ? clamp(elapsed / inDur, 0, 1) : 1;
     const easeOut = 1 - Math.pow(1 - p, 3);
 
-    if (anim === 'fade') {
-      alpha = easeOut;
-    } else if (anim === 'pop') {
-      scale = 0.4 + 0.6 * easeOut;
-      alpha = easeOut;
-    } else if (anim === 'slideUp') {
-      offsetY = (1 - easeOut) * 0.12;
-      alpha = easeOut;
-    } else if (anim === 'zoomIn') {
-      scale = 1 + (elapsed / Math.max(1, dur)) * 0.22;
-    }
+    if (anim === 'fade') alpha = easeOut;
+    else if (anim === 'pop') { scale = 0.4 + 0.6 * easeOut; alpha = easeOut; }
+    else if (anim === 'slideUp') { offsetY = (1 - easeOut) * 0.12; alpha = easeOut; }
+    else if (anim === 'zoomIn') scale = 1 + (elapsed / Math.max(1, dur)) * 0.22;
     return { alpha, scale, offsetY };
   }
 
@@ -853,10 +829,10 @@ tailwind.config = {
       });
       const totalH = lines.length * fontSize * 1.25;
       return {
-        x: ov.x * w - maxW / 2 - 14,
-        y: ov.y * h - totalH / 2 - 10,
-        w: maxW + 28,
-        h: totalH + 20,
+        x: ov.x * w - maxW / 2 - 16,
+        y: ov.y * h - totalH / 2 - 12,
+        w: maxW + 32,
+        h: totalH + 24,
         fontSize
       };
     } else if (ov.kind === 'sticker') {
@@ -882,10 +858,9 @@ tailwind.config = {
 
   function renderScene(targetCtx, w, h, timeSec, showSelection) {
     targetCtx.clearRect(0, 0, w, h);
-    targetCtx.fillStyle = '#090a0f';
+    targetCtx.fillStyle = '#ffffff';
     targetCtx.fillRect(0, 0, w, h);
 
-    // 1. Render Active Clip
     const clip = getActiveClipAt(timeSec);
     if (clip) {
       const media = mediaPool.get(clip.mediaId);
@@ -920,7 +895,6 @@ tailwind.config = {
           offCtx.fillStyle = grad;
           offCtx.fillRect(-w / 2, -h / 2, w, h);
         } else {
-          // Cover fit inside canvas
           const mRatio = media.width / media.height;
           const cRatio = w / h;
           let dw, dh;
@@ -945,7 +919,6 @@ tailwind.config = {
       }
     }
 
-    // 2. Render Freehand Brush Strokes
     state.strokes.forEach(st => {
       if (!st.p.length) return;
       targetCtx.save();
@@ -955,7 +928,7 @@ tailwind.config = {
       targetCtx.lineJoin = 'round';
       if (st.glow) {
         targetCtx.shadowColor = st.c;
-        targetCtx.shadowBlur = 16;
+        targetCtx.shadowBlur = 14;
       }
       targetCtx.beginPath();
       st.p.forEach((pt, idx) => {
@@ -967,7 +940,6 @@ tailwind.config = {
       targetCtx.restore();
     });
 
-    // 3. Render Overlays (Shapes, Stickers, Texts) visible at timeSec
     state.overlays.forEach(ov => {
       if (timeSec < ov.start || timeSec > ov.start + ov.duration) return;
       const localT = timeSec - ov.start;
@@ -981,8 +953,8 @@ tailwind.config = {
       targetCtx.scale(animT.scale, animT.scale);
 
       if (ov.kind === 'shape') {
-        targetCtx.fillStyle = ov.color || '#00e5ff';
-        targetCtx.strokeStyle = ov.color || '#00e5ff';
+        targetCtx.fillStyle = ov.color || '#0071e3';
+        targetCtx.strokeStyle = ov.color || '#0071e3';
         targetCtx.lineWidth = Math.max(3, w * 0.006);
         if (ov.shape === 'circle') {
           targetCtx.beginPath();
@@ -996,7 +968,7 @@ tailwind.config = {
           targetCtx.fill();
         } else {
           targetCtx.beginPath();
-          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 14);
+          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 16);
           targetCtx.fill();
         }
       } else if (ov.kind === 'sticker') {
@@ -1008,7 +980,7 @@ tailwind.config = {
         if (ov.bgColor) {
           targetCtx.fillStyle = ov.bgColor;
           targetCtx.beginPath();
-          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 12);
+          targetCtx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 14);
           targetCtx.fill();
         }
         targetCtx.font = `${ov.bold ? '800' : '500'} ${b.fontSize}px "${ov.font}", sans-serif`;
@@ -1016,9 +988,10 @@ tailwind.config = {
         targetCtx.textBaseline = 'middle';
         targetCtx.direction = 'rtl';
 
-        if (ov.glow) {
-          targetCtx.shadowColor = ov.color;
-          targetCtx.shadowBlur = 18;
+        if (ov.shadow) {
+          targetCtx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+          targetCtx.shadowBlur = 12;
+          targetCtx.shadowOffsetY = 4;
         }
         const lines = (ov.text || 'نص').split('\n');
         const lineH = b.fontSize * 1.25;
@@ -1028,40 +1001,38 @@ tailwind.config = {
           const ly = startY + idx * lineH;
           if (ov.outline) {
             targetCtx.lineWidth = Math.max(2, b.fontSize * 0.11);
-            targetCtx.strokeStyle = ov.outlineColor || '#000000';
+            targetCtx.strokeStyle = ov.outlineColor || '#ffffff';
             targetCtx.lineJoin = 'round';
             targetCtx.strokeText(line, 0, ly);
           }
-          targetCtx.fillStyle = ov.color || '#ffffff';
+          targetCtx.fillStyle = ov.color || '#1d1d1f';
           targetCtx.fillText(line, 0, ly);
         });
       }
 
-      // Draw Selection Bounding Box + Resize Handle
       if (showSelection && ov.id === ui.selectedOverlayId) {
         targetCtx.shadowBlur = 0;
-        targetCtx.strokeStyle = '#00e5ff';
+        targetCtx.shadowOffsetY = 0;
+        targetCtx.strokeStyle = '#0071e3';
         targetCtx.lineWidth = 2;
         targetCtx.setLineDash([6, 4]);
         targetCtx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h);
         targetCtx.setLineDash([]);
 
-        // Bottom-left resize knob
-        targetCtx.fillStyle = '#00e5ff';
+        targetCtx.fillStyle = '#0071e3';
         targetCtx.beginPath();
         targetCtx.arc(-b.w / 2, b.h / 2, 8, 0, Math.PI * 2);
         targetCtx.fill();
-        targetCtx.strokeStyle = '#090a0f';
+        targetCtx.strokeStyle = '#ffffff';
         targetCtx.lineWidth = 2;
         targetCtx.stroke();
       }
       targetCtx.restore();
     });
 
-    // 4. Alignment Safe-Zone Grid
     if (showSelection && state.showGrid) {
       targetCtx.save();
-      targetCtx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
+      targetCtx.strokeStyle = 'rgba(0, 113, 227, 0.35)';
       targetCtx.lineWidth = 1;
       targetCtx.beginPath();
       targetCtx.moveTo(w / 3, 0); targetCtx.lineTo(w / 3, h);
@@ -1084,7 +1055,7 @@ tailwind.config = {
   }
 
   /* ==========================================================================
-     5. PLAYBACK ENGINE & VIDEO/AUDIO SYNCHRONIZATION
+     PLAYBACK ENGINE
      ========================================================================== */
   let lastTick = 0;
 
@@ -1098,9 +1069,7 @@ tailwind.config = {
           m.el.playbackRate = clip.speed;
           if (Math.abs(m.el.currentTime - targetVidTime) > 0.08) {
             m.el.currentTime = targetVidTime;
-            if (forceRender) {
-              m.el.onseeked = () => renderFrame();
-            }
+            if (forceRender) m.el.onseeked = () => renderFrame();
           }
         } else if (!m.el.paused) {
           m.el.pause();
@@ -1127,9 +1096,7 @@ tailwind.config = {
     $('btnPlayPause').textContent = ui.playing ? '⏸' : '▶';
 
     if (ui.playing) {
-      if (ui.currentTime >= getTotalDuration() - 0.05) {
-        ui.currentTime = 0;
-      }
+      if (ui.currentTime >= getTotalDuration() - 0.05) ui.currentTime = 0;
       lastTick = performance.now();
       seekVideosTo(ui.currentTime, false);
       const clip = getActiveClipAt(ui.currentTime);
@@ -1137,9 +1104,7 @@ tailwind.config = {
         const m = mediaPool.get(clip.mediaId);
         if (m && m.type === 'video') m.el.play().catch(() => {});
       }
-      if (audioAsset && !audioAsset.muted) {
-        audioAsset.el.play().catch(() => {});
-      }
+      if (audioAsset && !audioAsset.muted) audioAsset.el.play().catch(() => {});
       requestAnimationFrame(playbackLoop);
     } else {
       mediaPool.forEach(m => { if (m.type === 'video' && !m.el.paused) m.el.pause(); });
@@ -1185,12 +1150,11 @@ tailwind.config = {
   };
 
   /* ==========================================================================
-     6. MULTI-TRACK TIMELINE UI & INTERACTIONS
+     TIMELINE UI
      ========================================================================== */
   function updatePlayheadUI() {
     $('timeNow').textContent = formatTime(ui.currentTime);
-    const x = ui.currentTime * ui.pxPerSec;
-    $('playhead').style.left = x + 'px';
+    $('playhead').style.left = (ui.currentTime * ui.pxPerSec) + 'px';
   }
 
   function renderTimelineDOM() {
@@ -1198,60 +1162,55 @@ tailwind.config = {
     const widthPx = Math.max($('timelineWrap').clientWidth, Math.ceil((total + 2) * ui.pxPerSec));
     $('timelineInner').style.width = widthPx + 'px';
 
-    // Ruler ticks
     const ruler = $('timeRuler');
     let rulerHTML = '';
     for (let s = 0; s <= Math.ceil(total + 1); s++) {
       const left = s * ui.pxPerSec;
-      rulerHTML += `<div style="left:${left}px" class="absolute top-0 bottom-0 border-l border-borderline/60 pl-1 text-[9px] font-mono text-gray-500">${s}s</div>`;
+      rulerHTML += `<div style="left:${left}px" class="absolute top-0 bottom-0 border-l border-appleline/70 pl-1 text-[9px] font-mono text-applemuted">${s}s</div>`;
     }
     ruler.innerHTML = rulerHTML;
 
-    // Track 1: Overlays
     const tOv = $('trackOverlay');
-    let ovHTML = '<span class="text-[9px] text-gray-600 pointer-events-none">T / ✨ طبقات</span>';
+    let ovHTML = '<span class="text-[9px] text-applemuted pointer-events-none">T / ✨ الطبقات</span>';
     state.overlays.forEach(ov => {
       const left = ov.start * ui.pxPerSec;
       const w = Math.max(28, ov.duration * ui.pxPerSec);
       const isSel = ov.id === ui.selectedOverlayId;
       const label = ov.kind === 'text' ? ov.text : (ov.kind === 'sticker' ? ov.emoji : 'شكل');
-      ovHTML += `<div data-ovid="${ov.id}" style="left:${left}px;width:${w}px" class="timeline-clip ${isSel ? 'selected' : ''} absolute top-1 bottom-1 rounded-md bg-violetacc/30 border border-violetacc/60 px-1.5 flex items-center text-[10px] font-bold text-violet-100 truncate cursor-pointer">${esc(label)}</div>`;
+      ovHTML += `<div data-ovid="${ov.id}" style="left:${left}px;width:${w}px" class="timeline-clip ${isSel ? 'selected' : ''} absolute top-1 bottom-1 rounded-lg bg-purple-100 border border-purple-300 px-2 flex items-center text-[10px] font-bold text-purple-900 truncate cursor-pointer">${esc(label)}</div>`;
     });
     tOv.innerHTML = ovHTML;
 
-    // Track 2: Main Clips
     const tMain = $('trackMain');
-    let mainHTML = '<span class="text-[9px] text-gray-600 pointer-events-none">🎬 المسار الرئيسي</span>';
+    let mainHTML = '<span class="text-[9px] text-applemuted pointer-events-none">🎬 المسار الرئيسي</span>';
     state.clips.forEach((c, idx) => {
       const m = mediaPool.get(c.mediaId);
       const left = c.start * ui.pxPerSec;
-      const w = Math.max(34, c.duration * ui.pxPerSec);
+      const w = Math.max(36, c.duration * ui.pxPerSec);
       const isSel = c.id === ui.selectedClipId;
       const icon = !m ? '📄' : (m.type === 'video' ? '🎥' : (m.type === 'bg' ? '🎨' : '🖼️'));
-      mainHTML += `<div data-clipid="${c.id}" style="left:${left}px;width:${w}px" class="timeline-clip ${isSel ? 'selected' : ''} absolute top-1 bottom-1 rounded-lg bg-gradient-to-r from-cyan-950 to-blue-950 border border-cyanacc/40 px-2 flex items-center justify-between text-[10px] font-bold text-cyan-100 truncate cursor-pointer">
+      mainHTML += `<div data-clipid="${c.id}" style="left:${left}px;width:${w}px" class="timeline-clip ${isSel ? 'selected' : ''} absolute top-1 bottom-1 rounded-xl bg-white border border-appleline px-2.5 flex items-center justify-between text-[10px] font-bold text-appleink shadow-2xs truncate cursor-pointer">
         <span>${icon} مقطع ${idx + 1}</span>
-        <span class="text-[9px] text-cyanacc/80">${c.duration.toFixed(1)}s</span>
+        <span class="text-[9px] text-appleblue font-mono">${c.duration.toFixed(1)}s</span>
       </div>`;
     });
     tMain.innerHTML = mainHTML;
 
-    // Track 3: Audio
     const tAud = $('trackAudio');
     if (audioAsset) {
       const dur = Math.min(total, audioAsset.el.duration || total);
       const w = Math.max(60, dur * ui.pxPerSec);
-      tAud.innerHTML = `<div style="left:0px;width:${w}px" class="absolute top-0.5 bottom-0.5 rounded-md bg-emerald-950/90 border border-emerald-500/50 px-2 flex items-center justify-between text-[9px] font-bold text-emerald-300 truncate">
+      tAud.innerHTML = `<div style="left:0px;width:${w}px" class="absolute top-0.5 bottom-0.5 rounded-lg bg-emerald-100 border border-emerald-300 px-2 flex items-center justify-between text-[9px] font-bold text-emerald-900 truncate">
         <span>🎵 ${esc(audioAsset.name)}</span>
         <span>${Math.round(audioAsset.volume * 100)}%</span>
       </div>`;
     } else {
-      tAud.innerHTML = '<span class="text-[9px] text-gray-600 pointer-events-none">🎵 اضغط "+ صوت" لإضافة موسيقى خلفية</span>';
+      tAud.innerHTML = '<span class="text-[9px] text-applemuted pointer-events-none">🎵 اضغط "+ صوت" لإضافة موسيقى خلفية</span>';
     }
 
     updatePlayheadUI();
   }
 
-  // Scrubbing on Timeline
   let scrubbing = false;
   function scrubFromClientX(clientX) {
     const rect = $('timelineInner').getBoundingClientRect();
@@ -1281,18 +1240,15 @@ tailwind.config = {
     scrubFromClientX(e.clientX);
   });
 
-  window.addEventListener('pointermove', (e) => {
-    if (scrubbing) scrubFromClientX(e.clientX);
-  });
+  window.addEventListener('pointermove', (e) => { if (scrubbing) scrubFromClientX(e.clientX); });
   window.addEventListener('pointerup', () => { scrubbing = false; });
 
-  // Split Clip at Playhead
   $('btnSplit').onclick = () => {
     const clip = getActiveClipAt(ui.currentTime);
     if (!clip) return;
     const offset = ui.currentTime - clip.start;
     if (offset < 0.3 || clip.duration - offset < 0.3) {
-      showToast('حرّك المؤشر داخل المقطع للتقسيم ✂️');
+      showToast('حرّك المؤشر داخل المقطع للتقسيم');
       return;
     }
     const secondHalf = JSON.parse(JSON.stringify(clip));
@@ -1308,7 +1264,7 @@ tailwind.config = {
     pushHistory();
     renderInspector();
     renderFrame();
-    showToast('تم تقسيم المقطع إلى جزئين ✂️');
+    showToast('تم تقسيم المقطع إلى جزئين');
   };
 
   $('btnDupClip').onclick = () => {
@@ -1322,7 +1278,7 @@ tailwind.config = {
     pushHistory();
     renderInspector();
     renderFrame();
-    showToast('تم تكرار المقطع ❐');
+    showToast('تم تكرار المقطع');
   };
 
   $('btnDelClip').onclick = () => {
@@ -1345,11 +1301,11 @@ tailwind.config = {
     pushHistory();
     renderInspector();
     renderFrame();
-    showToast('تم حذف المقطع 🗑');
+    showToast('تم حذف المقطع');
   };
 
   /* ==========================================================================
-     7. DIRECT CANVAS TOUCH/MOUSE INTERACTION (DRAG, RESIZE, DRAW)
+     CANVAS INTERACTION
      ========================================================================== */
   let canvasDrag = null;
 
@@ -1366,7 +1322,6 @@ tailwind.config = {
     const pt = getCanvasNormPt(e);
     canvas.setPointerCapture(e.pointerId);
 
-    // Drawing mode
     if (ui.tool === 'draw') {
       const stroke = { c: ui.brushColor, s: ui.brushSize, glow: ui.brushGlow, p: [[pt.x, pt.y]] };
       state.strokes.push(stroke);
@@ -1375,7 +1330,6 @@ tailwind.config = {
       return;
     }
 
-    // Check hit on visible overlays (top-most first)
     const w = canvas.width, h = canvas.height;
     let hitOv = null;
     let hitResize = false;
@@ -1386,7 +1340,6 @@ tailwind.config = {
       const b = getOverlayBounds(ov, ctx, w, h);
       const px = pt.x * w, py = pt.y * h;
 
-      // Check resize knob (bottom-left of box)
       if (ov.id === ui.selectedOverlayId && Math.hypot(px - b.x, py - (b.y + b.h)) <= 22) {
         hitOv = ov;
         hitResize = true;
@@ -1411,7 +1364,6 @@ tailwind.config = {
       return;
     }
 
-    // Otherwise deselect overlay & allow panning clip in transform mode
     ui.selectedOverlayId = null;
     renderTimelineDOM();
     renderFrame();
@@ -1452,7 +1404,6 @@ tailwind.config = {
   canvas.addEventListener('pointerup', endCanvasDrag);
   canvas.addEventListener('pointercancel', endCanvasDrag);
 
-  // Floating Quick Bar Actions
   $('layerQuickBar').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-qact]');
     if (!btn || !ui.selectedOverlayId) return;
@@ -1484,22 +1435,22 @@ tailwind.config = {
   });
 
   /* ==========================================================================
-     8. INSPECTOR PANELS (ALL CAPCUT TOOLS)
+     APPLE STYLE INSPECTOR PANELS
      ========================================================================== */
   function sliderHTML(key, label, min, max, val, unit = '') {
     return `
-      <div class="space-y-1">
+      <div class="bg-applebg/70 p-2.5 rounded-2xl space-y-1.5">
         <div class="flex justify-between text-[11px]">
-          <span class="text-gray-300 font-semibold">${label}</span>
-          <span class="text-cyanacc font-mono">${val}${unit}</span>
+          <span class="text-appleink font-semibold">${label}</span>
+          <span class="text-appleblue font-mono font-bold">${val}${unit}</span>
         </div>
-        <input type="range" class="studio-slider" data-slider="${key}" min="${min}" max="${max}" value="${val}">
+        <input type="range" class="apple-slider" data-slider="${key}" min="${min}" max="${max}" value="${val}">
       </div>`;
   }
 
   function paletteHTML(activeColor) {
-    return `<div class="flex flex-wrap gap-1.5 pt-1">` +
-      PALETTE.map(c => `<button data-color="${c}" style="background:${c}" class="w-6 h-6 rounded-full border-2 ${activeColor === c ? 'border-cyanacc scale-110' : 'border-borderline'} transition"></button>`).join('') +
+    return `<div class="flex flex-wrap gap-2 pt-1">` +
+      PALETTE.map(c => `<button data-color="${c}" style="background:${c}" class="w-6 h-6 rounded-full border ${activeColor === c ? 'ring-2 ring-appleblue ring-offset-2 scale-110' : 'border-appleline'} transition"></button>`).join('') +
       `</div>`;
   }
 
@@ -1511,22 +1462,22 @@ tailwind.config = {
     const ov = state.overlays.find(o => o.id === ui.selectedOverlayId);
 
     if (ui.tool === 'media') {
-      title.innerHTML = '<span>🎞️</span> <span>الوسائط والخلفيات والصوت</span>';
+      title.innerHTML = '<span>🖼️</span> <span>الوسائط والخلفيات</span>';
       badge.textContent = `${state.clips.length} مقاطع`;
       let html = `
         <div class="grid grid-cols-2 gap-2">
-          <button data-act="importMedia" class="py-2.5 px-3 rounded-xl bg-cyanacc/15 border border-cyanacc/40 text-cyanacc font-bold flex items-center justify-center gap-1.5 hover:bg-cyanacc/25">
+          <button data-act="importMedia" class="py-2.5 px-3 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold flex items-center justify-center gap-1.5 shadow-2xs apple-pill-btn">
             <span>➕</span><span>صورة / فيديو</span>
           </button>
-          <button data-act="importAudio" class="py-2.5 px-3 rounded-xl bg-violetacc/15 border border-violetacc/40 text-violet-300 font-bold flex items-center justify-center gap-1.5 hover:bg-violetacc/25">
+          <button data-act="importAudio" class="py-2.5 px-3 rounded-full bg-applebg hover:bg-gray-200/80 text-appleink font-bold flex items-center justify-center gap-1.5 apple-pill-btn">
             <span>🎵</span><span>إضافة صوت</span>
           </button>
         </div>
         <div>
-          <p class="text-[11px] text-gray-400 font-bold mb-1.5">قوالب خلفيات جاهزة للتصميم:</p>
-          <div class="grid grid-cols-3 gap-1.5">
+          <p class="text-[11px] text-applemuted font-semibold mb-1.5">خلفيات بتدرجات أبل:</p>
+          <div class="grid grid-cols-3 gap-2">
             ${BG_TEMPLATES.map((t, i) => `
-              <button data-bgtpl="${i}" style="background:linear-gradient(135deg,${t.c1},${t.c2})" class="h-12 rounded-xl border border-borderline hover:border-cyanacc p-1.5 flex items-end text-[10px] font-bold text-white shadow">
+              <button data-bgtpl="${i}" style="background:linear-gradient(135deg,${t.c1},${t.c2})" class="h-12 rounded-2xl border border-appleline/80 hover:border-appleblue p-2 flex items-end text-[10px] font-bold ${t.darkText ? 'text-appleink' : 'text-white'} shadow-2xs apple-pill-btn">
                 ${t.name}
               </button>
             `).join('')}
@@ -1534,25 +1485,24 @@ tailwind.config = {
         </div>`;
       if (clip) {
         html += `
-          <div class="pt-2 border-t border-borderline space-y-2">
-            <p class="text-[11px] text-cyanacc font-bold">إعدادات المقطع المحدد:</p>
+          <div class="pt-2 border-t border-appleline/60 space-y-2">
             ${sliderHTML('clipDur', 'مدة العرض (ثواني)', 1, 30, clip.duration.toFixed(1), 's')}
-            <div class="flex items-center justify-between">
-              <span class="text-gray-300">سرعة التشغيل:</span>
+            <div class="flex items-center justify-between bg-applebg/70 p-2.5 rounded-2xl">
+              <span class="text-appleink font-semibold">سرعة التشغيل:</span>
               <div class="flex gap-1">
-                ${[0.5, 1, 1.5, 2].map(sp => `<button data-speed="${sp}" class="px-2 py-1 rounded-lg border text-[11px] font-bold ${clip.speed === sp ? 'border-cyanacc bg-cyanacc/20 text-cyanacc' : 'border-borderline bg-elevated text-gray-300'}">${sp}x</button>`).join('')}
+                ${[0.5, 1, 1.5, 2].map(sp => `<button data-speed="${sp}" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${clip.speed === sp ? 'bg-appleblue text-white' : 'bg-white text-appleink border border-appleline/60'}">${sp}x</button>`).join('')}
               </div>
             </div>
           </div>`;
       }
       if (audioAsset) {
         html += `
-          <div class="pt-2 border-t border-borderline space-y-2">
+          <div class="pt-2 border-t border-appleline/60 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-emerald-400 font-bold truncate max-w-[180px]">🎵 ${esc(audioAsset.name)}</span>
-              <button data-act="removeAudio" class="text-rose-400 text-[11px] underline">إزالة</button>
+              <span class="text-emerald-700 font-bold truncate max-w-[180px]">🎵 ${esc(audioAsset.name)}</span>
+              <button data-act="removeAudio" class="text-red-600 text-[11px] font-semibold">إزالة</button>
             </div>
-            ${sliderHTML('audioVol', 'مستوى صوت الموسيقى', 0, 100, Math.round(audioAsset.volume * 100), '%')}
+            ${sliderHTML('audioVol', 'مستوى الصوت', 0, 100, Math.round(audioAsset.volume * 100), '%')}
           </div>`;
       }
       body.innerHTML = html;
@@ -1560,53 +1510,54 @@ tailwind.config = {
 
     else if (ui.tool === 'adjust') {
       title.innerHTML = '<span>🎚️</span> <span>ضبط الألوان والإضاءة</span>';
-      badge.textContent = clip ? 'مفعّل' : 'اختر مقطعاً';
-      if (!clip) { body.innerHTML = '<p class="text-gray-400">أضف صورة أو فيديو لتعديل الألوان.</p>'; return; }
+      badge.textContent = clip ? 'مفعّل' : 'اختر وسائط';
+      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف صورة أو فيديو لتعديل الإضاءة والألوان.</p>'; return; }
       body.innerHTML = `
-        ${sliderHTML('br', 'السطوع (Brightness)', 50, 150, clip.adj.br, '%')}
-        ${sliderHTML('ct', 'التباين (Contrast)', 50, 150, clip.adj.ct, '%')}
-        ${sliderHTML('sa', 'التشبع اللوني (Saturation)', 0, 200, clip.adj.sa, '%')}
-        ${sliderHTML('wm', 'حرارة اللون (Warmth)', -60, 60, clip.adj.wm, '')}
-        ${sliderHTML('vg', 'تظليل الحواف (Vignette)', 0, 100, clip.adj.vg, '%')}
-        <button data-act="resetAdj" class="w-full py-2 rounded-xl bg-elevated border border-borderline hover:border-cyanacc text-gray-300 font-bold">
-          إعادة ضبط الألوان ↺
+        ${sliderHTML('br', 'السطوع', 50, 150, clip.adj.br, '%')}
+        ${sliderHTML('ct', 'التباين', 50, 150, clip.adj.ct, '%')}
+        ${sliderHTML('sa', 'التشبع اللوني', 0, 200, clip.adj.sa, '%')}
+        ${sliderHTML('wm', 'الدفء', -60, 60, clip.adj.wm, '')}
+        ${sliderHTML('sh', 'الحدة والوضوح', 0, 100, clip.adj.sh || 0, '%')}
+        ${sliderHTML('vg', 'تظليل الحواف', 0, 100, clip.adj.vg, '%')}
+        <button data-act="resetAdj" class="w-full py-2.5 rounded-full bg-applebg hover:bg-gray-200/80 text-appleblue font-bold">
+          إعادة ضبط الألوان
         </button>`;
     }
 
     else if (ui.tool === 'filters') {
-      title.innerHTML = '<span>🎨</span> <span>فلاتر سينمائية (LUTs)</span>';
+      title.innerHTML = '<span>🎨</span> <span>فلاتر الصور والفيديو</span>';
       badge.textContent = FILTERS.length + ' فلتر';
-      if (!clip) { body.innerHTML = '<p class="text-gray-400">أضف وسائط لتطبيق الفلاتر.</p>'; return; }
+      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف وسائط لتطبيق الفلاتر.</p>'; return; }
       body.innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
           ${FILTERS.map(f => `
-            <button data-filter="${f.id}" class="p-2 rounded-xl border text-right transition ${clip.filterId === f.id ? 'border-cyanacc bg-cyanacc/15' : 'border-borderline bg-elevated hover:border-gray-600'}">
-              <div class="h-8 rounded-lg bg-gradient-to-br ${f.grad} mb-1.5 border border-white/10"></div>
-              <div class="font-bold text-[11px] ${clip.filterId === f.id ? 'text-cyanacc' : 'text-gray-200'}">${f.name}</div>
+            <button data-filter="${f.id}" class="p-2 rounded-2xl border-2 text-right transition ${clip.filterId === f.id ? 'border-appleblue bg-blue-50/40' : 'border-transparent bg-applebg hover:bg-gray-200/60'}">
+              <div class="h-8 rounded-xl bg-gradient-to-br ${f.grad} mb-1.5"></div>
+              <div class="font-bold text-[11px] ${clip.filterId === f.id ? 'text-appleblue' : 'text-appleink'}">${f.name}</div>
             </button>
           `).join('')}
         </div>`;
     }
 
     else if (ui.tool === 'effects') {
-      title.innerHTML = '<span>✨</span> <span>تأثيرات بصرية وحركة</span>';
-      badge.textContent = 'تأثيرات حية';
-      if (!clip) { body.innerHTML = '<p class="text-gray-400">أضف وسائط لتطبيق التأثيرات.</p>'; return; }
+      title.innerHTML = '<span>✨</span> <span>تأثيرات وحركة الدخول</span>';
+      badge.textContent = 'تأثيرات';
+      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف وسائط لتطبيق التأثيرات.</p>'; return; }
       body.innerHTML = `
-        <p class="text-[11px] text-gray-400 font-bold">تأثيرات الشاشة (Effects):</p>
+        <p class="text-[11px] text-applemuted font-semibold">تأثيرات الشاشة:</p>
         <div class="grid grid-cols-3 gap-1.5">
           ${EFFECTS.map(ef => `
-            <button data-effect="${ef.id}" class="py-2 px-1.5 rounded-xl border flex flex-col items-center gap-1 transition ${clip.effectId === ef.id ? 'border-cyanacc bg-cyanacc/15 text-cyanacc' : 'border-borderline bg-elevated text-gray-300'}">
+            <button data-effect="${ef.id}" class="py-2 px-1.5 rounded-2xl border-2 flex flex-col items-center gap-1 transition ${clip.effectId === ef.id ? 'border-appleblue bg-blue-50/40 text-appleblue' : 'border-transparent bg-applebg text-appleink'}">
               <span class="text-base">${ef.icon}</span>
               <span class="text-[10px] font-bold">${ef.name}</span>
             </button>
           `).join('')}
         </div>
-        <div class="pt-2 border-t border-borderline">
-          <p class="text-[11px] text-gray-400 font-bold mb-1.5">حركة دخول المقطع (Transition):</p>
+        <div class="pt-2 border-t border-appleline/60">
+          <p class="text-[11px] text-applemuted font-semibold mb-1.5">حركة الانتقال:</p>
           <div class="flex flex-wrap gap-1.5">
             ${ANIMATIONS.map(an => `
-              <button data-clipanim="${an.id}" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold ${clip.anim === an.id ? 'border-violetacc bg-violetacc/20 text-violet-200' : 'border-borderline bg-elevated text-gray-300'}">
+              <button data-clipanim="${an.id}" class="px-3 py-1.5 rounded-full text-[11px] font-bold ${clip.anim === an.id ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">
                 ${an.name}
               </button>
             `).join('')}
@@ -1615,69 +1566,69 @@ tailwind.config = {
     }
 
     else if (ui.tool === 'text') {
-      title.innerHTML = '<span>🔤</span> <span>نصوص احترافية وقوالب</span>';
+      title.innerHTML = '<span>🔤</span> <span>نصوص عربية احترافية</span>';
       const txtOv = ov && ov.kind === 'text' ? ov : null;
       badge.textContent = txtOv ? 'تعديل نص' : 'إضافة نص';
       body.innerHTML = `
         <div class="flex gap-1.5">
-          <input id="txtInput" type="text" placeholder="اكتب النص العربي هنا..." value="${txtOv ? esc(txtOv.text) : ''}" class="flex-1 bg-elevated border border-borderline focus:border-cyanacc rounded-xl px-3 py-2 text-xs text-white outline-none select-text">
-          <button data-act="${txtOv ? 'updateText' : 'addText'}" class="glow-btn px-3.5 py-2 rounded-xl text-obsidian font-extrabold text-xs shrink-0">
-            ${txtOv ? 'تحديث' : '+ إضافة'}
+          <input id="txtInput" type="text" placeholder="اكتب النص العربي هنا..." value="${txtOv ? esc(txtOv.text) : ''}" class="flex-1 bg-applebg border border-appleline/80 focus:border-appleblue rounded-full px-3.5 py-2 text-xs text-appleink outline-none select-text">
+          <button data-act="${txtOv ? 'updateText' : 'addText'}" class="px-4 py-2 rounded-full bg-appleblue hover:bg-applebluehover text-white font-bold text-xs shrink-0">
+            ${txtOv ? 'تحديث' : 'إضافة'}
           </button>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button data-txtpreset="neon" class="px-2.5 py-1 rounded-lg bg-elevated border border-cyanacc/40 text-cyanacc text-[10px] font-bold">✨ عنوان نيون</button>
-          <button data-txtpreset="news" class="px-2.5 py-1 rounded-lg bg-elevated border border-rose-500/40 text-rose-300 text-[10px] font-bold">📰 شريط عاجل</button>
-          <button data-txtpreset="luxury" class="px-2.5 py-1 rounded-lg bg-elevated border border-amber-500/40 text-amber-300 text-[10px] font-bold">👑 دعوة فاخرة</button>
+          <button data-txtpreset="apple" class="px-3 py-1 rounded-full bg-applebg hover:bg-gray-200/80 text-appleink text-[10px] font-bold"> عنوان أبل</button>
+          <button data-txtpreset="badge" class="px-3 py-1 rounded-full bg-blue-50 text-appleblue text-[10px] font-bold">🔵 شارة زرقاء</button>
+          <button data-txtpreset="luxury" class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold">👑 نص كلاسيكي</button>
         </div>
         ${txtOv ? `
-          <div class="space-y-2.5 pt-2 border-t border-borderline">
+          <div class="space-y-2.5 pt-2 border-t border-appleline/60">
             <div>
-              <span class="text-[11px] text-gray-400">الخط العربي:</span>
+              <span class="text-[11px] text-applemuted font-semibold">نوع الخط:</span>
               <div class="grid grid-cols-2 gap-1.5 mt-1">
-                ${FONTS.map(f => `<button data-font="${f.id}" style="font-family:'${f.id}'" class="py-1.5 px-2 rounded-lg border text-[11px] ${txtOv.font === f.id ? 'border-cyanacc bg-cyanacc/15 text-cyanacc font-bold' : 'border-borderline bg-elevated text-gray-200'}">${f.name}</button>`).join('')}
+                ${FONTS.map(f => `<button data-font="${f.id}" style="font-family:'${f.id}'" class="py-1.5 px-2 rounded-xl border text-[11px] ${txtOv.font === f.id ? 'border-appleblue bg-blue-50/50 text-appleblue font-bold' : 'border-appleline/60 bg-applebg text-appleink'}">${f.name}</button>`).join('')}
               </div>
             </div>
             <div>
-              <span class="text-[11px] text-gray-400">لون النص:</span>
+              <span class="text-[11px] text-applemuted font-semibold">لون النص:</span>
               ${paletteHTML(txtOv.color)}
             </div>
             ${sliderHTML('ovScale', 'حجم النص', 30, 260, Math.round(txtOv.scale * 100), '%')}
-            ${sliderHTML('ovDur', 'مدة الظهور في الخط الزمني', 1, 30, txtOv.duration.toFixed(1), 's')}
+            ${sliderHTML('ovDur', 'مدة الظهور', 1, 30, txtOv.duration.toFixed(1), 's')}
             <div class="flex flex-wrap gap-1.5">
-              <button data-txttoggle="bold" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${txtOv.bold ? 'border-cyanacc text-cyanacc bg-cyanacc/15' : 'border-borderline bg-elevated'}">عريض B</button>
-              <button data-txttoggle="outline" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${txtOv.outline ? 'border-cyanacc text-cyanacc bg-cyanacc/15' : 'border-borderline bg-elevated'}">حدود خارجية</button>
-              <button data-txttoggle="glow" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${txtOv.glow ? 'border-cyanacc text-cyanacc bg-cyanacc/15' : 'border-borderline bg-elevated'}">توهج نيون</button>
-              <button data-txttoggle="bg" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${txtOv.bgColor ? 'border-cyanacc text-cyanacc bg-cyanacc/15' : 'border-borderline bg-elevated'}">خلفية</button>
+              <button data-txttoggle="bold" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.bold ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">عريض</button>
+              <button data-txttoggle="outline" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.outline ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">حدود</button>
+              <button data-txttoggle="shadow" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.shadow ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">ظل ناعم</button>
+              <button data-txttoggle="bg" class="px-3 py-1 rounded-full text-[11px] font-bold ${txtOv.bgColor ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">خلفية</button>
             </div>
             <div>
-              <span class="text-[11px] text-gray-400">حركة النص:</span>
+              <span class="text-[11px] text-applemuted font-semibold">حركة النص:</span>
               <div class="flex flex-wrap gap-1 mt-1">
-                ${ANIMATIONS.map(an => `<button data-ovanim="${an.id}" class="px-2 py-1 rounded-lg border text-[10px] ${txtOv.anim === an.id ? 'border-violetacc bg-violetacc/20 text-violet-200 font-bold' : 'border-borderline bg-elevated text-gray-300'}">${an.name}</button>`).join('')}
+                ${ANIMATIONS.map(an => `<button data-ovanim="${an.id}" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${txtOv.anim === an.id ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">${an.name}</button>`).join('')}
               </div>
             </div>
           </div>
-        ` : '<p class="text-[11px] text-gray-500">أضف نصاً أو اضغط على أي نص فوق التصميم لتخصيصه وتحريكه.</p>'}`;
+        ` : '<p class="text-[11px] text-applemuted">أضف نصاً أو اضغط على أي نص فوق التصميم لتعديله.</p>'}`;
     }
 
     else if (ui.tool === 'stickers') {
-      title.innerHTML = '<span>💠</span> <span>ملصقات وأشكال هندسية</span>';
+      title.innerHTML = '<span>💠</span> <span>ملصقات وأشكال تصميم</span>';
       badge.textContent = ov ? 'محدد' : 'اختر عنصراً';
       body.innerHTML = `
         <div>
-          <p class="text-[11px] text-gray-400 font-bold mb-1">أشكال وشارات تصميم:</p>
+          <p class="text-[11px] text-applemuted font-semibold mb-1.5">أشكال هندسية:</p>
           <div class="grid grid-cols-4 gap-1.5">
-            ${SHAPES.map(sh => `<button data-addshape="${sh.id}" class="py-2 rounded-xl bg-elevated border border-borderline hover:border-cyanacc text-[11px] font-bold text-gray-200">${sh.name}</button>`).join('')}
+            ${SHAPES.map(sh => `<button data-addshape="${sh.id}" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-[11px] font-bold text-appleink">${sh.name}</button>`).join('')}
           </div>
         </div>
         <div>
-          <p class="text-[11px] text-gray-400 font-bold mb-1">ملصقات تعبيرية:</p>
+          <p class="text-[11px] text-applemuted font-semibold mb-1.5">ملصقات:</p>
           <div class="grid grid-cols-6 gap-1.5">
-            ${STICKERS.map(st => `<button data-addsticker="${st}" class="h-9 rounded-xl bg-elevated hover:bg-borderline text-lg flex items-center justify-center transition">${st}</button>`).join('')}
+            ${STICKERS.map(st => `<button data-addsticker="${st}" class="h-9 rounded-2xl bg-applebg hover:bg-gray-200/80 text-lg flex items-center justify-center transition">${st}</button>`).join('')}
           </div>
         </div>
         ${ov && (ov.kind === 'sticker' || ov.kind === 'shape') ? `
-          <div class="pt-2 border-t border-borderline space-y-2">
+          <div class="pt-2 border-t border-appleline/60 space-y-2">
             ${ov.kind === 'shape' ? paletteHTML(ov.color) : ''}
             ${sliderHTML('ovScale', 'الحجم', 25, 300, Math.round(ov.scale * 100), '%')}
             ${sliderHTML('ovOpacity', 'الشفافية', 10, 100, Math.round((ov.opacity ?? 1) * 100), '%')}
@@ -1686,44 +1637,43 @@ tailwind.config = {
     }
 
     else if (ui.tool === 'draw') {
-      title.innerHTML = '<span>🖌️</span> <span>فرشاة الرسم والتوهج</span>';
+      title.innerHTML = '<span>🖌️</span> <span>الرسم الحر</span>';
       badge.textContent = `${state.strokes.length} خطوط`;
       body.innerHTML = `
         <div>
-          <span class="text-[11px] text-gray-400">لون الفرشاة:</span>
+          <span class="text-[11px] text-applemuted font-semibold">لون القلم:</span>
           ${paletteHTML(ui.brushColor)}
         </div>
-        ${sliderHTML('brushSize', 'سمك الفرشاة', 2, 40, ui.brushSize, 'px')}
+        ${sliderHTML('brushSize', 'سمك القلم', 2, 40, ui.brushSize, 'px')}
         <div class="flex gap-2">
-          <button data-act="toggleBrushGlow" class="flex-1 py-2 rounded-xl border text-xs font-bold ${ui.brushGlow ? 'border-cyanacc bg-cyanacc/15 text-cyanacc' : 'border-borderline bg-elevated text-gray-300'}">
-            ✨ توهج نيون: ${ui.brushGlow ? 'مفعّل' : 'متوقف'}
+          <button data-act="toggleBrushGlow" class="flex-1 py-2 rounded-full text-xs font-bold ${ui.brushGlow ? 'bg-appleblue text-white' : 'bg-applebg text-appleink'}">
+            توهج: ${ui.brushGlow ? 'مفعّل' : 'متوقف'}
           </button>
-          <button data-act="undoStroke" class="px-3 py-2 rounded-xl bg-elevated border border-borderline text-xs font-bold text-gray-300">
+          <button data-act="undoStroke" class="px-4 py-2 rounded-full bg-applebg text-xs font-bold text-appleink">
             ↩ مسح خط
           </button>
-        </div>
-        <p class="text-[11px] text-gray-500">ارسم بإصبعك أو الماوس مباشرة فوق الشاشة.</p>`;
+        </div>`;
     }
 
     else if (ui.tool === 'transform') {
-      title.innerHTML = '<span>✂️</span> <span>القص والتدوير والتحجيم</span>';
+      title.innerHTML = '<span>✂️</span> <span>القص والتدوير</span>';
       badge.textContent = clip ? 'نشط' : '-';
-      if (!clip) { body.innerHTML = '<p class="text-gray-400">أضف وسائط للتحكم بالأبعاد.</p>'; return; }
+      if (!clip) { body.innerHTML = '<p class="text-applemuted">أضف وسائط للتحكم بالأبعاد.</p>'; return; }
       body.innerHTML = `
-        ${sliderHTML('clipScale', 'التكبير / الزووم (Zoom)', 50, 300, Math.round(clip.scale * 100), '%')}
+        ${sliderHTML('clipScale', 'التكبير (Zoom)', 50, 300, Math.round(clip.scale * 100), '%')}
         ${sliderHTML('clipRot', 'زاوية التدوير', -180, 180, clip.rot, '°')}
         <div class="grid grid-cols-4 gap-1.5 pt-1">
-          <button data-act="rot90" class="py-2 rounded-xl bg-elevated border border-borderline hover:border-cyanacc text-xs font-bold">⟳ 90°</button>
-          <button data-act="flipH" class="py-2 rounded-xl bg-elevated border border-borderline hover:border-cyanacc text-xs font-bold">↔ قلب أفقي</button>
-          <button data-act="flipV" class="py-2 rounded-xl bg-elevated border border-borderline hover:border-cyanacc text-xs font-bold">↕ قلب عمودي</button>
-          <button data-act="resetTransform" class="py-2 rounded-xl bg-elevated border border-borderline hover:border-rose-400 text-xs font-bold text-rose-300">إعادة ↺</button>
+          <button data-act="rot90" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-xs font-bold text-appleink">⟳ 90°</button>
+          <button data-act="flipH" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-xs font-bold text-appleink">↔ أفقي</button>
+          <button data-act="flipV" class="py-2 rounded-2xl bg-applebg hover:bg-gray-200/80 text-xs font-bold text-appleink">↕ عمودي</button>
+          <button data-act="resetTransform" class="py-2 rounded-2xl bg-red-50 text-xs font-bold text-red-600">إعادة</button>
         </div>
-        <p class="text-[11px] text-gray-500">يمكنك سحب الصورة بإصبعك داخل الشاشة لتحريك موقعها.</p>`;
+        <p class="text-[11px] text-applemuted">اسحب الصورة بإصبعك داخل الشاشة لتحريك موقعها.</p>`;
     }
   }
 
   /* ==========================================================================
-     9. INSPECTOR EVENT DELEGATION
+     INSPECTOR EVENTS
      ========================================================================== */
   $('inspectorBody').addEventListener('input', (e) => {
     const sl = e.target.closest('[data-slider]');
@@ -1737,6 +1687,7 @@ tailwind.config = {
     else if (key === 'ct' && clip) clip.adj.ct = val;
     else if (key === 'sa' && clip) clip.adj.sa = val;
     else if (key === 'wm' && clip) clip.adj.wm = val;
+    else if (key === 'sh' && clip) clip.adj.sh = val;
     else if (key === 'vg' && clip) clip.adj.vg = val;
     else if (key === 'clipScale' && clip) clip.scale = val / 100;
     else if (key === 'clipRot' && clip) clip.rot = val;
@@ -1747,7 +1698,6 @@ tailwind.config = {
     else if (key === 'ovOpacity' && ov) ov.opacity = val / 100;
     else if (key === 'brushSize') ui.brushSize = val;
 
-    // Update label text live without rebuilding DOM
     const labelSpan = sl.parentElement.querySelector('.font-mono');
     if (labelSpan) {
       const suffix = labelSpan.textContent.replace(/[-0-9.]/g, '');
@@ -1770,7 +1720,7 @@ tailwind.config = {
       if (act === 'importMedia') $('mediaInput').click();
       else if (act === 'importAudio') $('audioInput').click();
       else if (act === 'removeAudio') { if (audioAsset) audioAsset.el.pause(); audioAsset = null; renderTimelineDOM(); renderInspector(); }
-      else if (act === 'resetAdj' && clip) { clip.adj = { br: 100, ct: 100, sa: 100, wm: 0, vg: 0 }; renderInspector(); renderFrame(); pushHistory(); }
+      else if (act === 'resetAdj' && clip) { clip.adj = { br: 100, ct: 100, sa: 100, wm: 0, vg: 0, sh: 0 }; renderInspector(); renderFrame(); pushHistory(); }
       else if (act === 'rot90' && clip) { clip.rot = (clip.rot + 90) % 360; renderInspector(); renderFrame(); pushHistory(); }
       else if (act === 'flipH' && clip) { clip.fh = !clip.fh; renderFrame(); pushHistory(); }
       else if (act === 'flipV' && clip) { clip.fv = !clip.fv; renderFrame(); pushHistory(); }
@@ -1787,7 +1737,7 @@ tailwind.config = {
             id: uid(), kind: 'text', text: val,
             start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
             x: 0.5, y: 0.5, scale: 1, rot: 0, opacity: 1, anim: 'pop',
-            font: 'Cairo', color: '#ffffff', bold: true, outline: true, outlineColor: '#000000', glow: false, bgColor: ''
+            font: 'IBM Plex Sans Arabic', color: '#1d1d1f', bold: true, outline: true, outlineColor: '#ffffff', shadow: true, bgColor: ''
           };
           state.overlays.push(newOv);
           ui.selectedOverlayId = newOv.id;
@@ -1801,59 +1751,33 @@ tailwind.config = {
     }
 
     const bgBtn = e.target.closest('[data-bgtpl]');
-    if (bgBtn) {
-      addBlankTemplate(BG_TEMPLATES[+bgBtn.dataset.bgtpl]);
-      return;
-    }
+    if (bgBtn) { addBlankTemplate(BG_TEMPLATES[+bgBtn.dataset.bgtpl]); return; }
 
     const spBtn = e.target.closest('[data-speed]');
-    if (spBtn && clip) {
-      clip.speed = parseFloat(spBtn.dataset.speed);
-      renderInspector();
-      pushHistory();
-      return;
-    }
+    if (spBtn && clip) { clip.speed = parseFloat(spBtn.dataset.speed); renderInspector(); pushHistory(); return; }
 
     const fltBtn = e.target.closest('[data-filter]');
-    if (fltBtn && clip) {
-      clip.filterId = fltBtn.dataset.filter;
-      renderInspector();
-      renderFrame();
-      pushHistory();
-      return;
-    }
+    if (fltBtn && clip) { clip.filterId = fltBtn.dataset.filter; renderInspector(); renderFrame(); pushHistory(); return; }
 
     const efBtn = e.target.closest('[data-effect]');
-    if (efBtn && clip) {
-      clip.effectId = efBtn.dataset.effect;
-      renderInspector();
-      renderFrame();
-      pushHistory();
-      return;
-    }
+    if (efBtn && clip) { clip.effectId = efBtn.dataset.effect; renderInspector(); renderFrame(); pushHistory(); return; }
 
     const cAnimBtn = e.target.closest('[data-clipanim]');
-    if (cAnimBtn && clip) {
-      clip.anim = cAnimBtn.dataset.clipanim;
-      renderInspector();
-      renderFrame();
-      pushHistory();
-      return;
-    }
+    if (cAnimBtn && clip) { clip.anim = cAnimBtn.dataset.clipanim; renderInspector(); renderFrame(); pushHistory(); return; }
 
     const presetBtn = e.target.closest('[data-txtpreset]');
     if (presetBtn) {
       const p = presetBtn.dataset.txtpreset;
-      const cfg = p === 'neon'
-        ? { text: 'عنوان نيون مشع', font: 'Cairo', color: '#00e5ff', glow: true, outline: false, bgColor: '' }
-        : p === 'news'
-        ? { text: 'خبر عاجل ومهم الآن', font: 'Almarai', color: '#ffffff', glow: false, outline: false, bgColor: '#dc2626' }
-        : { text: 'دعوة خاصة لحضوركم', font: 'Amiri', color: '#fbbf24', glow: false, outline: true, bgColor: 'rgba(0,0,0,0.65)' };
+      const cfg = p === 'apple'
+        ? { text: 'تصميم استثنائي.', font: 'IBM Plex Sans Arabic', color: '#1d1d1f', shadow: false, outline: false, bgColor: 'rgba(255,255,255,0.88)' }
+        : p === 'badge'
+        ? { text: 'جديد الآن', font: 'Cairo', color: '#ffffff', shadow: false, outline: false, bgColor: '#0071e3' }
+        : { text: 'دعوة خاصة', font: 'Amiri', color: '#1d1d1f', shadow: true, outline: true, bgColor: '' };
       const newOv = Object.assign({
         id: uid(), kind: 'text',
         start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
         x: 0.5, y: 0.5, scale: 1.05, rot: 0, opacity: 1, anim: 'fade',
-        bold: true, outlineColor: '#000000'
+        bold: true, outlineColor: '#ffffff'
       }, cfg);
       state.overlays.push(newOv);
       ui.selectedOverlayId = newOv.id;
@@ -1879,8 +1803,8 @@ tailwind.config = {
       const t = togBtn.dataset.txttoggle;
       if (t === 'bold') ov.bold = !ov.bold;
       else if (t === 'outline') ov.outline = !ov.outline;
-      else if (t === 'glow') ov.glow = !ov.glow;
-      else if (t === 'bg') ov.bgColor = ov.bgColor ? '' : 'rgba(9, 10, 15, 0.78)';
+      else if (t === 'shadow') ov.shadow = !ov.shadow;
+      else if (t === 'bg') ov.bgColor = ov.bgColor ? '' : 'rgba(255, 255, 255, 0.88)';
       renderInspector();
       renderFrame();
       pushHistory();
@@ -1888,13 +1812,7 @@ tailwind.config = {
     }
 
     const ovAnimBtn = e.target.closest('[data-ovanim]');
-    if (ovAnimBtn && ov) {
-      ov.anim = ovAnimBtn.dataset.ovanim;
-      renderInspector();
-      renderFrame();
-      pushHistory();
-      return;
-    }
+    if (ovAnimBtn && ov) { ov.anim = ovAnimBtn.dataset.ovanim; renderInspector(); renderFrame(); pushHistory(); return; }
 
     const colBtn = e.target.closest('[data-color]');
     if (colBtn) {
@@ -1926,9 +1844,9 @@ tailwind.config = {
     const shBtn = e.target.closest('[data-addshape]');
     if (shBtn) {
       const newOv = {
-        id: uid(), kind: 'shape', shape: shBtn.dataset.addshape, color: '#00e5ff',
+        id: uid(), kind: 'shape', shape: shBtn.dataset.addshape, color: '#0071e3',
         start: ui.currentTime, duration: Math.max(3, getTotalDuration() - ui.currentTime),
-        x: 0.5, y: 0.5, scale: 1, rot: 0, opacity: 0.85, anim: 'fade'
+        x: 0.5, y: 0.5, scale: 1, rot: 0, opacity: 0.9, anim: 'fade'
       };
       state.overlays.push(newOv);
       ui.selectedOverlayId = newOv.id;
@@ -1939,21 +1857,19 @@ tailwind.config = {
     }
   });
 
-  // Bottom Navigation Tabs
   $('toolTabs').addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tool]');
     if (!tab) return;
     document.querySelectorAll('.tool-tab').forEach(b => {
       b.classList.remove('active');
-      b.classList.add('text-gray-400');
+      b.classList.add('text-applemuted');
     });
     tab.classList.add('active');
-    tab.classList.remove('text-gray-400');
+    tab.classList.remove('text-applemuted');
     ui.tool = tab.dataset.tool;
     renderInspector();
   });
 
-  // Header Controls
   $('ratioSelect').onchange = function() {
     state.ratio = parseFloat(this.value);
     renderFrame();
@@ -1962,16 +1878,16 @@ tailwind.config = {
 
   $('btnGrid').onclick = function() {
     state.showGrid = !state.showGrid;
-    this.classList.toggle('border-cyanacc', state.showGrid);
-    this.classList.toggle('text-cyanacc', state.showGrid);
+    this.classList.toggle('border-appleblue', state.showGrid);
+    this.classList.toggle('text-appleblue', state.showGrid);
     renderFrame();
   };
 
   /* ==========================================================================
-     10. REAL EXPORT ENGINE (HIGH-RES IMAGE & LIVE VIDEO RECORDER)
+     EXPORT ENGINE
      ========================================================================== */
   let lastExportBlob = null;
-  let lastExportFilename = 'creative-studio.jpg';
+  let lastExportFilename = 'apple-studio-design.jpg';
 
   function hasVideoContent() {
     return state.clips.some(c => {
@@ -1987,7 +1903,6 @@ tailwind.config = {
     }
     if (ui.playing) togglePlayback(false);
 
-    // Auto-select sensible default format
     const defaultFmt = hasVideoContent() ? 'video' : 'jpg';
     selectExportFmt(defaultFmt);
     $('exportOptions').hidden = false;
@@ -2001,8 +1916,8 @@ tailwind.config = {
     document.querySelectorAll('.exp-fmt-btn').forEach(b => {
       const active = b.dataset.expfmt === fmt;
       b.className = active
-        ? 'exp-fmt-btn py-2 rounded-xl border border-cyanacc bg-cyanacc/15 text-cyanacc font-bold text-xs'
-        : 'exp-fmt-btn py-2 rounded-xl border border-borderline bg-elevated text-gray-300 font-bold text-xs';
+        ? 'exp-fmt-btn py-2.5 rounded-2xl border-2 border-appleblue bg-blue-50/60 text-appleblue font-bold text-xs'
+        : 'exp-fmt-btn py-2.5 rounded-2xl border border-appleline bg-applebg text-appleink font-semibold text-xs';
     });
   }
 
@@ -2010,16 +1925,14 @@ tailwind.config = {
     btn.onclick = () => selectExportFmt(btn.dataset.expfmt);
   });
 
-  $('btnCloseModal').onclick = () => {
-    $('exportModal').hidden = true;
-  };
+  $('btnCloseModal').onclick = () => { $('exportModal').hidden = true; };
 
   $('btnStartRender').onclick = async () => {
     const res = parseInt($('exportQuality').value, 10) || 1080;
     const dim = getCanvasDimensions(res);
     $('exportOptions').hidden = true;
     $('exportProgressWrap').hidden = false;
-    $('exportProgressBar').style.width = '20%';
+    $('exportProgressBar').style.width = '25%';
 
     if (ui.exportFormat === 'jpg' || ui.exportFormat === 'png') {
       $('exportStatusText').textContent = 'جاري تصدير الصورة بأعلى دقة...';
@@ -2035,7 +1948,7 @@ tailwind.config = {
       outCv.toBlob(blob => {
         if (!blob) return;
         lastExportBlob = blob;
-        lastExportFilename = `creative-design.${ui.exportFormat}`;
+        lastExportFilename = `apple-studio.${ui.exportFormat}`;
         const url = URL.createObjectURL(blob);
 
         $('exportPreviewImg').src = url;
@@ -2046,11 +1959,10 @@ tailwind.config = {
 
         $('exportProgressWrap').hidden = true;
         $('exportResultWrap').hidden = false;
-        showToast('اكتمل تصدير الصورة بنجاح ✨');
-      }, mime, 0.94);
+        showToast('تم حفظ الصورة بنجاح');
+      }, mime, 0.95);
     } else {
-      // Real-time Canvas Video Recording
-      $('exportStatusText').textContent = 'جاري تسجيل الفيديو ودمج المؤثرات والصوت...';
+      $('exportStatusText').textContent = 'جاري تسجيل الفيديو ودمج المؤثرات...';
       const recCanvas = document.createElement('canvas');
       recCanvas.width = dim.w;
       recCanvas.height = dim.h;
@@ -2068,7 +1980,7 @@ tailwind.config = {
       recorder.onstop = () => {
         const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
         lastExportBlob = new Blob(chunks, { type: mimeType });
-        lastExportFilename = `creative-video.${ext}`;
+        lastExportFilename = `apple-studio-video.${ext}`;
         const url = URL.createObjectURL(lastExportBlob);
 
         $('exportPreviewVid').src = url;
@@ -2079,7 +1991,7 @@ tailwind.config = {
 
         $('exportProgressWrap').hidden = true;
         $('exportResultWrap').hidden = false;
-        showToast('تم تصدير الفيديو الاحترافي بنجاح 🎬');
+        showToast('تم تصدير الفيديو بنجاح');
       };
 
       const totalDur = getTotalDuration();
@@ -2116,16 +2028,13 @@ tailwind.config = {
     try {
       const file = new File([lastExportBlob], lastExportFilename, { type: lastExportBlob.type });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'استوديو الإبداع برو' });
+        await navigator.share({ files: [file], title: 'استوديو الإبداع' });
       } else {
         showToast('اضغط على زر "تنزيل الملف" لحفظه مباشرة');
       }
     } catch (err) {}
   };
 
-  /* ==========================================================================
-     11. INITIALIZATION
-     ========================================================================== */
   renderInspector();
   renderTimelineDOM();
   pushHistory();
@@ -2137,4 +2046,4 @@ tailwind.config = {
 </script>
 </body>
 </html>
-``` 
+```
